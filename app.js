@@ -181,8 +181,8 @@ function createFeatureContent(view) {
         <p>Choose layout-preserving pages or editable text. The layout-preserving file keeps tables and checkboxes looking like the PDF, but each page is an image. Editable text may reflow and complex tables may need adjustment.</p>
         <fieldset class="pdf-to-word-modes">
           <legend>Word conversion style</legend>
-          <label><input id="pdfToWordModeLayout" type="radio" name="pdfToWordMode" value="layout" checked /><span><strong>Keep PDF layout</strong><small>Tables stay visually intact; page content is not editable.</small></span></label>
-          <label><input type="radio" name="pdfToWordMode" value="editable" /><span><strong>Editable text</strong><small>Text and simple tables can be edited; layout may change.</small></span></label>
+          <label><input id="pdfToWordModeLayout" type="radio" name="pdfToWordMode" value="layout" /><span><strong>Keep PDF layout</strong><small>Tables stay visually intact; page content is not editable.</small></span></label>
+          <label><input type="radio" name="pdfToWordMode" value="editable" checked /><span><strong>Editable text</strong><small>Text and simple tables can be edited; layout may change.</small></span></label>
         </fieldset>
         <label class="converter-file-button" for="pdfToWordInput">＋ Choose PDF file<input id="pdfToWordInput" type="file" accept="application/pdf,.pdf" /></label>
         <p id="pdfToWordFileName" class="converter-file-name">No PDF selected · maximum 50 MB</p>
