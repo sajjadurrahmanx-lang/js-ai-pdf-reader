@@ -179,6 +179,13 @@ button { cursor: pointer; }
 .converter-workspace h2 { margin: 0 0 7px; font-size: 15px; }
 .converter-workspace > p { max-width: 620px; color: var(--muted); font-size: 11px; line-height: 1.7; }
 .converter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+.pdf-to-word-modes { display: grid; gap: 9px; margin: 13px 0; padding: 11px 12px; border: 1px solid var(--line); border-radius: 8px; }
+.pdf-to-word-modes legend { padding: 0 4px; color: #656979; font-size: 10px; font-weight: 700; }
+.pdf-to-word-modes label { display: flex; align-items: flex-start; gap: 8px; color: #555968; cursor: pointer; }
+.pdf-to-word-modes input { flex: 0 0 auto; margin: 2px 0 0; accent-color: var(--purple); }
+.pdf-to-word-modes strong, .pdf-to-word-modes small { display: block; }
+.pdf-to-word-modes strong { font-size: 10px; }
+.pdf-to-word-modes small { margin-top: 2px; color: var(--muted); font-size: 9px; line-height: 1.5; }
 .converter-workspace code { padding: 2px 4px; border-radius: 3px; background: #f0efff; color: var(--purple-dark); font-size: 10px; }
 .converter-file-button { min-height: 38px; display: inline-flex; align-items: center; padding: 0 13px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: #555968; font-size: 11px; font-weight: 650; cursor: pointer; }
 .converter-file-button:hover { border-color: #d6d1fa; color: var(--purple-dark); }

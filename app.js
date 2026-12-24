@@ -30,7 +30,7 @@ const elements = {
 
 const featureInfo = {
   editor: ["PDF Editor", "Add text, mark up, highlight, and sign your documents."],
-  converter: ["File Converter", "Convert PowerPoint to PDF and export selectable PDF text to Word."],
+  converter: ["File Converter", "Convert PowerPoint to PDF and create layout-preserving or editable Word files."],
   create: ["Create PDF", "Create a PDF from images, text, or multiple documents."],
   pages: ["Page Organizer", "Reorder, rotate, or remove PDF pages and edit basic metadata."],
   merge: ["Merge & Split", "Combine PDFs or extract selected page ranges."],
@@ -178,11 +178,16 @@ function createFeatureContent(view) {
       </article>
       <article class="feature-card converter-workspace">
         <h2>PDF to Word</h2>
-        <p>Make an editable <code>.docx</code> from selectable PDF text, with repeated columns reconstructed as Word tables. Complex merged cells, exact spacing, and images may need adjustment. Scanned PDFs need OCR first.</p>
+        <p>Choose layout-preserving pages or editable text. The layout-preserving file keeps tables and checkboxes looking like the PDF, but each page is an image. Editable text may reflow and complex tables may need adjustment.</p>
+        <fieldset class="pdf-to-word-modes">
+          <legend>Word conversion style</legend>
+          <label><input id="pdfToWordModeLayout" type="radio" name="pdfToWordMode" value="layout" checked /><span><strong>Keep PDF layout</strong><small>Tables stay visually intact; page content is not editable.</small></span></label>
+          <label><input type="radio" name="pdfToWordMode" value="editable" /><span><strong>Editable text</strong><small>Text and simple tables can be edited; layout may change.</small></span></label>
+        </fieldset>
         <label class="converter-file-button" for="pdfToWordInput">＋ Choose PDF file<input id="pdfToWordInput" type="file" accept="application/pdf,.pdf" /></label>
         <p id="pdfToWordFileName" class="converter-file-name">No PDF selected · maximum 50 MB</p>
         <button id="convertPdfToWordButton" class="primary-button" type="button" disabled>Convert and download Word file</button>
-        <p id="pdfToWordStatus" class="converter-status" role="status" aria-live="polite">Selectable text only. Each PDF page starts on a new Word page.</p>
+        <p id="pdfToWordStatus" class="converter-status" role="status" aria-live="polite">Choose a style and PDF to begin. Files stay in this browser.</p>
       </article>
     </div>`;
   }
@@ -304,14 +309,23 @@ function bindPdfToWordActions() {
   const fileName = $("#pdfToWordFileName");
   const button = $("#convertPdfToWordButton");
   const status = $("#pdfToWordStatus");
+  const modeInputs = $$('input[name="pdfToWordMode"]');
+  const updateStatus = () => {
+    if (!fileInput.files?.[0]) {
+      status.textContent = "Choose a style and PDF to begin. Files stay in this browser.";
+      return;
+    }
+    status.textContent = $("#pdfToWordModeLayout").checked
+      ? "Ready. PDF pages will be preserved as images in Word."
+      : "Ready. Selectable text will be converted to editable paragraphs and simple tables.";
+  };
   fileInput.addEventListener("change", () => {
     const file = fileInput.files?.[0];
     fileName.textContent = file ? `${file.name} · ${formatSize(file.size)}` : "No PDF selected · maximum 50 MB";
     button.disabled = !file;
-    status.textContent = file
-      ? "Ready. Selectable text will be processed in this browser."
-      : "Selectable text only. Each PDF page starts on a new Word page.";
+    updateStatus();
   });
+  modeInputs.forEach((input) => input.addEventListener("change", updateStatus));
   button.addEventListener("click", () => convertPdfToWord(fileInput.files?.[0], button, status));
 }
 
@@ -321,7 +335,7 @@ async function loadDocx() {
       .then((module) => {
         if (!module.Document || !module.Paragraph || !module.TextRun || !module.PageBreak
           || !module.Table || !module.TableRow || !module.TableCell || !module.WidthType
-          || !module.BorderStyle || !module.Packer) {
+          || !module.BorderStyle || !module.ImageRun || !module.Packer) {
           throw new Error("Word document library did not initialize.");
         }
         return module;
@@ -410,6 +424,30 @@ function createWordTable(rows, { Table, TableRow, TableCell, Paragraph, TextRun,
   });
 }
 
+async function renderPdfPageImage(page) {
+  const pageViewport = page.getViewport({ scale: 1 });
+  const imageViewport = page.getViewport({ scale: 2 });
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.ceil(imageViewport.width);
+  canvas.height = Math.ceil(imageViewport.height);
+  try {
+    await page.render({ canvasContext: canvas.getContext("2d"), viewport: imageViewport }).promise;
+    const imageBlob = await new Promise((resolve, reject) => {
+      canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error("Could not render a PDF page image.")), "image/png");
+    });
+    return {
+      data: new Uint8Array(await imageBlob.arrayBuffer()),
+      pageWidth: Math.round(pageViewport.width * 20),
+      pageHeight: Math.round(pageViewport.height * 20),
+      displayWidth: Math.max(1, Math.floor(pageViewport.width * (96 / 72) - 1)),
+      displayHeight: Math.max(1, Math.floor(pageViewport.height * (96 / 72) - 1)),
+    };
+  } finally {
+    canvas.width = 0;
+    canvas.height = 0;
+  }
+}
+
 async function convertPdfToWord(file, button, status) {
   if (!file || (!/\.pdf$/i.test(file.name) && file.type !== "application/pdf")) {
     status.textContent = "Choose a valid PDF file.";
@@ -425,55 +463,89 @@ async function convertPdfToWord(file, button, status) {
   try {
     const pdfjs = await loadPdfJs();
     pdf = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
-    const pages = [];
-    let hasSelectableText = false;
-    for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
-      status.textContent = `Extracting text from page ${pageNumber} of ${pdf.numPages} locally…`;
-      const page = await pdf.getPage(pageNumber);
-      const content = await page.getTextContent();
-      const lines = extractPdfTextLines(content.items);
-      pages.push(lines);
-      if (lines.length) hasSelectableText = true;
-    }
-    if (!hasSelectableText) {
-      throw new Error("No selectable text found. This looks like a scanned PDF; OCR for PDF pages is not available in this converter yet.");
-    }
-
-    status.textContent = "Creating the editable Word document…";
-    const { Document, Paragraph, TextRun, PageBreak, Table, TableRow, TableCell, WidthType, BorderStyle, Packer } = await loadDocx();
+    const mode = $('input[name="pdfToWordMode"]:checked')?.value || "layout";
+    const {
+      Document, Paragraph, TextRun, PageBreak, Table, TableRow, TableCell,
+      WidthType, BorderStyle, ImageRun, Packer,
+    } = await loadDocx();
     const children = [];
-    pages.forEach((lines, pageIndex) => {
-      if (pageIndex > 0) children.push(new Paragraph({ children: [new PageBreak()] }));
-      let lineIndex = 0;
-      while (lineIndex < lines.length) {
-        const firstRow = lines[lineIndex];
-        const tableRows = [firstRow];
-        let nextLineIndex = lineIndex + 1;
-        if (firstRow.cells.length >= 2) {
-          while (nextLineIndex < lines.length
-            && isAlignedTableRow(firstRow, tableRows[tableRows.length - 1], lines[nextLineIndex])) {
-            tableRows.push(lines[nextLineIndex]);
-            nextLineIndex += 1;
+    let firstPageSize = null;
+    if (mode === "layout") {
+      for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
+        status.textContent = `Keeping the layout of page ${pageNumber} of ${pdf.numPages}…`;
+        const pageImage = await renderPdfPageImage(await pdf.getPage(pageNumber));
+        if (pageNumber === 1) firstPageSize = { width: pageImage.pageWidth, height: pageImage.pageHeight };
+        children.push(new Paragraph({
+          pageBreakBefore: pageNumber > 1,
+          spacing: { before: 0, after: 0 },
+          children: [new ImageRun({
+            data: pageImage.data,
+            transformation: { width: pageImage.displayWidth, height: pageImage.displayHeight },
+          })],
+        }));
+      }
+    } else {
+      const pages = [];
+      let hasSelectableText = false;
+      for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
+        status.textContent = `Extracting text from page ${pageNumber} of ${pdf.numPages} locally…`;
+        const page = await pdf.getPage(pageNumber);
+        const content = await page.getTextContent();
+        const lines = extractPdfTextLines(content.items);
+        pages.push(lines);
+        if (lines.length) hasSelectableText = true;
+      }
+      if (!hasSelectableText) {
+        throw new Error("No selectable text found. Choose “Keep PDF layout” for scanned pages.");
+      }
+
+      for (let pageIndex = 0; pageIndex < pages.length; pageIndex += 1) {
+        if (pageIndex > 0) children.push(new Paragraph({ children: [new PageBreak()] }));
+        const lines = pages[pageIndex];
+        let lineIndex = 0;
+        while (lineIndex < lines.length) {
+          const firstRow = lines[lineIndex];
+          const tableRows = [firstRow];
+          let nextLineIndex = lineIndex + 1;
+          if (firstRow.cells.length >= 2) {
+            while (nextLineIndex < lines.length
+              && isAlignedTableRow(firstRow, tableRows[tableRows.length - 1], lines[nextLineIndex])) {
+              tableRows.push(lines[nextLineIndex]);
+              nextLineIndex += 1;
+            }
+          }
+
+          if (tableRows.length >= 2) {
+            children.push(createWordTable(tableRows, { Table, TableRow, TableCell, Paragraph, TextRun, WidthType, BorderStyle }));
+            lineIndex = nextLineIndex;
+          } else {
+            const text = firstRow.cells.map((cell) => cell.text).join("  |  ");
+            children.push(new Paragraph({ children: [new TextRun(text)] }));
+            lineIndex += 1;
           }
         }
-
-        if (tableRows.length >= 2) {
-          children.push(createWordTable(tableRows, { Table, TableRow, TableCell, Paragraph, TextRun, WidthType, BorderStyle }));
-          lineIndex = nextLineIndex;
-        } else {
-          const text = firstRow.cells.map((cell) => cell.text).join("  |  ");
-          children.push(new Paragraph({ children: [new TextRun(text)] }));
-          lineIndex += 1;
-        }
       }
-    });
+    }
+
+    status.textContent = "Building the Word document…";
+    const section = { children };
+    if (firstPageSize) {
+      section.properties = {
+        page: {
+          size: firstPageSize,
+          margin: { top: 0, right: 0, bottom: 0, left: 0 },
+        },
+      };
+    }
     const document = new Document({
       title: file.name.replace(/\.pdf$/i, ""),
-      sections: [{ children }],
+      sections: [section],
     });
     const wordFile = await Packer.toBlob(document);
     downloadFileBlob(wordFile, `${file.name.replace(/\.pdf$/i, "") || "document"}.docx`);
-    status.textContent = "Word document downloaded. Text is editable; the original PDF was not changed.";
+    status.textContent = mode === "layout"
+      ? "Layout-preserving Word document downloaded. Each PDF page is an image, so its tables look the same but text is not editable."
+      : "Editable Word document downloaded. Text is editable; complex table layout may differ from the PDF.";
   } catch (error) {
     console.error(error);
     status.textContent = error.message || "Could not convert this PDF to Word.";
