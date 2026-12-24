@@ -22,7 +22,7 @@
           <button class="nav-item active" type="button" data-view="dashboard"><span class="nav-icon">⌂</span><span>Dashboard</span></button>
           <button class="nav-item" type="button" data-view="reader"><span class="nav-icon">▤</span><span>PDF Reader</span></button>
           <button class="nav-item" type="button" data-view="editor"><span class="nav-icon">✎</span><span>PDF Editor</span></button>
-          <button class="nav-item" type="button" data-view="converter"><span class="nav-icon">⇄</span><span>Convert PDF</span></button>
+          <button class="nav-item" type="button" data-view="converter"><span class="nav-icon">⇄</span><span>File Converter</span></button>
           <button class="nav-item" type="button" data-view="create"><span class="nav-icon">＋</span><span>Create PDF</span></button>
           <button class="nav-item" type="button" data-view="pages"><span class="nav-icon">▦</span><span>Page Organizer</span></button>
           <button class="nav-item" type="button" data-view="merge"><span class="nav-icon">◫</span><span>Merge & Split</span></button>
@@ -56,7 +56,7 @@
           </div>
           <section class="quick-grid" aria-label="Quick actions">
             <button class="quick-card" id="quickOpen" type="button"><span class="quick-icon purple">▤</span><span><strong>Read a PDF</strong><small>Open and explore a document</small></span><b>→</b></button>
-            <button class="quick-card" type="button" data-view="converter"><span class="quick-icon blue">⇄</span><span><strong>Convert files</strong><small>PDF and document formats</small></span><b>→</b></button>
+            <button class="quick-card" type="button" data-view="converter"><span class="quick-icon blue">⇄</span><span><strong>Convert files</strong><small>PowerPoint to PDF · PDF to Word</small></span><b>→</b></button>
             <button class="quick-card" type="button" data-view="merge"><span class="quick-icon green">◫</span><span><strong>Merge PDFs</strong><small>Bring documents together</small></span><b>→</b></button>
             <button class="quick-card" type="button" data-view="scanner"><span class="quick-icon amber">▣</span><span><strong>Scan a document</strong><small>Turn pages into a PDF</small></span><b>→</b></button>
           </section>
@@ -83,7 +83,7 @@
             <div class="tools-grid">
               <button type="button" data-view="reader"><span>▤</span><strong>Read PDF</strong><small>View & navigate</small></button>
               <button type="button" data-view="editor"><span>✎</span><strong>Edit PDF</strong><small>Annotate & mark up</small></button>
-              <button type="button" data-view="converter"><span>⇄</span><strong>Convert</strong><small>PDF & documents</small></button>
+              <button type="button" data-view="converter"><span>⇄</span><strong>File converter</strong><small>PPTX to PDF · PDF to Word</small></button>
               <button type="button" data-view="create"><span>＋</span><strong>Create PDF</strong><small>Images & text</small></button>
               <button type="button" data-view="pages"><span>▦</span><strong>Organize pages</strong><small>Reorder & rotate</small></button>
               <button type="button" data-view="merge"><span>◫</span><strong>Merge & split</strong><small>Combine or extract</small></button>
@@ -120,8 +120,8 @@
     </div>
 
     <aside class="ai-panel" id="aiPanel" aria-label="AI Assistant" aria-hidden="true">
-      <div class="ai-panel-header"><div><span class="assistant-logo">✦</span><div><strong>AI Assistant</strong><small id="aiContext">Document support</small></div></div><button id="closeAi" type="button" aria-label="Close AI Assistant">×</button></div>
-      <div id="chatThread" class="chat-thread"><div class="chat-message assistant">Hi! I can answer from your open PDF using a local model. Your PDF text stays on this device. Set up Ollama in Settings to enable answers.</div></div>
+      <div class="ai-panel-header"><div><span class="assistant-logo">✦</span><div><strong>AI Assistant</strong><small id="aiContext">Document support</small></div></div><div class="ai-panel-actions"><button id="clearAiContext" type="button" hidden>Clear context</button><button id="closeAi" type="button" aria-label="Close AI Assistant">×</button></div></div>
+      <div id="chatThread" class="chat-thread"><div class="chat-message assistant">Hi! I can answer from your open PDF or selected OCR text using a local model. Document text stays on this device. Set up Ollama in Settings to enable answers.</div></div>
       <form id="sideAiForm" class="side-ai-form"><textarea id="sideAiInput" rows="3" placeholder="Ask about your PDF or a tool..."></textarea><button type="submit">Send</button></form>
     </aside>
     <input id="pdfFileInput" type="file" accept="application/pdf,.pdf" hidden />

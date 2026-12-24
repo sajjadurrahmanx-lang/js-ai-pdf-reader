@@ -4,6 +4,10 @@ const DB_NAME = "js-ai-pdf-reader";
 const DB_STORE = "documents";
 const RECENT_KEY = "js-ai-pdf-recent";
 const BOOKMARK_KEY = "js-ai-pdf-bookmarks";
+const OCR_CONTEXT_PREFIX = "[OCR result]\n";
+const MAX_AI_CONTEXT_CHARS = 5000;
+const MAX_PDF_BATCH_BYTES = 50 * 1024 * 1024;
+const MAX_MERGE_FILES = 20;
 
 const elements = {
   sidebar: $("#sidebar"),
@@ -26,7 +30,7 @@ const elements = {
 
 const featureInfo = {
   editor: ["PDF Editor", "Add text, mark up, highlight, and sign your documents."],
-  converter: ["Convert PDF", "Convert between PDF, Office documents, images, and text."],
+  converter: ["File Converter", "Convert PowerPoint to PDF and export selectable PDF text to Word."],
   create: ["Create PDF", "Create a PDF from images, text, or multiple documents."],
   pages: ["Page Organizer", "Reorder, rotate, or remove PDF pages and edit basic metadata."],
   merge: ["Merge & Split", "Combine PDFs or extract selected page ranges."],
@@ -55,6 +59,15 @@ let organizerOrder = [];
 let organizerRotations = {};
 let pendingOpenView = null;
 let pdfTextCache = { documentId: null, pages: null };
+let activeAiContext = null;
+let pdfLibPromise = null;
+let docxPromise = null;
+let mergePdfFiles = [];
+let mergeInProgress = false;
+let splitPdfFile = null;
+let splitPdfPageCount = 0;
+let splitInProgress = false;
+let splitLoadGeneration = 0;
 
 function openDatabase() {
   if (dbPromise) return dbPromise;
@@ -116,6 +129,7 @@ async function loadPdfJs() {
 }
 
 function setView(view) {
+  if (currentView === "merge" && view !== "merge") splitLoadGeneration += 1;
   currentView = view;
   $$(".nav-item[data-view]").forEach((item) => item.classList.toggle("active", item.dataset.view === view));
   $$(".view").forEach((section) => section.classList.remove("active"));
@@ -152,6 +166,47 @@ function createFeatureContent(view) {
       <button class="secondary-button" type="button" data-action="clear-recent">Clear recent file list</button>
     </article>`;
   }
+  if (view === "converter") {
+    return `<div class="converter-grid">
+      <article class="feature-card converter-workspace">
+        <h2>PowerPoint to PDF</h2>
+        <p>Convert a <code>.pptx</code> presentation to PDF with LibreOffice on this device. The file is not sent to GitHub or an online conversion service.</p>
+        <label class="converter-file-button" for="pptxFileInput">＋ Choose PowerPoint file<input id="pptxFileInput" type="file" accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation" /></label>
+        <p id="converterFileName" class="converter-file-name">No file selected · maximum 50 MB</p>
+        <button id="convertPptxButton" class="primary-button" type="button" disabled>Convert and download PDF</button>
+        <p id="converterStatus" class="converter-status" role="status" aria-live="polite">Requires Node.js 18+ and LibreOffice installed on this device. Run <code>node server.js</code> from the app folder. GitHub Pages alone cannot run this local converter.</p>
+      </article>
+      <article class="feature-card converter-workspace">
+        <h2>PDF to Word</h2>
+        <p>Make an editable <code>.docx</code> from a PDF's selectable text. Text stays in this browser; complex formatting and images are not preserved. Scanned PDFs need OCR first.</p>
+        <label class="converter-file-button" for="pdfToWordInput">＋ Choose PDF file<input id="pdfToWordInput" type="file" accept="application/pdf,.pdf" /></label>
+        <p id="pdfToWordFileName" class="converter-file-name">No PDF selected · maximum 50 MB</p>
+        <button id="convertPdfToWordButton" class="primary-button" type="button" disabled>Convert and download Word file</button>
+        <p id="pdfToWordStatus" class="converter-status" role="status" aria-live="polite">Selectable text only. Each PDF page starts on a new Word page.</p>
+      </article>
+    </div>`;
+  }
+  if (view === "merge") {
+    return `<div class="merge-split-workspace">
+      <article class="feature-card merge-card">
+        <h2>Merge PDFs</h2>
+        <p>Choose two or more PDFs, arrange their order, and download a new combined copy. Files are processed in this browser.</p>
+        <label class="merge-file-button" for="mergePdfInput">＋ Choose PDF files<input id="mergePdfInput" type="file" accept="application/pdf,.pdf" multiple /></label>
+        <div id="mergeFileList" class="merge-file-list"><p class="muted-message">No PDFs selected · up to 20 files, 50 MB total.</p></div>
+        <button id="mergePdfsButton" class="primary-button" type="button" disabled>Merge and download PDF</button>
+        <p id="mergeStatus" class="merge-status" role="status" aria-live="polite">Select at least two PDFs. Originals are not changed.</p>
+      </article>
+      <article class="feature-card split-card">
+        <h2>Extract selected pages</h2>
+        <p>Create a new PDF from chosen pages of one file. Use page numbers like <code>1-3, 5, 8-10</code>.</p>
+        <label class="merge-file-button" for="splitPdfInput">＋ Choose one PDF<input id="splitPdfInput" type="file" accept="application/pdf,.pdf" /></label>
+        <p id="splitFileName" class="converter-file-name">No PDF selected · maximum 50 MB</p>
+        <label class="split-range-label" for="splitPageRanges">Page numbers or ranges<input id="splitPageRanges" type="text" placeholder="Example: 1-3, 5" autocomplete="off" disabled /></label>
+        <button id="extractPdfPagesButton" class="primary-button" type="button" disabled>Extract and download PDF</button>
+        <p id="splitStatus" class="merge-status" role="status" aria-live="polite">Choose a PDF to see its page count.</p>
+      </article>
+    </div>`;
+  }
   if (view === "pages") {
     return `<article class="feature-card organizer-workspace">
       <div class="organizer-toolbar">
@@ -169,7 +224,7 @@ function createFeatureContent(view) {
   }
   if (view === "ocr") {
     return `<article class="feature-card ocr-workspace">
-      <div class="organizer-toolbar"><div><h2>Recognize text from an image</h2><p>OCR runs in your browser. The image is not uploaded; language data may be downloaded from the OCR provider.</p></div><button class="top-ai-button ai-trigger" type="button">✦ AI Support</button></div>
+      <div class="organizer-toolbar"><div><h2>Recognize text from an image</h2><p>OCR runs in your browser and the image stays on this device. Recognized text is sent to local AI only after you select “Ask AI about text” and send a question.</p></div><button class="top-ai-button ai-trigger" type="button">✦ AI Support</button></div>
       <div class="ocr-controls">
         <label class="ocr-file-button" for="ocrImageInput">＋ Choose image or use camera<input id="ocrImageInput" type="file" accept="image/*" capture="environment" /></label>
         <label class="ocr-language">Language<select id="ocrLanguage"><option value="eng">English</option><option value="ben+eng">Bangla + English</option></select></label>
@@ -179,7 +234,7 @@ function createFeatureContent(view) {
       </div>
       <div id="ocrStatus" class="ocr-status" aria-live="polite">Choose a photo or scanned image to begin.</div>
       <div id="ocrPreviewWrap" class="ocr-preview-wrap" hidden><img id="ocrPreview" alt="Selected image preview" /></div>
-      <section id="ocrResultWrap" class="ocr-result-wrap" hidden><div class="ocr-result-heading"><strong>Recognized text</strong><button id="copyOcrText" class="secondary-button" type="button">Copy text</button></div><textarea id="ocrResult" readonly aria-label="Recognized text"></textarea></section>
+      <section id="ocrResultWrap" class="ocr-result-wrap" hidden><div class="ocr-result-heading"><strong>Recognized text</strong><div><button id="askOcrAi" class="secondary-button" type="button">Ask AI about text</button><button id="copyOcrText" class="secondary-button" type="button">Copy text</button></div></div><textarea id="ocrResult" readonly aria-label="Recognized text"></textarea></section>
     </article>`;
   }
   if (view === "organizer") {
@@ -198,6 +253,150 @@ function featureIcon(view) {
   return ({ editor: "✎", converter: "⇄", create: "＋", pages: "▦", merge: "◫", tools: "⚙", scanner: "▣", ocr: "T", challan: "▧", ai: "✦" })[view] || "▤";
 }
 
+async function convertPptxFile(file, button, status) {
+  if (!file || !/\.pptx$/i.test(file.name)) {
+    status.textContent = "Choose a PowerPoint .pptx file.";
+    return;
+  }
+  if (file.size > 50 * 1024 * 1024) {
+    status.textContent = "This file is over the 50 MB limit. Choose a smaller presentation.";
+    return;
+  }
+
+  button.disabled = true;
+  status.textContent = "Converting on this device… Larger presentations may take a little while.";
+  try {
+    const response = await fetch("/api/convert/pptx-to-pdf", {
+      method: "POST",
+      headers: { "Content-Type": "application/vnd.openxmlformats-officedocument.presentationml.presentation" },
+      body: file,
+    });
+    const contentType = response.headers.get("content-type") || "";
+    if (!response.ok) {
+      const result = contentType.includes("application/json") ? await response.json() : null;
+      throw new Error(result?.error || `Conversion failed (${response.status}).`);
+    }
+    if (!contentType.includes("application/pdf")) {
+      throw new Error("The local server did not return a PDF file.");
+    }
+    const pdf = await response.blob();
+    if (!pdf.size) throw new Error("The converter returned an empty PDF.");
+    const downloadUrl = URL.createObjectURL(pdf);
+    const link = document.createElement("a");
+    link.href = downloadUrl;
+    link.download = `${file.name.replace(/\.pptx$/i, "") || "presentation"}.pdf`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+    status.textContent = "Conversion complete. The new PDF was downloaded; the original PPTX is unchanged.";
+  } catch (error) {
+    console.error(error);
+    status.textContent = error.message.includes("Failed to fetch")
+      ? "Local converter server is unavailable. Open this app at http://127.0.0.1:4173 after running node server.js."
+      : error.message;
+  } finally {
+    const localHost = window.location.protocol === "http:" && ["localhost", "127.0.0.1"].includes(window.location.hostname);
+    button.disabled = !localHost || !file;
+  }
+}
+
+function bindPdfToWordActions() {
+  const fileInput = $("#pdfToWordInput");
+  const fileName = $("#pdfToWordFileName");
+  const button = $("#convertPdfToWordButton");
+  const status = $("#pdfToWordStatus");
+  fileInput.addEventListener("change", () => {
+    const file = fileInput.files?.[0];
+    fileName.textContent = file ? `${file.name} · ${formatSize(file.size)}` : "No PDF selected · maximum 50 MB";
+    button.disabled = !file;
+    status.textContent = file
+      ? "Ready. Selectable text will be processed in this browser."
+      : "Selectable text only. Each PDF page starts on a new Word page.";
+  });
+  button.addEventListener("click", () => convertPdfToWord(fileInput.files?.[0], button, status));
+}
+
+async function loadDocx() {
+  if (!docxPromise) {
+    docxPromise = import("https://cdn.jsdelivr.net/npm/docx@8.5.0/+esm")
+      .then((module) => {
+        if (!module.Document || !module.Paragraph || !module.TextRun || !module.PageBreak || !module.Packer) {
+          throw new Error("Word document library did not initialize.");
+        }
+        return module;
+      })
+      .catch((error) => {
+        docxPromise = null;
+        throw new Error(`Word document library could not be loaded. Check your internet connection. ${error.message}`);
+      });
+  }
+  return docxPromise;
+}
+
+async function convertPdfToWord(file, button, status) {
+  if (!file || (!/\.pdf$/i.test(file.name) && file.type !== "application/pdf")) {
+    status.textContent = "Choose a valid PDF file.";
+    return;
+  }
+  if (file.size > MAX_PDF_BATCH_BYTES) {
+    status.textContent = "This PDF exceeds the 50 MB limit. Choose a smaller file.";
+    return;
+  }
+
+  button.disabled = true;
+  let pdf = null;
+  try {
+    const pdfjs = await loadPdfJs();
+    pdf = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
+    const pages = [];
+    let hasSelectableText = false;
+    for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
+      status.textContent = `Extracting text from page ${pageNumber} of ${pdf.numPages} locally…`;
+      const page = await pdf.getPage(pageNumber);
+      const content = await page.getTextContent();
+      const text = content.items
+        .map((item) => typeof item.str === "string" ? `${item.str}${item.hasEOL ? "\n" : " "}` : "")
+        .join("")
+        .replace(/[ \t]+\n/g, "\n")
+        .replace(/\n{3,}/g, "\n\n")
+        .trim();
+      pages.push(text);
+      if (text) hasSelectableText = true;
+    }
+    if (!hasSelectableText) {
+      throw new Error("No selectable text found. This looks like a scanned PDF; OCR for PDF pages is not available in this converter yet.");
+    }
+
+    status.textContent = "Creating the editable Word document…";
+    const { Document, Paragraph, TextRun, PageBreak, Packer } = await loadDocx();
+    const children = [];
+    pages.forEach((text, pageIndex) => {
+      if (pageIndex > 0) children.push(new Paragraph({ children: [new PageBreak()] }));
+      text.split(/\n/).forEach((line) => {
+        if (line.trim()) children.push(new Paragraph({ children: [new TextRun(line.trim())] }));
+      });
+    });
+    const document = new Document({
+      title: file.name.replace(/\.pdf$/i, ""),
+      sections: [{ children }],
+    });
+    const wordFile = await Packer.toBlob(document);
+    downloadFileBlob(wordFile, `${file.name.replace(/\.pdf$/i, "") || "document"}.docx`);
+    status.textContent = "Word document downloaded. Text is editable; the original PDF was not changed.";
+  } catch (error) {
+    console.error(error);
+    status.textContent = error.message || "Could not convert this PDF to Word.";
+  } finally {
+    if (pdf) {
+      try {
+        await pdf.destroy();
+      } catch (error) {
+        console.error("Could not release the PDF reader worker.", error);
+      }
+    }
+    button.disabled = !file;
+  }
+}
+
 function bindFeatureActions(view) {
   const openButton = $('[data-action="open-pdf"]');
   if (openButton) openButton.addEventListener("click", () => {
@@ -212,6 +411,25 @@ function bindFeatureActions(view) {
     $("#refreshLocalAiStatus").addEventListener("click", refreshLocalAiStatus);
     refreshLocalAiStatus();
   }
+  if (view === "converter") {
+    const fileInput = $("#pptxFileInput");
+    const convertButton = $("#convertPptxButton");
+    const status = $("#converterStatus");
+    const fileName = $("#converterFileName");
+    const localHost = window.location.protocol === "http:" && ["localhost", "127.0.0.1"].includes(window.location.hostname);
+    if (!localHost) {
+      fileInput.disabled = true;
+      status.textContent = "This converter needs the app opened from its local Node.js server. GitHub Pages and file:// pages cannot run the local converter.";
+    }
+    fileInput.addEventListener("change", () => {
+      const file = fileInput.files?.[0];
+      fileName.textContent = file ? `${file.name} · ${(file.size / (1024 * 1024)).toFixed(1)} MB` : "No file selected · maximum 50 MB";
+      convertButton.disabled = !localHost || !file;
+      if (file) status.textContent = "Ready to convert locally. Your original presentation will not be changed.";
+    });
+    convertButton.addEventListener("click", () => convertPptxFile(fileInput.files?.[0], convertButton, status));
+    bindPdfToWordActions();
+  }
   if (view === "organizer") {
     renderLibraryResults("");
     $("#librarySearch").addEventListener("input", (event) => renderLibraryResults(event.target.value));
@@ -222,7 +440,276 @@ function bindFeatureActions(view) {
     if (pdfDoc) preparePageOrganizer();
   }
   if (view === "ocr") bindOcrActions();
+  if (view === "merge") bindMergeSplitActions();
   $$(".feature-ai-button").forEach((button) => button.addEventListener("click", () => openAiPanel()));
+}
+
+function bindMergeSplitActions() {
+  const mergeInput = $("#mergePdfInput");
+  mergeInput.addEventListener("change", () => {
+    mergePdfFiles = Array.from(mergeInput.files || []);
+    renderMergeFileList();
+    updateMergeControls();
+  });
+  $("#mergeFileList").addEventListener("click", handleMergeFileAction);
+  $("#mergePdfsButton").addEventListener("click", mergeSelectedPdfs);
+
+  $("#splitPdfInput").addEventListener("change", (event) => loadSplitPdf(event.target.files?.[0]));
+  $("#splitPageRanges").addEventListener("input", updateSplitControls);
+  $("#extractPdfPagesButton").addEventListener("click", extractSelectedPages);
+  renderMergeFileList();
+  updateMergeControls();
+  if (splitPdfFile && splitPdfPageCount) {
+    $("#splitFileName").textContent = `${splitPdfFile.name} · ${(splitPdfFile.size / (1024 * 1024)).toFixed(1)} MB`;
+    $("#splitPageRanges").disabled = false;
+    $("#splitStatus").textContent = `${splitPdfPageCount} pages found. Enter the pages to include in the new PDF.`;
+    updateSplitControls();
+  }
+}
+
+function renderMergeFileList() {
+  const list = $("#mergeFileList");
+  if (!list) return;
+  list.replaceChildren();
+  if (!mergePdfFiles.length) {
+    const empty = document.createElement("p");
+    empty.className = "muted-message";
+    empty.textContent = "No PDFs selected · up to 20 files, 50 MB total.";
+    list.append(empty);
+    return;
+  }
+
+  mergePdfFiles.forEach((file, index) => {
+    const row = document.createElement("div");
+    row.className = "merge-file-row";
+    const name = document.createElement("span");
+    name.textContent = `${index + 1}. ${file.name} · ${formatSize(file.size)}`;
+    row.append(name);
+
+    const actions = document.createElement("div");
+    actions.className = "merge-file-actions";
+    [
+      { operation: "up", label: `Move ${file.name} up`, text: "↑", disabled: index === 0 },
+      { operation: "down", label: `Move ${file.name} down`, text: "↓", disabled: index === mergePdfFiles.length - 1 },
+      { operation: "remove", label: `Remove ${file.name}`, text: "×", disabled: false },
+    ].forEach((action) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.operation = action.operation;
+      button.setAttribute("aria-label", action.label);
+      button.textContent = action.text;
+      button.disabled = action.disabled || mergeInProgress;
+      actions.append(button);
+    });
+    row.append(actions);
+    list.append(row);
+  });
+}
+
+function updateMergeControls(updateMessage = true) {
+  const button = $("#mergePdfsButton");
+  const input = $("#mergePdfInput");
+  const status = $("#mergeStatus");
+  if (!button || !input || !status) return;
+  const totalBytes = mergePdfFiles.reduce((sum, file) => sum + file.size, 0);
+  const valid = mergePdfFiles.length >= 2
+    && mergePdfFiles.length <= MAX_MERGE_FILES
+    && totalBytes <= MAX_PDF_BATCH_BYTES;
+  button.disabled = !valid || mergeInProgress;
+  input.disabled = mergeInProgress;
+  if (mergeInProgress || !updateMessage) return;
+  if (!mergePdfFiles.length) status.textContent = "Select at least two PDFs. Originals are not changed.";
+  else if (mergePdfFiles.length < 2) status.textContent = "Select at least one more PDF.";
+  else if (mergePdfFiles.length > MAX_MERGE_FILES) status.textContent = `Choose no more than ${MAX_MERGE_FILES} PDFs.`;
+  else if (totalBytes > MAX_PDF_BATCH_BYTES) status.textContent = "The selected files exceed the 50 MB total limit.";
+  else status.textContent = `${mergePdfFiles.length} PDFs · ${formatSize(totalBytes)} total · use the arrows to arrange before merging.`;
+}
+
+function handleMergeFileAction(event) {
+  const button = event.target.closest("button[data-operation]");
+  if (!button || button.disabled || mergeInProgress) return;
+  const rowIndex = Array.from($("#mergeFileList").children).indexOf(button.closest(".merge-file-row"));
+  if (rowIndex < 0 || rowIndex >= mergePdfFiles.length) return;
+  const operation = button.dataset.operation;
+  if (operation === "up" && rowIndex > 0) {
+    [mergePdfFiles[rowIndex - 1], mergePdfFiles[rowIndex]] = [mergePdfFiles[rowIndex], mergePdfFiles[rowIndex - 1]];
+  } else if (operation === "down" && rowIndex < mergePdfFiles.length - 1) {
+    [mergePdfFiles[rowIndex + 1], mergePdfFiles[rowIndex]] = [mergePdfFiles[rowIndex], mergePdfFiles[rowIndex + 1]];
+  } else if (operation === "remove") {
+    mergePdfFiles.splice(rowIndex, 1);
+  } else {
+    return;
+  }
+  renderMergeFileList();
+  updateMergeControls();
+}
+
+async function mergeSelectedPdfs() {
+  if (mergeInProgress || mergePdfFiles.length < 2) return;
+  const files = [...mergePdfFiles];
+  const button = $("#mergePdfsButton");
+  mergeInProgress = true;
+  button.disabled = true;
+  $("#mergePdfInput").disabled = true;
+  renderMergeFileList();
+  const status = $("#mergeStatus");
+  try {
+    const { PDFDocument } = await loadPdfLib();
+    const merged = await PDFDocument.create();
+    for (let index = 0; index < files.length; index += 1) {
+      status.textContent = `Adding PDF ${index + 1} of ${files.length}: ${files[index].name}`;
+      const source = await PDFDocument.load(await files[index].arrayBuffer());
+      const copiedPages = await merged.copyPages(source, source.getPageIndices());
+      copiedPages.forEach((page) => merged.addPage(page));
+    }
+    const bytes = await merged.save();
+    downloadPdfBytes(bytes, "merged-documents.pdf");
+    status.textContent = `Merged ${files.length} PDFs. The new copy was downloaded; originals were not changed.`;
+  } catch (error) {
+    console.error(error);
+    status.textContent = `Could not merge PDFs: ${error.message}`;
+  } finally {
+    const resultMessage = status.textContent;
+    mergeInProgress = false;
+    if (!status.isConnected) {
+      const currentStatus = $("#mergeStatus");
+      if (currentStatus) currentStatus.textContent = resultMessage;
+    }
+    renderMergeFileList();
+    updateMergeControls(false);
+  }
+}
+
+async function loadSplitPdf(file) {
+  const generation = ++splitLoadGeneration;
+  const input = $("#splitPdfInput");
+  const pageRanges = $("#splitPageRanges");
+  const extractButton = $("#extractPdfPagesButton");
+  const fileName = $("#splitFileName");
+  const status = $("#splitStatus");
+  if (!input || !pageRanges || !extractButton || !fileName || !status) return;
+  splitPdfFile = null;
+  splitPdfPageCount = 0;
+  pageRanges.value = "";
+  pageRanges.disabled = true;
+  extractButton.disabled = true;
+  fileName.textContent = file ? `${file.name} · ${(file.size / (1024 * 1024)).toFixed(1)} MB` : "No PDF selected · maximum 50 MB";
+  if (!file) {
+    status.textContent = "Choose a PDF to see its page count.";
+    return;
+  }
+  if (!/\.pdf$/i.test(file.name) || file.type && file.type !== "application/pdf") {
+    input.value = "";
+    fileName.textContent = "No valid PDF selected.";
+    status.textContent = "Choose a valid PDF file.";
+    return;
+  }
+  if (file.size > MAX_PDF_BATCH_BYTES) {
+    status.textContent = "This PDF exceeds the 50 MB limit.";
+    return;
+  }
+
+  status.textContent = "Reading PDF page count locally…";
+  try {
+    const { PDFDocument } = await loadPdfLib();
+    const document = await PDFDocument.load(await file.arrayBuffer());
+    if (generation !== splitLoadGeneration) return;
+    splitPdfFile = file;
+    splitPdfPageCount = document.getPageCount();
+    pageRanges.disabled = false;
+    status.textContent = `${splitPdfPageCount} pages found. Enter the pages to include in the new PDF.`;
+    updateSplitControls();
+  } catch (error) {
+    if (generation !== splitLoadGeneration) return;
+    console.error(error);
+    status.textContent = `Could not read this PDF: ${error.message}`;
+  }
+}
+
+function parsePageRanges(value, pageCount) {
+  if (!value.trim()) throw new Error("Enter at least one page number or range.");
+  const pages = [];
+  const seen = new Set();
+  for (const part of value.split(",")) {
+    const match = part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+    if (!match) throw new Error("Use page numbers or ranges like 1-3, 5.");
+    const start = Number(match[1]);
+    const end = Number(match[2] || match[1]);
+    if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start < 1 || end < start || end > pageCount) {
+      throw new Error(`Page numbers must be between 1 and ${pageCount}; range starts must be before ends.`);
+    }
+    for (let pageNumber = start; pageNumber <= end; pageNumber += 1) {
+      if (seen.has(pageNumber)) throw new Error(`Page ${pageNumber} is listed more than once.`);
+      seen.add(pageNumber);
+      pages.push(pageNumber - 1);
+    }
+  }
+  return pages;
+}
+
+function updateSplitControls(updateMessage = true) {
+  const input = $("#splitPageRanges");
+  const button = $("#extractPdfPagesButton");
+  const status = $("#splitStatus");
+  if (!input || !button || !status) return;
+  if (!splitPdfFile || !splitPdfPageCount || splitInProgress) {
+    button.disabled = true;
+    return;
+  }
+  try {
+    const pages = parsePageRanges(input.value, splitPdfPageCount);
+    button.disabled = false;
+    if (updateMessage) status.textContent = `${pages.length} page${pages.length === 1 ? "" : "s"} selected. The original PDF will stay unchanged.`;
+  } catch (error) {
+    button.disabled = true;
+    if (updateMessage) status.textContent = error.message;
+  }
+}
+
+async function extractSelectedPages() {
+  if (splitInProgress || !splitPdfFile) return;
+  const file = splitPdfFile;
+  const fileInput = $("#splitPdfInput");
+  const rangeInput = $("#splitPageRanges");
+  const button = $("#extractPdfPagesButton");
+  const status = $("#splitStatus");
+  if (!fileInput || !rangeInput || !button || !status) return;
+  let pageIndices;
+  try {
+    pageIndices = parsePageRanges(rangeInput.value, splitPdfPageCount);
+  } catch (error) {
+    status.textContent = error.message;
+    return;
+  }
+
+  splitInProgress = true;
+  fileInput.disabled = true;
+  rangeInput.disabled = true;
+  button.disabled = true;
+  status.textContent = "Creating a new PDF from the selected pages…";
+  try {
+    const { PDFDocument } = await loadPdfLib();
+    const source = await PDFDocument.load(await file.arrayBuffer());
+    const output = await PDFDocument.create();
+    const pages = await output.copyPages(source, pageIndices);
+    pages.forEach((page) => output.addPage(page));
+    const bytes = await output.save();
+    downloadPdfBytes(bytes, "extracted-pages.pdf");
+    status.textContent = `Downloaded a new PDF with ${pageIndices.length} selected page${pageIndices.length === 1 ? "" : "s"}. Original unchanged.`;
+  } catch (error) {
+    console.error(error);
+    status.textContent = `Could not extract pages: ${error.message}`;
+  } finally {
+    const resultMessage = status.textContent;
+    splitInProgress = false;
+    fileInput.disabled = false;
+    rangeInput.disabled = !splitPdfPageCount;
+    if (!status.isConnected) {
+      const currentStatus = $("#splitStatus");
+      if (currentStatus) currentStatus.textContent = resultMessage;
+    }
+    updateSplitControls(false);
+  }
 }
 
 let tesseractPromise = null;
@@ -244,6 +731,10 @@ function bindOcrActions() {
       return;
     }
     if (ocrPreviewUrl) URL.revokeObjectURL(ocrPreviewUrl);
+    if (activeAiContext?.type === "ocr") {
+      activeAiContext = null;
+      updateAiContextUi();
+    }
     ocrPreviewUrl = URL.createObjectURL(file);
     $("#ocrPreview").src = ocrPreviewUrl;
     $("#ocrPreviewWrap").hidden = false;
@@ -255,6 +746,7 @@ function bindOcrActions() {
     $("#ocrRotationValue").value = `${event.target.value}°`;
   });
   $("#runOcr").addEventListener("click", runOcr);
+  $("#askOcrAi").addEventListener("click", selectOcrTextForAi);
   $("#copyOcrText").addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText($("#ocrResult").value);
@@ -324,6 +816,10 @@ async function runOcr() {
     return;
   }
   const button = $("#runOcr");
+  if (activeAiContext?.type === "ocr") {
+    activeAiContext = null;
+    updateAiContextUi();
+  }
   button.disabled = true;
   $("#ocrResultWrap").hidden = true;
   $("#ocrStatus").textContent = "Loading OCR engine…";
@@ -434,6 +930,30 @@ async function handleOrganizerAction(event) {
   $("#organizerStatus").textContent = `${organizerOrder.length} page${organizerOrder.length === 1 ? "" : "s"} · changes are not applied until you export.`;
 }
 
+async function loadPdfLib() {
+  if (!pdfLibPromise) {
+    pdfLibPromise = import("https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/+esm")
+      .catch((error) => {
+        pdfLibPromise = null;
+        throw new Error(`PDF editing library could not be loaded. Check your internet connection. ${error.message}`);
+      });
+  }
+  return pdfLibPromise;
+}
+
+function downloadFileBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+function downloadPdfBytes(bytes, filename) {
+  downloadFileBlob(new Blob([bytes], { type: "application/pdf" }), filename);
+}
+
 async function exportOrganizedPdf() {
   if (!organizerSource || !organizerOrder.length) {
     showToast("Open a PDF with at least one page first.");
@@ -443,7 +963,7 @@ async function exportOrganizedPdf() {
   button.disabled = true;
   button.textContent = "Preparing…";
   try {
-    const { PDFDocument, degrees } = await import("https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/+esm");
+    const { PDFDocument, degrees } = await loadPdfLib();
     const source = await PDFDocument.load(await organizerSource.arrayBuffer());
     const output = await PDFDocument.create();
     const copiedPages = await output.copyPages(source, organizerOrder);
@@ -461,12 +981,7 @@ async function exportOrganizedPdf() {
     if (author) output.setAuthor(author);
     if (subject) output.setSubject(subject);
     const bytes = await output.save();
-    const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `${organizerSource.name.replace(/\.pdf$/i, "")}-organized.pdf`;
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    downloadPdfBytes(bytes, `${organizerSource.name.replace(/\.pdf$/i, "")}-organized.pdf`);
     showToast("New organized PDF downloaded. Original file was not changed.");
   } catch (error) {
     console.error(error);
@@ -864,11 +1379,38 @@ function showToast(message) {
 function openAiPanel(prompt = "") {
   elements.aiPanel.classList.add("open");
   elements.aiPanel.setAttribute("aria-hidden", "false");
-  $("#aiContext").textContent = currentDocument ? `Current PDF: ${currentDocument.name}` : "Document support";
+  updateAiContextUi();
   if (prompt) {
     $("#sideAiInput").value = prompt;
     $("#sideAiInput").focus();
   }
+}
+
+function updateAiContextUi() {
+  const label = $("#aiContext");
+  const clearButton = $("#clearAiContext");
+  if (!label || !clearButton) return;
+  if (activeAiContext) {
+    const truncated = activeAiContext.type === "ocr"
+      && activeAiContext.text.length > MAX_AI_CONTEXT_CHARS - OCR_CONTEXT_PREFIX.length;
+    label.textContent = `${activeAiContext.label}${truncated ? " · first 4,987 characters" : ""}`;
+    clearButton.hidden = false;
+  } else {
+    label.textContent = currentDocument ? `Current PDF: ${currentDocument.name}` : "Document support";
+    clearButton.hidden = true;
+  }
+}
+
+function selectOcrTextForAi() {
+  const text = $("#ocrResult").value.trim();
+  if (!text) {
+    showToast("Run OCR first to get text for the assistant.");
+    return;
+  }
+  activeAiContext = { type: "ocr", label: "OCR text selected", text };
+  updateAiContextUi();
+  openAiPanel();
+  $("#sideAiInput").focus();
 }
 
 function closeAiPanel() {
@@ -955,7 +1497,10 @@ async function submitAi(prompt) {
   sendButtons.forEach((button) => { button.disabled = true; });
   try {
     let context = "";
-    if (pdfDoc) {
+    if (activeAiContext?.type === "ocr") {
+      answer.textContent = "Using the selected OCR text on this device…";
+      context = `${OCR_CONTEXT_PREFIX}${activeAiContext.text.slice(0, MAX_AI_CONTEXT_CHARS - OCR_CONTEXT_PREFIX.length)}`;
+    } else if (pdfDoc) {
       answer.textContent = "Finding relevant pages locally…";
       const pages = await extractPdfPagesText();
       if (!pages.some((page) => page.text)) {
@@ -986,6 +1531,10 @@ async function submitAi(prompt) {
 $$("[data-view]").forEach((button) => button.addEventListener("click", () => setView(button.dataset.view)));
 $$(".ai-trigger").forEach((button) => button.addEventListener("click", () => openAiPanel()));
 $("#closeAi").addEventListener("click", closeAiPanel);
+$("#clearAiContext").addEventListener("click", () => {
+  activeAiContext = null;
+  updateAiContextUi();
+});
 $("#openPdfButton").addEventListener("click", () => { pendingOpenView = null; elements.fileInput.click(); });
 $("#quickOpen").addEventListener("click", () => { pendingOpenView = null; elements.fileInput.click(); });
 $("#browseFiles").addEventListener("click", () => { pendingOpenView = null; elements.fileInput.click(); });
