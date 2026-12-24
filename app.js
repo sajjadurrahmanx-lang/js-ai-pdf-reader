@@ -178,7 +178,7 @@ function createFeatureContent(view) {
       </article>
       <article class="feature-card converter-workspace">
         <h2>PDF to Word</h2>
-        <p>Make an editable <code>.docx</code> from a PDF's selectable text. Text stays in this browser; complex formatting and images are not preserved. Scanned PDFs need OCR first.</p>
+        <p>Make an editable <code>.docx</code> from selectable PDF text, with repeated columns reconstructed as Word tables. Complex merged cells, exact spacing, and images may need adjustment. Scanned PDFs need OCR first.</p>
         <label class="converter-file-button" for="pdfToWordInput">＋ Choose PDF file<input id="pdfToWordInput" type="file" accept="application/pdf,.pdf" /></label>
         <p id="pdfToWordFileName" class="converter-file-name">No PDF selected · maximum 50 MB</p>
         <button id="convertPdfToWordButton" class="primary-button" type="button" disabled>Convert and download Word file</button>
@@ -319,7 +319,9 @@ async function loadDocx() {
   if (!docxPromise) {
     docxPromise = import("https://cdn.jsdelivr.net/npm/docx@8.5.0/+esm")
       .then((module) => {
-        if (!module.Document || !module.Paragraph || !module.TextRun || !module.PageBreak || !module.Packer) {
+        if (!module.Document || !module.Paragraph || !module.TextRun || !module.PageBreak
+          || !module.Table || !module.TableRow || !module.TableCell || !module.WidthType
+          || !module.BorderStyle || !module.Packer) {
           throw new Error("Word document library did not initialize.");
         }
         return module;
@@ -330,6 +332,82 @@ async function loadDocx() {
       });
   }
   return docxPromise;
+}
+
+function extractPdfTextLines(items) {
+  const positionedItems = items
+    .filter((item) => typeof item.str === "string" && item.str.trim() && Array.isArray(item.transform))
+    .map((item) => {
+      const fontSize = Math.abs(item.transform[3]) || Math.abs(item.height) || 10;
+      return {
+        text: item.str.replace(/\s+/g, " ").trim(),
+        x: item.transform[4],
+        y: item.transform[5],
+        width: Math.max(0, Number(item.width) || 0),
+        fontSize,
+      };
+    })
+    .filter((item) => Number.isFinite(item.x) && Number.isFinite(item.y))
+    .sort((left, right) => right.y - left.y || left.x - right.x);
+
+  const groupedLines = [];
+  positionedItems.forEach((item) => {
+    const lastLine = groupedLines[groupedLines.length - 1];
+    const tolerance = Math.max(2, Math.min(5, item.fontSize * 0.3));
+    if (!lastLine || Math.abs(lastLine.y - item.y) > tolerance) {
+      groupedLines.push({ y: item.y, fontSize: item.fontSize, items: [item] });
+    } else {
+      lastLine.items.push(item);
+      lastLine.y = (lastLine.y * (lastLine.items.length - 1) + item.y) / lastLine.items.length;
+      lastLine.fontSize = Math.max(lastLine.fontSize, item.fontSize);
+    }
+  });
+
+  return groupedLines.map((line) => {
+    const cells = [];
+    const gapThreshold = Math.max(10, line.fontSize * 1.15);
+    line.items.sort((left, right) => left.x - right.x);
+    line.items.forEach((item) => {
+      const previousCell = cells[cells.length - 1];
+      const gap = previousCell ? item.x - previousCell.right : 0;
+      if (!previousCell || gap > gapThreshold) {
+        cells.push({ text: item.text, x: item.x, right: item.x + item.width });
+      } else {
+        previousCell.text += `${gap > 1 ? " " : ""}${item.text}`;
+        previousCell.right = Math.max(previousCell.right, item.x + item.width);
+      }
+    });
+    return { y: line.y, fontSize: line.fontSize, cells };
+  }).filter((line) => line.cells.length);
+}
+
+function isAlignedTableRow(firstRow, previousRow, candidateRow) {
+  if (candidateRow.cells.length !== firstRow.cells.length) return false;
+  const rowGap = previousRow.y - candidateRow.y;
+  if (rowGap > Math.max(18, previousRow.fontSize * 2.8)) return false;
+  const alignmentTolerance = Math.max(10, firstRow.fontSize * 1.25);
+  return candidateRow.cells.every((cell, index) => Math.abs(cell.x - firstRow.cells[index].x) <= alignmentTolerance);
+}
+
+function createWordTable(rows, { Table, TableRow, TableCell, Paragraph, TextRun, WidthType, BorderStyle }) {
+  const border = { style: BorderStyle.SINGLE, size: 4, color: "A6A6A6" };
+  const borders = {
+    top: border,
+    bottom: border,
+    left: border,
+    right: border,
+    insideHorizontal: border,
+    insideVertical: border,
+  };
+  return new Table({
+    width: { size: 100, type: WidthType.PERCENTAGE },
+    borders,
+    rows: rows.map((row) => new TableRow({
+      children: row.cells.map((cell) => new TableCell({
+        children: [new Paragraph({ children: [new TextRun(cell.text)] })],
+      })),
+    })),
+  });
 }
 
 async function convertPdfToWord(file, button, status) {
@@ -353,27 +431,41 @@ async function convertPdfToWord(file, button, status) {
       status.textContent = `Extracting text from page ${pageNumber} of ${pdf.numPages} locally…`;
       const page = await pdf.getPage(pageNumber);
       const content = await page.getTextContent();
-      const text = content.items
-        .map((item) => typeof item.str === "string" ? `${item.str}${item.hasEOL ? "\n" : " "}` : "")
-        .join("")
-        .replace(/[ \t]+\n/g, "\n")
-        .replace(/\n{3,}/g, "\n\n")
-        .trim();
-      pages.push(text);
-      if (text) hasSelectableText = true;
+      const lines = extractPdfTextLines(content.items);
+      pages.push(lines);
+      if (lines.length) hasSelectableText = true;
     }
     if (!hasSelectableText) {
       throw new Error("No selectable text found. This looks like a scanned PDF; OCR for PDF pages is not available in this converter yet.");
     }
 
     status.textContent = "Creating the editable Word document…";
-    const { Document, Paragraph, TextRun, PageBreak, Packer } = await loadDocx();
+    const { Document, Paragraph, TextRun, PageBreak, Table, TableRow, TableCell, WidthType, BorderStyle, Packer } = await loadDocx();
     const children = [];
-    pages.forEach((text, pageIndex) => {
+    pages.forEach((lines, pageIndex) => {
       if (pageIndex > 0) children.push(new Paragraph({ children: [new PageBreak()] }));
-      text.split(/\n/).forEach((line) => {
-        if (line.trim()) children.push(new Paragraph({ children: [new TextRun(line.trim())] }));
-      });
+      let lineIndex = 0;
+      while (lineIndex < lines.length) {
+        const firstRow = lines[lineIndex];
+        const tableRows = [firstRow];
+        let nextLineIndex = lineIndex + 1;
+        if (firstRow.cells.length >= 2) {
+          while (nextLineIndex < lines.length
+            && isAlignedTableRow(firstRow, tableRows[tableRows.length - 1], lines[nextLineIndex])) {
+            tableRows.push(lines[nextLineIndex]);
+            nextLineIndex += 1;
+          }
+        }
+
+        if (tableRows.length >= 2) {
+          children.push(createWordTable(tableRows, { Table, TableRow, TableCell, Paragraph, TextRun, WidthType, BorderStyle }));
+          lineIndex = nextLineIndex;
+        } else {
+          const text = firstRow.cells.map((cell) => cell.text).join("  |  ");
+          children.push(new Paragraph({ children: [new TextRun(text)] }));
+          lineIndex += 1;
+        }
+      }
     });
     const document = new Document({
       title: file.name.replace(/\.pdf$/i, ""),
