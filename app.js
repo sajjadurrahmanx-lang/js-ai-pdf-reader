@@ -317,7 +317,7 @@ function bindPdfToWordActions() {
     }
     status.textContent = $("#pdfToWordModeLayout").checked
       ? "Ready. PDF pages will be preserved as images in Word."
-      : "Ready. Selectable text will be converted to editable paragraphs and simple tables.";
+      : "Ready. Selectable text will be converted to editable paragraphs and tables detected from PDF borders.";
   };
   fileInput.addEventListener("change", () => {
     const file = fileInput.files?.[0];
@@ -348,62 +348,176 @@ async function loadDocx() {
   return docxPromise;
 }
 
-function extractPdfTextLines(items) {
-  const positionedItems = items
+function scanPdfTableRegions(canvas) {
+  const context = canvas.getContext("2d", { willReadFrequently: true });
+  if (!context) return [];
+  const { width, height } = canvas;
+  const pixels = context.getImageData(0, 0, width, height).data;
+  const isInk = (x, y) => {
+    const offset = (y * width + x) * 4;
+    return pixels[offset] < 165 && pixels[offset + 1] < 165 && pixels[offset + 2] < 165;
+  };
+
+  const horizontalLines = [];
+  const minimumHorizontalRun = Math.max(80, Math.floor(width * 0.2));
+  for (let y = 0; y < height; y += 1) {
+    let runStart = -1;
+    let bestStart = -1;
+    let bestEnd = -1;
+    for (let x = 0; x <= width; x += 1) {
+      if (x < width && isInk(x, y)) {
+        if (runStart < 0) runStart = x;
+      } else if (runStart >= 0) {
+        if (x - runStart > bestEnd - bestStart) {
+          bestStart = runStart;
+          bestEnd = x;
+        }
+        runStart = -1;
+      }
+    }
+    if (bestEnd - bestStart < minimumHorizontalRun) continue;
+    const line = { y, left: bestStart, right: bestEnd };
+    const previous = horizontalLines[horizontalLines.length - 1];
+    if (previous && y - previous.y <= 2) {
+      previous.y = Math.round((previous.y + y) / 2);
+      previous.left = Math.min(previous.left, line.left);
+      previous.right = Math.max(previous.right, line.right);
+    } else {
+      horizontalLines.push(line);
+    }
+  }
+
+  const verticalCandidates = [];
+  const minimumVerticalRun = Math.max(18, Math.floor(height * 0.018));
+  for (let x = 0; x < width; x += 1) {
+    const segments = [];
+    let runStart = -1;
+    for (let y = 0; y <= height; y += 1) {
+      if (y < height && isInk(x, y)) {
+        if (runStart < 0) runStart = y;
+      } else if (runStart >= 0) {
+        if (y - runStart >= minimumVerticalRun) segments.push({ start: runStart, end: y });
+        runStart = -1;
+      }
+    }
+    if (segments.length) verticalCandidates.push({ x, segments });
+  }
+
+  const verticalTracks = [];
+  verticalCandidates.forEach((candidate) => {
+    const previous = verticalTracks[verticalTracks.length - 1];
+    if (previous && candidate.x - previous.lastX <= 2) {
+      previous.x = (previous.x * previous.count + candidate.x) / (previous.count + 1);
+      previous.count += 1;
+      previous.lastX = candidate.x;
+      previous.segments.push(...candidate.segments);
+    } else {
+      verticalTracks.push({
+        x: candidate.x,
+        lastX: candidate.x,
+        count: 1,
+        segments: candidate.segments,
+      });
+    }
+  });
+  verticalTracks.forEach((track) => {
+    const merged = [];
+    track.segments.sort((left, right) => left.start - right.start);
+    track.segments.forEach((segment) => {
+      const previous = merged[merged.length - 1];
+      if (previous && segment.start <= previous.end + 4) {
+        previous.end = Math.max(previous.end, segment.end);
+      } else {
+        merged.push({ ...segment });
+      }
+    });
+    track.segments = merged;
+  });
+
+  const rowIntervals = [];
+  for (let index = 0; index < horizontalLines.length - 1; index += 1) {
+    const top = horizontalLines[index];
+    const bottom = horizontalLines[index + 1];
+    if (bottom.y - top.y < 6 || bottom.y - top.y > height * 0.45) continue;
+    const left = Math.max(top.left, bottom.left);
+    const right = Math.min(top.right, bottom.right);
+    if (right - left < width * 0.2) continue;
+
+    const boundaries = verticalTracks
+      .filter((track) => track.x >= left - 12 && track.x <= right + 12
+        && track.segments.some((segment) => segment.start <= top.y + 4 && segment.end >= bottom.y - 4))
+      .map((track) => track.x);
+    if (boundaries.length < 2) continue;
+    boundaries.sort((a, b) => a - b);
+    const edgeTolerance = Math.max(12, (right - left) * 0.05);
+    if (Math.abs(boundaries[0] - left) > edgeTolerance
+      || Math.abs(boundaries[boundaries.length - 1] - right) > edgeTolerance) continue;
+    rowIntervals.push({ top: top.y, bottom: bottom.y, left, right, boundaries });
+  }
+
+  const regions = [];
+  rowIntervals.forEach((row) => {
+    const current = regions[regions.length - 1];
+    if (current && Math.abs(current.bottom - row.top) <= 4
+      && Math.abs(current.left - row.left) <= 18
+      && Math.abs(current.right - row.right) <= 18) {
+      current.rows.push(row);
+      current.bottom = row.bottom;
+    } else {
+      regions.push({ top: row.top, bottom: row.bottom, left: row.left, right: row.right, rows: [row] });
+    }
+  });
+  return regions.filter((region) => region.rows.length >= 2).map((region) => {
+    const anchors = region.rows.flatMap((row) => row.boundaries).sort((a, b) => a - b);
+    const mergedAnchors = [];
+    anchors.forEach((anchor) => {
+      const previous = mergedAnchors[mergedAnchors.length - 1];
+      if (previous && anchor - previous.max <= 7) {
+        previous.value = (previous.value * previous.count + anchor) / (previous.count + 1);
+        previous.count += 1;
+        previous.max = anchor;
+      } else {
+        mergedAnchors.push({ value: anchor, max: anchor, count: 1 });
+      }
+    });
+    return { ...region, anchors: mergedAnchors.map((anchor) => anchor.value) };
+  });
+}
+
+function positionPdfTextItems(items, viewport) {
+  return items
     .filter((item) => typeof item.str === "string" && item.str.trim() && Array.isArray(item.transform))
     .map((item) => {
-      const fontSize = Math.abs(item.transform[3]) || Math.abs(item.height) || 10;
+      const [x, y] = viewport.convertToViewportPoint(item.transform[4], item.transform[5]);
       return {
         text: item.str.replace(/\s+/g, " ").trim(),
-        x: item.transform[4],
-        y: item.transform[5],
-        width: Math.max(0, Number(item.width) || 0),
-        fontSize,
+        x,
+        y,
+        width: Math.max(0, Number(item.width) || 0) * viewport.scale,
+        fontSize: Math.abs(item.transform[3]) * viewport.scale || 10,
       };
     })
     .filter((item) => Number.isFinite(item.x) && Number.isFinite(item.y))
-    .sort((left, right) => right.y - left.y || left.x - right.x);
+    .sort((left, right) => left.y - right.y || left.x - right.x);
+}
 
-  const groupedLines = [];
-  positionedItems.forEach((item) => {
-    const lastLine = groupedLines[groupedLines.length - 1];
+function groupPdfItemsByLine(items) {
+  const lines = [];
+  items.forEach((item) => {
+    const lastLine = lines[lines.length - 1];
     const tolerance = Math.max(2, Math.min(5, item.fontSize * 0.3));
     if (!lastLine || Math.abs(lastLine.y - item.y) > tolerance) {
-      groupedLines.push({ y: item.y, fontSize: item.fontSize, items: [item] });
+      lines.push({ y: item.y, fontSize: item.fontSize, items: [item] });
     } else {
       lastLine.items.push(item);
       lastLine.y = (lastLine.y * (lastLine.items.length - 1) + item.y) / lastLine.items.length;
       lastLine.fontSize = Math.max(lastLine.fontSize, item.fontSize);
     }
   });
-
-  return groupedLines.map((line) => {
-    const cells = [];
-    const gapThreshold = Math.max(10, line.fontSize * 1.15);
-    line.items.sort((left, right) => left.x - right.x);
-    line.items.forEach((item) => {
-      const previousCell = cells[cells.length - 1];
-      const gap = previousCell ? item.x - previousCell.right : 0;
-      if (!previousCell || gap > gapThreshold) {
-        cells.push({ text: item.text, x: item.x, right: item.x + item.width });
-      } else {
-        previousCell.text += `${gap > 1 ? " " : ""}${item.text}`;
-        previousCell.right = Math.max(previousCell.right, item.x + item.width);
-      }
-    });
-    return { y: line.y, fontSize: line.fontSize, cells };
-  }).filter((line) => line.cells.length);
+  return lines;
 }
 
-function isAlignedTableRow(firstRow, previousRow, candidateRow) {
-  if (candidateRow.cells.length !== firstRow.cells.length) return false;
-  const rowGap = previousRow.y - candidateRow.y;
-  if (rowGap > Math.max(18, previousRow.fontSize * 2.8)) return false;
-  const alignmentTolerance = Math.max(10, firstRow.fontSize * 1.25);
-  return candidateRow.cells.every((cell, index) => Math.abs(cell.x - firstRow.cells[index].x) <= alignmentTolerance);
-}
-
-function createWordTable(rows, { Table, TableRow, TableCell, Paragraph, TextRun, WidthType, BorderStyle }) {
+function createDetectedWordTable(region, textItems, consumedItems, { Table, TableRow, TableCell, Paragraph, TextRun, WidthType, BorderStyle }) {
   const border = { style: BorderStyle.SINGLE, size: 4, color: "A6A6A6" };
   const borders = {
     top: border,
@@ -413,15 +527,86 @@ function createWordTable(rows, { Table, TableRow, TableCell, Paragraph, TextRun,
     insideHorizontal: border,
     insideVertical: border,
   };
+  const nearestAnchorIndex = (value) => region.anchors.reduce((bestIndex, anchor, index) => (
+    Math.abs(anchor - value) < Math.abs(region.anchors[bestIndex] - value) ? index : bestIndex
+  ), 0);
+
   return new Table({
     width: { size: 100, type: WidthType.PERCENTAGE },
     borders,
-    rows: rows.map((row) => new TableRow({
-      children: row.cells.map((cell) => new TableCell({
-        children: [new Paragraph({ children: [new TextRun(cell.text)] })],
-      })),
-    })),
+    rows: region.rows.map((row) => {
+      const rowCells = [];
+      const boundaries = [...row.boundaries].sort((a, b) => a - b);
+      for (let index = 0; index < boundaries.length - 1; index += 1) {
+        const left = boundaries[index];
+        const right = boundaries[index + 1];
+        if (right - left < 2) continue;
+        const startColumn = nearestAnchorIndex(left);
+        const endColumn = nearestAnchorIndex(right);
+        const columnSpan = Math.max(1, endColumn - startColumn);
+        const cellItems = textItems.filter((item) => {
+          const centerX = item.x + item.width / 2;
+          return item.y >= row.top - 3 && item.y <= row.bottom + 3
+            && centerX >= left - 2 && centerX <= right + 2;
+        });
+        cellItems.forEach((item) => consumedItems.add(item));
+        const cellLines = groupPdfItemsByLine(cellItems);
+        const cellParagraphs = cellLines.map((line) => new Paragraph({
+          children: [new TextRun(line.items
+            .sort((a, b) => a.x - b.x)
+            .map((item) => item.text)
+            .join(" "))],
+        }));
+        rowCells.push(new TableCell({
+          ...(columnSpan > 1 ? { columnSpan } : {}),
+          children: cellParagraphs.length
+            ? cellParagraphs
+            : [new Paragraph({ children: [new TextRun("")] })],
+        }));
+      }
+      return new TableRow({ children: rowCells });
+    }),
   });
+}
+
+async function buildEditablePdfPageBlocks(page, docxTypes) {
+  const viewport = page.getViewport({ scale: 1.5 });
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.ceil(viewport.width);
+  canvas.height = Math.ceil(viewport.height);
+  try {
+    const context = canvas.getContext("2d", { willReadFrequently: true });
+    if (!context) throw new Error("Could not create a canvas to inspect PDF table borders.");
+    await page.render({ canvasContext: context, viewport }).promise;
+    const regions = scanPdfTableRegions(canvas);
+    const content = await page.getTextContent();
+    const textItems = positionPdfTextItems(content.items, viewport);
+    const consumedItems = new Set();
+    const blocks = regions.map((region) => ({
+      y: region.top,
+      element: createDetectedWordTable(region, textItems, consumedItems, docxTypes),
+    }));
+
+    groupPdfItemsByLine(textItems.filter((item) => !consumedItems.has(item))).forEach((line) => {
+      const orderedItems = line.items.sort((a, b) => a.x - b.x);
+      const text = orderedItems.reduce((result, item, index) => (
+        `${result}${index ? " " : ""}${item.text}`
+      ), "");
+      if (text.trim()) {
+        blocks.push({
+          y: line.y,
+          element: new docxTypes.Paragraph({ children: [new docxTypes.TextRun(text)] }),
+        });
+      }
+    });
+    return {
+      blocks: blocks.sort((left, right) => left.y - right.y),
+      hasSelectableText: textItems.length > 0,
+    };
+  } finally {
+    canvas.width = 0;
+    canvas.height = 0;
+  }
 }
 
 async function renderPdfPageImage(page) {
@@ -490,10 +675,18 @@ async function convertPdfToWord(file, button, status) {
       for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
         status.textContent = `Extracting text from page ${pageNumber} of ${pdf.numPages} locally…`;
         const page = await pdf.getPage(pageNumber);
-        const content = await page.getTextContent();
-        const lines = extractPdfTextLines(content.items);
-        pages.push(lines);
-        if (lines.length) hasSelectableText = true;
+        if (pageNumber === 1) {
+          const pageViewport = page.getViewport({ scale: 1 });
+          firstPageSize = {
+            width: Math.round(pageViewport.width * 20),
+            height: Math.round(pageViewport.height * 20),
+          };
+        }
+        const pageResult = await buildEditablePdfPageBlocks(page, {
+          Table, TableRow, TableCell, Paragraph, TextRun, WidthType, BorderStyle,
+        });
+        pages.push(pageResult.blocks);
+        if (pageResult.hasSelectableText) hasSelectableText = true;
       }
       if (!hasSelectableText) {
         throw new Error("No selectable text found. Choose “Keep PDF layout” for scanned pages.");
@@ -501,29 +694,7 @@ async function convertPdfToWord(file, button, status) {
 
       for (let pageIndex = 0; pageIndex < pages.length; pageIndex += 1) {
         if (pageIndex > 0) children.push(new Paragraph({ children: [new PageBreak()] }));
-        const lines = pages[pageIndex];
-        let lineIndex = 0;
-        while (lineIndex < lines.length) {
-          const firstRow = lines[lineIndex];
-          const tableRows = [firstRow];
-          let nextLineIndex = lineIndex + 1;
-          if (firstRow.cells.length >= 2) {
-            while (nextLineIndex < lines.length
-              && isAlignedTableRow(firstRow, tableRows[tableRows.length - 1], lines[nextLineIndex])) {
-              tableRows.push(lines[nextLineIndex]);
-              nextLineIndex += 1;
-            }
-          }
-
-          if (tableRows.length >= 2) {
-            children.push(createWordTable(tableRows, { Table, TableRow, TableCell, Paragraph, TextRun, WidthType, BorderStyle }));
-            lineIndex = nextLineIndex;
-          } else {
-            const text = firstRow.cells.map((cell) => cell.text).join("  |  ");
-            children.push(new Paragraph({ children: [new TextRun(text)] }));
-            lineIndex += 1;
-          }
-        }
+        pages[pageIndex].forEach((block) => children.push(block.element));
       }
     }
 
@@ -533,7 +704,9 @@ async function convertPdfToWord(file, button, status) {
       section.properties = {
         page: {
           size: firstPageSize,
-          margin: { top: 0, right: 0, bottom: 0, left: 0 },
+          margin: mode === "layout"
+            ? { top: 0, right: 0, bottom: 0, left: 0 }
+            : { top: 720, right: 720, bottom: 720, left: 720 },
         },
       };
     }
@@ -545,7 +718,7 @@ async function convertPdfToWord(file, button, status) {
     downloadFileBlob(wordFile, `${file.name.replace(/\.pdf$/i, "") || "document"}.docx`);
     status.textContent = mode === "layout"
       ? "Layout-preserving Word document downloaded. Each PDF page is an image, so its tables look the same but text is not editable."
-      : "Editable Word document downloaded. Text is editable; complex table layout may differ from the PDF.";
+      : "Editable Word document downloaded. Detected PDF border grids were rebuilt as Word tables; merged cells and spacing may still differ.";
   } catch (error) {
     console.error(error);
     status.textContent = error.message || "Could not convert this PDF to Word.";
