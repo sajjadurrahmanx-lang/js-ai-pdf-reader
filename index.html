@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f6fa" />
+    <title>JS AI PDF Reader</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <button class="brand" type="button" data-view="dashboard" aria-label="Dashboard">
+          <span class="brand-mark">JS</span>
+          <span>JS AI <small>PDF READER</small></span>
+        </button>
+        <p class="nav-label">WORKSPACE</p>
+        <nav class="nav" aria-label="Main menu">
+          <button class="nav-item active" type="button" data-view="dashboard"><span class="nav-icon">⌂</span><span>Dashboard</span></button>
+          <button class="nav-item" type="button" data-view="reader"><span class="nav-icon">▤</span><span>PDF Reader</span></button>
+          <button class="nav-item" type="button" data-view="editor"><span class="nav-icon">✎</span><span>PDF Editor</span></button>
+          <button class="nav-item" type="button" data-view="converter"><span class="nav-icon">⇄</span><span>Convert PDF</span></button>
+          <button class="nav-item" type="button" data-view="create"><span class="nav-icon">＋</span><span>Create PDF</span></button>
+          <button class="nav-item" type="button" data-view="pages"><span class="nav-icon">▦</span><span>Page Organizer</span></button>
+          <button class="nav-item" type="button" data-view="merge"><span class="nav-icon">◫</span><span>Merge & Split</span></button>
+          <button class="nav-item" type="button" data-view="tools"><span class="nav-icon">⚙</span><span>PDF Tools</span></button>
+          <button class="nav-item" type="button" data-view="scanner"><span class="nav-icon">▣</span><span>Document Scanner</span></button>
+          <button class="nav-item" type="button" data-view="ocr"><span class="nav-icon">T</span><span>OCR & Extract</span></button>
+          <button class="nav-item" type="button" data-view="organizer"><span class="nav-icon">▤</span><span>My Documents</span></button>
+          <button class="nav-item" type="button" data-view="challan"><span class="nav-icon">▧</span><span>Delivery Challan</span></button>
+          <button class="nav-item" type="button" data-view="ai"><span class="nav-icon">✦</span><span>AI Assistant</span></button>
+        </nav>
+        <div class="sidebar-bottom">
+          <button class="nav-item" type="button" data-view="settings"><span class="nav-icon">⚙</span><span>Settings</span></button>
+          <div class="storage-note"><span class="storage-dot"></span><span>Files stay on this device</span></div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <button class="menu-button" id="menuButton" type="button" aria-label="Open menu">☰</button>
+          <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="pageTitle">Dashboard</strong></div>
+          <div class="top-actions">
+            <button class="top-ai-button ai-trigger" type="button"><span>✦</span> AI Support</button>
+            <button class="avatar-button" type="button" aria-label="Settings" data-view="settings">JS</button>
+          </div>
+        </header>
+
+        <section id="dashboardView" class="view active">
+          <div class="welcome-row">
+            <div><p class="eyebrow">YOUR DOCUMENT WORKSPACE</p><h1>Good day. What would you like to do?</h1><p class="subheading">Read, organize, and understand your documents in one place.</p></div>
+            <button class="primary-button" id="openPdfButton" type="button"><span>＋</span> Open a PDF</button>
+          </div>
+          <section class="quick-grid" aria-label="Quick actions">
+            <button class="quick-card" id="quickOpen" type="button"><span class="quick-icon purple">▤</span><span><strong>Read a PDF</strong><small>Open and explore a document</small></span><b>→</b></button>
+            <button class="quick-card" type="button" data-view="converter"><span class="quick-icon blue">⇄</span><span><strong>Convert files</strong><small>PDF and document formats</small></span><b>→</b></button>
+            <button class="quick-card" type="button" data-view="merge"><span class="quick-icon green">◫</span><span><strong>Merge PDFs</strong><small>Bring documents together</small></span><b>→</b></button>
+            <button class="quick-card" type="button" data-view="scanner"><span class="quick-icon amber">▣</span><span><strong>Scan a document</strong><small>Turn pages into a PDF</small></span><b>→</b></button>
+          </section>
+
+          <section class="dashboard-columns">
+            <div class="panel documents-panel">
+              <div class="panel-heading"><div><p class="eyebrow">YOUR LIBRARY</p><h2>Recent documents</h2></div><button id="browseFiles" class="subtle-button" type="button">Open file</button></div>
+              <div id="recentFiles" class="recent-files"><div class="empty-library"><span class="empty-file-icon">▤</span><strong>Your documents will appear here</strong><p>Open a PDF to start reading. Recent files are saved in this browser.</p></div></div>
+            </div>
+            <div class="panel assistant-card">
+              <div class="assistant-heading"><span class="assistant-logo">✦</span><div><p class="eyebrow">YOUR DOCUMENT COPILOT</p><h2>Ask your AI assistant</h2></div><button class="mini-ai-button ai-trigger" type="button" aria-label="Open AI Support">✦</button></div>
+              <p class="assistant-description">Get help understanding documents, finding information, or choosing the right PDF tool.</p>
+              <div class="prompt-chips">
+                <button type="button" data-prompt="Summarize my document">Summarize a document</button>
+                <button type="button" data-prompt="Find key information in my document">Find key information</button>
+                <button type="button" data-prompt="Explain this document in simple terms">Explain a document</button>
+              </div>
+              <form id="dashboardAiForm" class="assistant-input"><input id="dashboardAiInput" type="text" placeholder="Ask a question..." aria-label="Ask AI" /><button type="submit" aria-label="Send question">➜</button></form>
+            </div>
+          </section>
+
+          <section class="tools-section">
+            <div class="section-heading"><div><p class="eyebrow">EXPLORE</p><h2>All PDF tools</h2></div><span class="tools-count">13 tools</span></div>
+            <div class="tools-grid">
+              <button type="button" data-view="reader"><span>▤</span><strong>Read PDF</strong><small>View & navigate</small></button>
+              <button type="button" data-view="editor"><span>✎</span><strong>Edit PDF</strong><small>Annotate & mark up</small></button>
+              <button type="button" data-view="converter"><span>⇄</span><strong>Convert</strong><small>PDF & documents</small></button>
+              <button type="button" data-view="create"><span>＋</span><strong>Create PDF</strong><small>Images & text</small></button>
+              <button type="button" data-view="pages"><span>▦</span><strong>Organize pages</strong><small>Reorder & rotate</small></button>
+              <button type="button" data-view="merge"><span>◫</span><strong>Merge & split</strong><small>Combine or extract</small></button>
+              <button type="button" data-view="tools"><span>⚙</span><strong>PDF tools</strong><small>Compress & protect</small></button>
+              <button type="button" data-view="scanner"><span>▣</span><strong>Scanner</strong><small>Capture pages</small></button>
+              <button type="button" data-view="ocr"><span>T</span><strong>OCR & extract</strong><small>Recognize text</small></button>
+              <button type="button" data-view="organizer"><span>▤</span><strong>My documents</strong><small>Search & organize</small></button>
+              <button type="button" data-view="challan"><span>▧</span><strong>Delivery challan</strong><small>Create a template</small></button>
+              <button type="button" data-view="ai"><span>✦</span><strong>AI Assistant</strong><small>Ask about documents</small></button>
+              <button type="button" data-view="settings"><span>⚙</span><strong>Settings</strong><small>Privacy & preferences</small></button>
+            </div>
+          </section>
+        </section>
+
+        <section id="readerView" class="view reader-view">
+          <div class="reader-filebar"><div class="file-title"><span class="pdf-badge">PDF</span><strong id="readerFileName">No document open</strong></div><div class="reader-file-actions"><button id="bookmarkButton" type="button" title="Bookmark page">☆ Bookmark</button><button id="downloadPdf" type="button" title="Download original PDF">↓ Download</button><button class="ai-trigger reader-ai-trigger" type="button">✦ AI Support</button></div></div>
+          <div class="reader-toolbar">
+            <div class="toolbar-group page-controls"><button id="prevPage" type="button" title="Previous page">‹</button><label><input id="pageNumber" type="number" min="1" value="1" aria-label="Current page" /><span id="pageCount">of 0</span></label><button id="nextPage" type="button" title="Next page">›</button></div>
+            <div class="toolbar-group"><button id="zoomOut" type="button" title="Zoom out">−</button><span id="zoomLabel">100%</span><button id="zoomIn" type="button" title="Zoom in">＋</button><button id="fitWidth" type="button" title="Fit width">↔</button></div>
+            <div class="toolbar-group reader-tools"><button id="rotatePage" type="button" title="Rotate page">↻</button><button id="nightMode" type="button" title="Night mode">◐</button><button id="scrollMode" class="active" type="button" title="Continuous scroll" aria-pressed="true">☷</button><button id="readAloud" type="button" title="Read page aloud">🔊</button><button id="outlineToggle" type="button" title="Document outline">☰</button></div>
+            <form id="findForm" class="find-form"><input id="findInput" type="search" placeholder="Find in PDF" aria-label="Find in PDF" /><button type="submit" title="Search">⌕</button><span id="findCount"></span></form>
+          </div>
+          <div class="reader-content">
+            <aside class="thumbnail-sidebar"><div class="side-tabs"><button class="side-tab active" data-panel="thumbnails" type="button">Pages</button><button class="side-tab" data-panel="outline" type="button">Outline</button><button class="side-tab" data-panel="bookmarks" type="button">Saved</button></div><div id="thumbnails" class="thumbnail-list"></div><div id="outlineList" class="outline-list" hidden></div><div id="bookmarkList" class="outline-list" hidden></div></aside>
+            <div class="pdf-stage" id="pdfStage"><div id="pdfEmpty" class="pdf-empty"><div class="pdf-empty-icon">PDF</div><h2>Open a PDF to begin</h2><p>Your document stays on your device.</p><button id="readerOpen" class="primary-button" type="button">Choose PDF</button></div><div id="pdfPages" class="pdf-pages" hidden></div></div>
+          </div>
+        </section>
+
+        <section id="featureView" class="view feature-view">
+          <div class="feature-header"><div><p class="eyebrow">JS AI PDF READER</p><h1 id="featureTitle">Workspace</h1><p id="featureDescription"></p></div><button class="top-ai-button ai-trigger" type="button"><span>✦</span> AI Support</button></div>
+          <div id="featureContent" class="feature-content"></div>
+        </section>
+      </main>
+    </div>
+
+    <aside class="ai-panel" id="aiPanel" aria-label="AI Assistant" aria-hidden="true">
+      <div class="ai-panel-header"><div><span class="assistant-logo">✦</span><div><strong>AI Assistant</strong><small id="aiContext">Document support</small></div></div><button id="closeAi" type="button" aria-label="Close AI Assistant">×</button></div>
+      <div id="chatThread" class="chat-thread"><div class="chat-message assistant">Hi! I can answer from your open PDF using a local model. Your PDF text stays on this device. Set up Ollama in Settings to enable answers.</div></div>
+      <form id="sideAiForm" class="side-ai-form"><textarea id="sideAiInput" rows="3" placeholder="Ask about your PDF or a tool..."></textarea><button type="submit">Send</button></form>
+    </aside>
+    <input id="pdfFileInput" type="file" accept="application/pdf,.pdf" hidden />
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1081 @@
+const $ = (selector) => document.querySelector(selector);
+const $$ = (selector) => [...document.querySelectorAll(selector)];
+const DB_NAME = "js-ai-pdf-reader";
+const DB_STORE = "documents";
+const RECENT_KEY = "js-ai-pdf-recent";
+const BOOKMARK_KEY = "js-ai-pdf-bookmarks";
+
+const elements = {
+  sidebar: $("#sidebar"),
+  fileInput: $("#pdfFileInput"),
+  readerFileName: $("#readerFileName"),
+  pdfEmpty: $("#pdfEmpty"),
+  pdfPages: $("#pdfPages"),
+  pdfStage: $("#pdfStage"),
+  pageNumber: $("#pageNumber"),
+  pageCount: $("#pageCount"),
+  zoomLabel: $("#zoomLabel"),
+  thumbnails: $("#thumbnails"),
+  outlineList: $("#outlineList"),
+  bookmarkList: $("#bookmarkList"),
+  recentFiles: $("#recentFiles"),
+  toast: $("#toast"),
+  aiPanel: $("#aiPanel"),
+  chatThread: $("#chatThread"),
+};
+
+const featureInfo = {
+  editor: ["PDF Editor", "Add text, mark up, highlight, and sign your documents."],
+  converter: ["Convert PDF", "Convert between PDF, Office documents, images, and text."],
+  create: ["Create PDF", "Create a PDF from images, text, or multiple documents."],
+  pages: ["Page Organizer", "Reorder, rotate, or remove PDF pages and edit basic metadata."],
+  merge: ["Merge & Split", "Combine PDFs or extract selected page ranges."],
+  tools: ["PDF Tools", "Compress, protect, number, stamp, or watermark a PDF."],
+  scanner: ["Document Scanner", "Capture pages with a camera, then crop and enhance them."],
+  ocr: ["OCR & Extract", "Recognize Bangla and English text and extract document content."],
+  organizer: ["My Documents", "Browse recent files, favorites, tags, and document search."],
+  challan: ["Delivery Challan", "Prepare a delivery challan from a reusable template."],
+  ai: ["AI Assistant", "Ask about documents, summarize, translate, compare, or extract details."],
+  settings: ["Settings", "Manage appearance, local storage, privacy, and AI provider settings."],
+};
+
+let dbPromise;
+let pdfJsPromise;
+let pdfDoc = null;
+let currentDocument = null;
+let currentPage = 1;
+let zoom = 1;
+let rotation = 0;
+let pageObserver = null;
+let renderGeneration = 0;
+let currentView = "dashboard";
+let continuousScrolling = true;
+let organizerSource = null;
+let organizerOrder = [];
+let organizerRotations = {};
+let pendingOpenView = null;
+let pdfTextCache = { documentId: null, pages: null };
+
+function openDatabase() {
+  if (dbPromise) return dbPromise;
+  dbPromise = new Promise((resolve, reject) => {
+    const request = indexedDB.open(DB_NAME, 1);
+    request.onupgradeneeded = () => {
+      if (!request.result.objectStoreNames.contains(DB_STORE)) {
+        request.result.createObjectStore(DB_STORE, { keyPath: "id" });
+      }
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error || new Error("Unable to open local document storage."));
+  });
+  return dbPromise;
+}
+
+async function saveDocument(file) {
+  const id = `${file.name}:${file.size}:${file.lastModified}`;
+  const db = await openDatabase();
+  await new Promise((resolve, reject) => {
+    const transaction = db.transaction(DB_STORE, "readwrite");
+    transaction.objectStore(DB_STORE).put({
+      id,
+      name: file.name,
+      size: file.size,
+      lastOpened: Date.now(),
+      blob: file,
+    });
+    transaction.oncomplete = resolve;
+    transaction.onerror = () => reject(transaction.error || new Error("Unable to save document locally."));
+    transaction.onabort = () => reject(transaction.error || new Error("Local document save was canceled."));
+  });
+  return id;
+}
+
+async function getDocument(id) {
+  const db = await openDatabase();
+  return new Promise((resolve, reject) => {
+    const request = db.transaction(DB_STORE, "readonly").objectStore(DB_STORE).get(id);
+    request.onsuccess = () => resolve(request.result || null);
+    request.onerror = () => reject(request.error || new Error("Unable to open the saved document."));
+  });
+}
+
+async function loadPdfJs() {
+  if (!pdfJsPromise) {
+    pdfJsPromise = import("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs")
+      .then((module) => {
+        module.GlobalWorkerOptions.workerSrc =
+          "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs";
+        return module;
+      })
+      .catch((error) => {
+        pdfJsPromise = null;
+        throw new Error(`PDF reader library could not be loaded. Check your internet connection. ${error.message}`);
+      });
+  }
+  return pdfJsPromise;
+}
+
+function setView(view) {
+  currentView = view;
+  $$(".nav-item[data-view]").forEach((item) => item.classList.toggle("active", item.dataset.view === view));
+  $$(".view").forEach((section) => section.classList.remove("active"));
+
+  if (view === "dashboard") {
+    $("#dashboardView").classList.add("active");
+    $("#pageTitle").textContent = "Dashboard";
+  } else if (view === "reader") {
+    $("#readerView").classList.add("active");
+    $("#pageTitle").textContent = "PDF Reader";
+    if (pdfDoc) requestAnimationFrame(() => scrollToPage(currentPage, false));
+  } else {
+    const [title, description] = featureInfo[view] || featureInfo.ai;
+    $("#featureTitle").textContent = title;
+    $("#featureDescription").textContent = description;
+    $("#featureContent").innerHTML = createFeatureContent(view);
+    $("#featureView").classList.add("active");
+    $("#pageTitle").textContent = title;
+    bindFeatureActions(view);
+  }
+
+  elements.sidebar.classList.remove("open");
+}
+
+function createFeatureContent(view) {
+  if (view === "settings") {
+    return `<article class="feature-card settings-card">
+      <h2>Privacy & AI</h2>
+      <p>Each person runs their own copy on their own device. There are no shared accounts or cloud document library: PDFs and recent-file lists stay in that person's browser. The local assistant uses Ollama on that device; relevant document text is sent only to its local backend when a question is asked.</p>
+      <div class="setting-row"><div><strong>Local AI model</strong><small>Ollama · qwen2.5:0.5b · small model for low-memory devices.</small></div><span id="localAiStatus" class="status-pill">Checking…</span></div>
+      <div class="local-ai-setup"><strong>Optional: enable local AI on this device</strong><ol><li>Install Node.js 18+ and Ollama.</li><li>In a terminal, run <code>ollama pull qwen2.5:0.5b</code>.</li><li>From this app's folder, run <code>node server.js</code>, then open <code>http://127.0.0.1:4173</code>.</li></ol><small>Each friend needs to do this on their own device to use local AI. 4 GB RAM may make replies slow. Nothing is downloaded or shared automatically.</small></div>
+      <div class="setting-row"><div><strong>Local document storage</strong><small>Recent PDFs use this browser's IndexedDB storage.</small></div><span class="status-pill ready">On this device</span></div>
+      <button id="refreshLocalAiStatus" class="secondary-button" type="button">Check local AI</button>
+      <button class="secondary-button" type="button" data-action="clear-recent">Clear recent file list</button>
+    </article>`;
+  }
+  if (view === "pages") {
+    return `<article class="feature-card organizer-workspace">
+      <div class="organizer-toolbar">
+        <div><h2>Manage PDF pages</h2><p>Reorder, rotate, or remove pages. Export creates a new copy; your original stays unchanged.</p></div>
+        <div class="organizer-actions"><button class="secondary-button" type="button" data-action="use-current">Use opened PDF</button><button class="secondary-button" type="button" data-action="open-pdf">Open PDF</button><button class="primary-button" id="exportOrganizedPdf" type="button" disabled>↓ Export new PDF</button></div>
+      </div>
+      <div class="metadata-fields">
+        <label>Title<input id="metadataTitle" type="text" placeholder="Document title" /></label>
+        <label>Author<input id="metadataAuthor" type="text" placeholder="Author" /></label>
+        <label>Subject<input id="metadataSubject" type="text" placeholder="Subject" /></label>
+      </div>
+      <p id="organizerStatus" class="muted-message">Open a PDF or use the PDF currently open in Reader.</p>
+      <div id="organizerGrid" class="organizer-grid"></div>
+    </article>`;
+  }
+  if (view === "ocr") {
+    return `<article class="feature-card ocr-workspace">
+      <div class="organizer-toolbar"><div><h2>Recognize text from an image</h2><p>OCR runs in your browser. The image is not uploaded; language data may be downloaded from the OCR provider.</p></div><button class="top-ai-button ai-trigger" type="button">✦ AI Support</button></div>
+      <div class="ocr-controls">
+        <label class="ocr-file-button" for="ocrImageInput">＋ Choose image or use camera<input id="ocrImageInput" type="file" accept="image/*" capture="environment" /></label>
+        <label class="ocr-language">Language<select id="ocrLanguage"><option value="eng">English</option><option value="ben+eng">Bangla + English</option></select></label>
+        <label class="ocr-enhance"><input id="ocrEnhance" type="checkbox" checked />Improve contrast</label>
+        <label class="ocr-rotation">Straighten <input id="ocrRotation" type="range" min="-8" max="8" value="0" step="1" /><output id="ocrRotationValue">0°</output></label>
+        <button id="runOcr" class="primary-button" type="button" disabled>Start OCR</button>
+      </div>
+      <div id="ocrStatus" class="ocr-status" aria-live="polite">Choose a photo or scanned image to begin.</div>
+      <div id="ocrPreviewWrap" class="ocr-preview-wrap" hidden><img id="ocrPreview" alt="Selected image preview" /></div>
+      <section id="ocrResultWrap" class="ocr-result-wrap" hidden><div class="ocr-result-heading"><strong>Recognized text</strong><button id="copyOcrText" class="secondary-button" type="button">Copy text</button></div><textarea id="ocrResult" readonly aria-label="Recognized text"></textarea></section>
+    </article>`;
+  }
+  if (view === "organizer") {
+    return `<article class="feature-card organizer-card"><label for="librarySearch">Search your recent PDFs</label><input id="librarySearch" type="search" placeholder="Search document names" /><div id="libraryResults" class="library-results"></div></article>`;
+  }
+  return `<article class="feature-card planned-card">
+    <span class="planned-icon">${featureIcon(view)}</span>
+    <h2>${featureInfo[view]?.[0] || "AI Assistant"}</h2>
+    <p>This workspace is on the development roadmap. It is not yet available; this screen does not claim to process files until the feature is implemented.</p>
+    <button class="primary-button" type="button" data-action="open-pdf">Open a PDF</button>
+    <button class="secondary-button feature-ai-button ai-trigger" type="button">✦ Ask AI Support</button>
+  </article>`;
+}
+
+function featureIcon(view) {
+  return ({ editor: "✎", converter: "⇄", create: "＋", pages: "▦", merge: "◫", tools: "⚙", scanner: "▣", ocr: "T", challan: "▧", ai: "✦" })[view] || "▤";
+}
+
+function bindFeatureActions(view) {
+  const openButton = $('[data-action="open-pdf"]');
+  if (openButton) openButton.addEventListener("click", () => {
+    pendingOpenView = view === "pages" ? "pages" : null;
+    elements.fileInput.click();
+  });
+  const useCurrentButton = $('[data-action="use-current"]');
+  if (useCurrentButton) useCurrentButton.addEventListener("click", preparePageOrganizer);
+  const clearButton = $('[data-action="clear-recent"]');
+  if (clearButton) clearButton.addEventListener("click", clearRecentFiles);
+  if (view === "settings") {
+    $("#refreshLocalAiStatus").addEventListener("click", refreshLocalAiStatus);
+    refreshLocalAiStatus();
+  }
+  if (view === "organizer") {
+    renderLibraryResults("");
+    $("#librarySearch").addEventListener("input", (event) => renderLibraryResults(event.target.value));
+  }
+  if (view === "pages") {
+    $("#exportOrganizedPdf").addEventListener("click", exportOrganizedPdf);
+    $("#organizerGrid").addEventListener("click", handleOrganizerAction);
+    if (pdfDoc) preparePageOrganizer();
+  }
+  if (view === "ocr") bindOcrActions();
+  $$(".feature-ai-button").forEach((button) => button.addEventListener("click", () => openAiPanel()));
+}
+
+let tesseractPromise = null;
+let ocrPreviewUrl = null;
+
+function bindOcrActions() {
+  const imageInput = $("#ocrImageInput");
+  imageInput.addEventListener("change", () => {
+    const file = imageInput.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      showToast("Choose an image file.");
+      imageInput.value = "";
+      return;
+    }
+    if (file.size > 15 * 1024 * 1024) {
+      showToast("Image is too large. Choose an image under 15 MB.");
+      imageInput.value = "";
+      return;
+    }
+    if (ocrPreviewUrl) URL.revokeObjectURL(ocrPreviewUrl);
+    ocrPreviewUrl = URL.createObjectURL(file);
+    $("#ocrPreview").src = ocrPreviewUrl;
+    $("#ocrPreviewWrap").hidden = false;
+    $("#ocrResultWrap").hidden = true;
+    $("#runOcr").disabled = false;
+    $("#ocrStatus").textContent = `${file.name} · ${(file.size / 1024).toFixed(0)} KB · processed in this browser`;
+  });
+  $("#ocrRotation").addEventListener("input", (event) => {
+    $("#ocrRotationValue").value = `${event.target.value}°`;
+  });
+  $("#runOcr").addEventListener("click", runOcr);
+  $("#copyOcrText").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText($("#ocrResult").value);
+      showToast("Recognized text copied.");
+    } catch (error) {
+      console.error(error);
+      showToast("Clipboard access is unavailable in this browser.");
+    }
+  });
+}
+
+async function preprocessOcrImage(file) {
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, 3000 / Math.max(bitmap.width, bitmap.height));
+  const width = Math.round(bitmap.width * scale);
+  const height = Math.round(bitmap.height * scale);
+  const radians = (Number($("#ocrRotation").value) * Math.PI) / 180;
+  const rotatedWidth = Math.ceil(Math.abs(width * Math.cos(radians)) + Math.abs(height * Math.sin(radians)));
+  const rotatedHeight = Math.ceil(Math.abs(height * Math.cos(radians)) + Math.abs(width * Math.sin(radians)));
+  const canvas = document.createElement("canvas");
+  canvas.width = rotatedWidth;
+  canvas.height = rotatedHeight;
+  const context = canvas.getContext("2d", { willReadFrequently: true });
+  context.fillStyle = "#fff";
+  context.fillRect(0, 0, rotatedWidth, rotatedHeight);
+  context.translate(rotatedWidth / 2, rotatedHeight / 2);
+  context.rotate(radians);
+  context.drawImage(bitmap, -width / 2, -height / 2, width, height);
+  bitmap.close();
+
+  if ($("#ocrEnhance").checked) {
+    const image = context.getImageData(0, 0, canvas.width, canvas.height);
+    for (let index = 0; index < image.data.length; index += 4) {
+      const luminance = image.data[index] * 0.299 + image.data[index + 1] * 0.587 + image.data[index + 2] * 0.114;
+      const contrast = Math.max(0, Math.min(255, (luminance - 128) * 1.45 + 128));
+      image.data[index] = contrast;
+      image.data[index + 1] = contrast;
+      image.data[index + 2] = contrast;
+    }
+    context.putImageData(image, 0, 0);
+  }
+  return new Promise((resolve, reject) => {
+    canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error("Could not prepare image for OCR.")), "image/png");
+  });
+}
+
+function loadTesseract() {
+  if (window.Tesseract) return Promise.resolve(window.Tesseract);
+  if (tesseractPromise) return tesseractPromise;
+  tesseractPromise = new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+    script.onload = () => window.Tesseract ? resolve(window.Tesseract) : reject(new Error("OCR library did not initialize."));
+    script.onerror = () => {
+      tesseractPromise = null;
+      reject(new Error("OCR library could not be downloaded. Check your internet connection."));
+    };
+    document.head.append(script);
+  });
+  return tesseractPromise;
+}
+
+async function runOcr() {
+  const file = $("#ocrImageInput").files?.[0];
+  if (!file) {
+    showToast("Choose an image first.");
+    return;
+  }
+  const button = $("#runOcr");
+  button.disabled = true;
+  $("#ocrResultWrap").hidden = true;
+  $("#ocrStatus").textContent = "Loading OCR engine…";
+  let worker = null;
+  try {
+    const tesseract = await loadTesseract();
+    const language = $("#ocrLanguage").value;
+    worker = await tesseract.createWorker(language, 1, {
+      logger: (progress) => {
+        if (progress.status) {
+          const percent = typeof progress.progress === "number" ? ` ${Math.round(progress.progress * 100)}%` : "";
+          $("#ocrStatus").textContent = `${progress.status}${percent}`;
+        }
+      },
+    });
+    await worker.setParameters({ tessedit_pageseg_mode: "6", preserve_interword_spaces: "1" });
+    const processedImage = await preprocessOcrImage(file);
+    const result = await worker.recognize(processedImage);
+    $("#ocrResult").value = result.data.text || "";
+    $("#ocrResultWrap").hidden = false;
+    $("#ocrStatus").textContent = result.data.text?.trim() ? "OCR complete. Review the result; recognition can be imperfect." : "No text was recognized. Try a clearer, straighter image.";
+  } catch (error) {
+    console.error(error);
+    $("#ocrStatus").textContent = error.message || "OCR could not be completed.";
+  } finally {
+    if (worker) {
+      try {
+        await worker.terminate();
+      } catch (error) {
+        console.error("Could not stop OCR worker cleanly.", error);
+      }
+    }
+    button.disabled = false;
+  }
+}
+
+async function preparePageOrganizer() {
+  if (!pdfDoc || !currentDocument?.file) {
+    $("#organizerStatus").textContent = "Choose a PDF to arrange its pages.";
+    pendingOpenView = "pages";
+    elements.fileInput.click();
+    return;
+  }
+  try {
+    organizerSource = currentDocument.file;
+    organizerOrder = Array.from({ length: pdfDoc.numPages }, (_, index) => index);
+    organizerRotations = {};
+    const metadata = await pdfDoc.getMetadata();
+    $("#metadataTitle").value = metadata.info.Title || "";
+    $("#metadataAuthor").value = metadata.info.Author || "";
+    $("#metadataSubject").value = metadata.info.Subject || "";
+    $("#organizerStatus").textContent = `${pdfDoc.numPages} page${pdfDoc.numPages === 1 ? "" : "s"} · ${currentDocument.name}`;
+    $("#exportOrganizedPdf").disabled = false;
+    await renderOrganizerGrid();
+  } catch (error) {
+    console.error(error);
+    showToast("Could not prepare this PDF for page management.");
+  }
+}
+
+async function renderOrganizerGrid() {
+  const grid = $("#organizerGrid");
+  if (!grid || !pdfDoc) return;
+  grid.replaceChildren();
+  for (let position = 0; position < organizerOrder.length; position += 1) {
+    const sourceIndex = organizerOrder[position];
+    const page = await pdfDoc.getPage(sourceIndex + 1);
+    const viewport = page.getViewport({ scale: Math.min(0.2, 120 / page.getViewport({ scale: 1 }).width) });
+    const card = document.createElement("article");
+    card.className = "organizer-page";
+    card.dataset.position = String(position);
+    card.dataset.sourcePage = String(sourceIndex);
+
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.ceil(viewport.width);
+    canvas.height = Math.ceil(viewport.height);
+    await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+
+    const label = document.createElement("strong");
+    label.textContent = `Page ${position + 1} · Original ${sourceIndex + 1}`;
+    const controls = document.createElement("div");
+    controls.className = "organizer-page-controls";
+    controls.innerHTML = `<button type="button" data-op="up" aria-label="Move page up" ${position === 0 ? "disabled" : ""}>↑</button><button type="button" data-op="down" aria-label="Move page down" ${position === organizerOrder.length - 1 ? "disabled" : ""}>↓</button><button type="button" data-op="rotate" aria-label="Rotate page">↻</button><button type="button" data-op="delete" aria-label="Delete page" ${organizerOrder.length === 1 ? "disabled" : ""}>×</button>`;
+    card.append(canvas, label, controls);
+    grid.append(card);
+  }
+}
+
+async function handleOrganizerAction(event) {
+  const button = event.target.closest("button[data-op]");
+  if (!button || button.disabled) return;
+  const card = button.closest(".organizer-page");
+  const position = Number(card.dataset.position);
+  const sourceIndex = Number(card.dataset.sourcePage);
+  const operation = button.dataset.op;
+
+  if (operation === "up" && position > 0) {
+    [organizerOrder[position - 1], organizerOrder[position]] = [organizerOrder[position], organizerOrder[position - 1]];
+  } else if (operation === "down" && position < organizerOrder.length - 1) {
+    [organizerOrder[position + 1], organizerOrder[position]] = [organizerOrder[position], organizerOrder[position + 1]];
+  } else if (operation === "rotate") {
+    organizerRotations[sourceIndex] = ((organizerRotations[sourceIndex] || 0) + 90) % 360;
+  } else if (operation === "delete") {
+    if (!confirm(`Remove original page ${sourceIndex + 1} from the exported copy?`)) return;
+    organizerOrder.splice(position, 1);
+  }
+  await renderOrganizerGrid();
+  $("#organizerStatus").textContent = `${organizerOrder.length} page${organizerOrder.length === 1 ? "" : "s"} · changes are not applied until you export.`;
+}
+
+async function exportOrganizedPdf() {
+  if (!organizerSource || !organizerOrder.length) {
+    showToast("Open a PDF with at least one page first.");
+    return;
+  }
+  const button = $("#exportOrganizedPdf");
+  button.disabled = true;
+  button.textContent = "Preparing…";
+  try {
+    const { PDFDocument, degrees } = await import("https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/+esm");
+    const source = await PDFDocument.load(await organizerSource.arrayBuffer());
+    const output = await PDFDocument.create();
+    const copiedPages = await output.copyPages(source, organizerOrder);
+    copiedPages.forEach((page, index) => {
+      const sourceIndex = organizerOrder[index];
+      const originalRotation = source.getPage(sourceIndex).getRotation().angle;
+      page.setRotation(degrees((originalRotation + (organizerRotations[sourceIndex] || 0)) % 360));
+      output.addPage(page);
+    });
+
+    const title = $("#metadataTitle").value.trim();
+    const author = $("#metadataAuthor").value.trim();
+    const subject = $("#metadataSubject").value.trim();
+    if (title) output.setTitle(title);
+    if (author) output.setAuthor(author);
+    if (subject) output.setSubject(subject);
+    const bytes = await output.save();
+    const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${organizerSource.name.replace(/\.pdf$/i, "")}-organized.pdf`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    showToast("New organized PDF downloaded. Original file was not changed.");
+  } catch (error) {
+    console.error(error);
+    showToast(`Could not export PDF: ${error.message}`);
+  } finally {
+    button.disabled = false;
+    button.textContent = "↓ Export new PDF";
+  }
+}
+
+async function renderLibraryResults(query) {
+  const entries = readRecent();
+  const normalized = query.trim().toLocaleLowerCase();
+  const matches = entries.filter((entry) => entry.name.toLocaleLowerCase().includes(normalized));
+  const target = $("#libraryResults");
+  if (!matches.length) {
+    target.innerHTML = `<p class="muted-message">${entries.length ? "No matching recent PDFs." : "No recent PDFs yet. Open a PDF to add it here."}</p>`;
+    return;
+  }
+  target.innerHTML = matches.map((entry) => `<button class="library-result" type="button" data-id="${escapeHtml(entry.id)}"><span class="pdf-badge">PDF</span><span><strong>${escapeHtml(entry.name)}</strong><small>${formatSize(entry.size)}</small></span><b>Open →</b></button>`).join("");
+  $$(".library-result").forEach((button) => button.addEventListener("click", () => reopenDocument(button.dataset.id)));
+}
+
+async function openPdf(file, existingId = null) {
+  if (!file || (!/\.pdf$/i.test(file.name) && file.type !== "application/pdf")) {
+    pendingOpenView = null;
+    showToast("Choose a valid PDF file.");
+    return;
+  }
+
+  const targetView = pendingOpenView;
+  pendingOpenView = null;
+  showToast("Opening PDF…");
+  try {
+    const pdf = await loadPdfJs();
+    const bytes = await file.arrayBuffer();
+    const loadedPdf = await pdf.getDocument({ data: bytes }).promise;
+    let id = existingId;
+    if (!id) {
+      try {
+        id = await saveDocument(file);
+      } catch (error) {
+        console.error(error);
+        showToast("PDF opened, but could not be saved to recent files.");
+      }
+    }
+
+    pdfDoc = loadedPdf;
+    pdfTextCache = { documentId: null, pages: null };
+    currentDocument = { id, name: file.name, size: file.size, file };
+    currentPage = 1;
+    zoom = 1;
+    rotation = 0;
+    $("#readerFileName").textContent = file.name;
+    $("#pageCount").textContent = `of ${pdfDoc.numPages}`;
+    $("#pageNumber").value = "1";
+    $("#zoomLabel").textContent = "100%";
+    $("#pdfEmpty").hidden = true;
+    $("#pdfPages").hidden = false;
+    await renderDocumentPages();
+    await renderOutline();
+    renderBookmarks();
+    addRecent({ id, name: file.name, size: file.size });
+    renderRecentFiles();
+    setView("reader");
+    if (targetView === "pages") {
+      setView("pages");
+      await preparePageOrganizer();
+    }
+    showToast("PDF ready.");
+  } catch (error) {
+    console.error(error);
+    showToast(error.message || "Could not read this PDF.");
+  }
+}
+
+async function reopenDocument(id) {
+  try {
+    const saved = await getDocument(id);
+    if (!saved?.blob) {
+      showToast("The saved PDF is unavailable. Please open it again from your device.");
+      return;
+    }
+    await openPdf(new File([saved.blob], saved.name, { type: "application/pdf", lastModified: saved.lastOpened }), id);
+  } catch (error) {
+    console.error(error);
+    showToast(error.message || "Could not reopen the saved PDF.");
+  }
+}
+
+async function renderDocumentPages() {
+  const generation = ++renderGeneration;
+  if (pageObserver) pageObserver.disconnect();
+  $("#pdfPages").replaceChildren();
+  $("#thumbnails").replaceChildren();
+  const pageTotal = pdfDoc.numPages;
+
+  pageObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const wrapper = entry.target;
+      const page = Number(wrapper.dataset.page);
+      renderPageCanvas(wrapper, page, generation);
+      if (entry.intersectionRatio > 0.15) {
+        currentPage = page;
+        $("#pageNumber").value = String(page);
+        $$(".pdf-page").forEach((item) => item.classList.toggle("is-current", Number(item.dataset.page) === page));
+        updateSelectedThumbnail();
+      }
+    });
+  }, { root: $("#pdfStage"), rootMargin: "700px 0px", threshold: [0, 0.15] });
+
+  for (let number = 1; number <= pageTotal; number += 1) {
+    if (generation !== renderGeneration) return;
+    const page = await pdfDoc.getPage(number);
+    const viewport = page.getViewport({ scale: zoom, rotation });
+    const wrapper = document.createElement("article");
+    wrapper.className = "pdf-page";
+    wrapper.dataset.page = String(number);
+    wrapper.classList.toggle("is-current", number === currentPage);
+    wrapper.style.width = `${Math.ceil(viewport.width)}px`;
+    wrapper.style.height = `${Math.ceil(viewport.height)}px`;
+    const canvas = document.createElement("canvas");
+    canvas.className = "page-canvas";
+    wrapper.append(canvas);
+    $("#pdfPages").append(wrapper);
+    pageObserver.observe(wrapper);
+    createThumbnail(page, number);
+  }
+  updateSelectedThumbnail();
+  await renderPageCanvas($("#pdfPages .pdf-page"), currentPage, generation);
+}
+
+async function renderPageCanvas(wrapper, pageNumber, generation) {
+  if (!wrapper || generation !== renderGeneration || wrapper.dataset.rendered === "true" || wrapper._rendering) return;
+  wrapper._rendering = true;
+  try {
+    const page = await pdfDoc.getPage(pageNumber);
+    const viewport = page.getViewport({ scale: zoom, rotation });
+    const canvas = wrapper.querySelector("canvas");
+    const context = canvas.getContext("2d", { alpha: false });
+    const outputScale = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.ceil(viewport.width * outputScale);
+    canvas.height = Math.ceil(viewport.height * outputScale);
+    canvas.style.width = `${Math.ceil(viewport.width)}px`;
+    canvas.style.height = `${Math.ceil(viewport.height)}px`;
+    await page.render({
+      canvasContext: context,
+      viewport,
+      transform: outputScale !== 1 ? [outputScale, 0, 0, outputScale, 0, 0] : null,
+    }).promise;
+    if (generation === renderGeneration) wrapper.dataset.rendered = "true";
+  } catch (error) {
+    if (error?.name !== "RenderingCancelledException") {
+      console.error(error);
+      showToast("A PDF page could not be rendered.");
+    }
+  } finally {
+    wrapper._rendering = false;
+  }
+}
+
+function createThumbnail(page, number) {
+  const viewport = page.getViewport({ scale: Math.min(0.16, 86 / page.getViewport({ scale: 1 }).width) });
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "thumbnail-button";
+  button.dataset.page = String(number);
+  button.setAttribute("aria-label", `Go to page ${number}`);
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.ceil(viewport.width);
+  canvas.height = Math.ceil(viewport.height);
+  button.append(canvas);
+  const label = document.createElement("span");
+  label.textContent = String(number);
+  button.append(label);
+  button.addEventListener("click", () => scrollToPage(number));
+  $("#thumbnails").append(button);
+  page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise.catch((error) => console.error("Thumbnail render failed", error));
+}
+
+function updateSelectedThumbnail() {
+  $$(".thumbnail-button").forEach((button) => {
+    button.classList.toggle("active", Number(button.dataset.page) === currentPage);
+  });
+}
+
+function scrollToPage(number, smooth = true) {
+  if (!pdfDoc) return;
+  currentPage = Math.min(pdfDoc.numPages, Math.max(1, Number(number) || 1));
+  $("#pageNumber").value = String(currentPage);
+  const target = $(`#pdfPages .pdf-page[data-page="${currentPage}"]`);
+  $$(".pdf-page").forEach((item) => item.classList.toggle("is-current", Number(item.dataset.page) === currentPage));
+  target?.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+  renderPageCanvas(target, currentPage, renderGeneration);
+  updateSelectedThumbnail();
+}
+
+function adjustZoom(amount) {
+  if (!pdfDoc) return;
+  zoom = Math.min(3, Math.max(0.5, Math.round((zoom + amount) * 100) / 100));
+  $("#zoomLabel").textContent = `${Math.round(zoom * 100)}%`;
+  renderDocumentPages();
+}
+
+async function searchPdf(query) {
+  const value = query.trim().toLocaleLowerCase();
+  const count = $("#findCount");
+  if (!pdfDoc || !value) {
+    count.textContent = "";
+    return;
+  }
+  count.textContent = "…";
+  const matches = [];
+  for (let number = 1; number <= pdfDoc.numPages; number += 1) {
+    const page = await pdfDoc.getPage(number);
+    const text = (await page.getTextContent()).items.map((item) => item.str || "").join(" ").toLocaleLowerCase();
+    if (text.includes(value)) matches.push(number);
+  }
+  count.textContent = matches.length ? `${matches.length} page${matches.length === 1 ? "" : "s"}` : "No matches";
+  if (matches.length) scrollToPage(matches[0]);
+}
+
+async function renderOutline() {
+  const list = $("#outlineList");
+  list.replaceChildren();
+  const outline = await pdfDoc.getOutline();
+  if (!outline?.length) {
+    list.innerHTML = `<p class="muted-message">This PDF has no outline.</p>`;
+    return;
+  }
+  const addItems = (items, parent) => {
+    items.forEach((item) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "outline-item";
+      button.textContent = item.title || "Untitled section";
+      button.addEventListener("click", async () => {
+        try {
+          const destination = typeof item.dest === "string" ? await pdfDoc.getDestination(item.dest) : item.dest;
+          if (!destination) return;
+          const pageIndex = await pdfDoc.getPageIndex(destination[0]);
+          scrollToPage(pageIndex + 1);
+        } catch (error) {
+          console.error(error);
+          showToast("Could not open that outline destination.");
+        }
+      });
+      parent.append(button);
+      if (item.items?.length) {
+        const nested = document.createElement("div");
+        nested.className = "outline-nested";
+        addItems(item.items, nested);
+        parent.append(nested);
+      }
+    });
+  };
+  addItems(outline, list);
+}
+
+function getBookmarks() {
+  try {
+    return JSON.parse(localStorage.getItem(BOOKMARK_KEY) || "{}");
+  } catch (error) {
+    console.error(error);
+    return {};
+  }
+}
+
+function toggleBookmark() {
+  if (!currentDocument?.id) {
+    showToast("Open a PDF saved in this browser before bookmarking.");
+    return;
+  }
+  const all = getBookmarks();
+  const pages = all[currentDocument.id] || [];
+  all[currentDocument.id] = pages.includes(currentPage) ? pages.filter((page) => page !== currentPage) : [...pages, currentPage].sort((a, b) => a - b);
+  localStorage.setItem(BOOKMARK_KEY, JSON.stringify(all));
+  renderBookmarks();
+  updateBookmarkButton();
+}
+
+function renderBookmarks() {
+  const pages = currentDocument?.id ? getBookmarks()[currentDocument.id] || [] : [];
+  const list = $("#bookmarkList");
+  if (!pages.length) {
+    list.innerHTML = `<p class="muted-message">No saved pages in this PDF yet.</p>`;
+    updateBookmarkButton();
+    return;
+  }
+  list.innerHTML = pages.map((page) => `<button class="outline-item" type="button" data-page="${page}">☆ Page ${page}</button>`).join("");
+  $$("#bookmarkList [data-page]").forEach((button) => button.addEventListener("click", () => scrollToPage(button.dataset.page)));
+  updateBookmarkButton();
+}
+
+function updateBookmarkButton() {
+  const pages = currentDocument?.id ? getBookmarks()[currentDocument.id] || [] : [];
+  const saved = pages.includes(currentPage);
+  $("#bookmarkButton").textContent = saved ? "★ Saved" : "☆ Bookmark";
+  $("#bookmarkButton").classList.toggle("selected", saved);
+}
+
+async function readPageAloud() {
+  if (!pdfDoc || !window.speechSynthesis) {
+    showToast("Text-to-speech is not available in this browser.");
+    return;
+  }
+  try {
+    const page = await pdfDoc.getPage(currentPage);
+    const text = (await page.getTextContent()).items.map((item) => item.str || "").join(" ");
+    if (!text.trim()) {
+      showToast("No selectable text found on this page. OCR is a planned feature.");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+  } catch (error) {
+    console.error(error);
+    showToast("Could not read text from this page.");
+  }
+}
+
+function addRecent(entry) {
+  if (!entry.id) return;
+  const entries = readRecent().filter((item) => item.id !== entry.id);
+  entries.unshift({ ...entry, lastOpened: Date.now() });
+  try {
+    localStorage.setItem(RECENT_KEY, JSON.stringify(entries.slice(0, 20)));
+  } catch (error) {
+    console.error(error);
+    showToast("Could not update the recent files list.");
+  }
+}
+
+function readRecent() {
+  try {
+    const entries = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]");
+    return Array.isArray(entries) ? entries : [];
+  } catch (error) {
+    console.error(error);
+    return [];
+  }
+}
+
+function renderRecentFiles() {
+  const entries = readRecent().slice(0, 6);
+  if (!entries.length) return;
+  elements.recentFiles.innerHTML = entries.map((entry) => `<button class="recent-file" type="button" data-id="${escapeHtml(entry.id)}"><span class="pdf-badge">PDF</span><span class="recent-file-info"><strong>${escapeHtml(entry.name)}</strong><small>${formatSize(entry.size)} · ${formatDate(entry.lastOpened)}</small></span><b>Open →</b></button>`).join("");
+  $$(".recent-file").forEach((button) => button.addEventListener("click", () => reopenDocument(button.dataset.id)));
+}
+
+async function clearRecentFiles() {
+  if (!confirm("Clear the recent list and locally saved PDF copies from this browser? Original files on your device will not be deleted.")) return;
+  try {
+    localStorage.removeItem(RECENT_KEY);
+    localStorage.removeItem(BOOKMARK_KEY);
+    elements.recentFiles.innerHTML = `<div class="empty-library"><span class="empty-file-icon">▤</span><strong>Your documents will appear here</strong><p>Open a PDF to start reading. Recent files are saved in this browser.</p></div>`;
+    const db = await openDatabase();
+    await new Promise((resolve, reject) => {
+      const request = db.transaction(DB_STORE, "readwrite").objectStore(DB_STORE).clear();
+      request.onsuccess = resolve;
+      request.onerror = () => reject(request.error || new Error("Could not clear local documents."));
+    });
+    showToast("Recent documents cleared from this browser.");
+    setView("dashboard");
+  } catch (error) {
+    console.error(error);
+    showToast("Could not clear recent documents.");
+  }
+}
+
+function formatSize(bytes) {
+  if (!bytes) return "0 KB";
+  return bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+function formatDate(timestamp) {
+  if (!timestamp) return "";
+  return new Intl.DateTimeFormat("en", { month: "short", day: "numeric" }).format(new Date(timestamp));
+}
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;",
+  }[char]));
+}
+
+function showToast(message) {
+  elements.toast.textContent = message;
+  elements.toast.classList.add("show");
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => elements.toast.classList.remove("show"), 2800);
+}
+
+function openAiPanel(prompt = "") {
+  elements.aiPanel.classList.add("open");
+  elements.aiPanel.setAttribute("aria-hidden", "false");
+  $("#aiContext").textContent = currentDocument ? `Current PDF: ${currentDocument.name}` : "Document support";
+  if (prompt) {
+    $("#sideAiInput").value = prompt;
+    $("#sideAiInput").focus();
+  }
+}
+
+function closeAiPanel() {
+  elements.aiPanel.classList.remove("open");
+  elements.aiPanel.setAttribute("aria-hidden", "true");
+}
+
+async function extractPdfPagesText() {
+  const documentId = currentDocument?.id || currentDocument?.name;
+  if (!pdfDoc || !documentId) return [];
+  if (pdfTextCache.documentId === documentId && pdfTextCache.pages) return pdfTextCache.pages;
+
+  const pages = [];
+  for (let number = 1; number <= pdfDoc.numPages; number += 1) {
+    const page = await pdfDoc.getPage(number);
+    const content = await page.getTextContent();
+    pages.push({
+      number,
+      text: content.items.map((item) => item.str || "").join(" ").replace(/\s+/g, " ").trim(),
+    });
+  }
+  pdfTextCache = { documentId, pages };
+  return pages;
+}
+
+function retrieveRelevantPages(question, pages) {
+  const terms = question.toLocaleLowerCase().match(/[\p{L}\p{N}]{2,}/gu) || [];
+  const uniqueTerms = [...new Set(terms)];
+  const ranked = pages.map((page) => {
+    const text = page.text.toLocaleLowerCase();
+    const score = uniqueTerms.reduce((total, term) => total + (text.includes(term) ? 1 : 0), 0);
+    return { ...page, score };
+  }).filter((page) => page.score > 0);
+  const selected = (ranked.length ? ranked.sort((a, b) => b.score - a.score) : pages)
+    .slice(0, 5)
+    .sort((a, b) => a.number - b.number);
+  let remaining = 5000;
+  return selected.map((page) => {
+    const text = page.text.slice(0, Math.min(1800, remaining));
+    remaining -= text.length;
+    return text ? `[Page ${page.number}]\n${text}` : "";
+  }).filter(Boolean).join("\n\n");
+}
+
+function appendChatMessage(role, text) {
+  const message = document.createElement("div");
+  message.className = `chat-message ${role}`;
+  message.textContent = text;
+  elements.chatThread.append(message);
+  elements.chatThread.scrollTop = elements.chatThread.scrollHeight;
+  return message;
+}
+
+async function refreshLocalAiStatus() {
+  const status = $("#localAiStatus");
+  if (!status) return;
+  status.textContent = "Checking…";
+  status.classList.remove("ready");
+  try {
+    const response = await fetch("/api/status", { cache: "no-store" });
+    const state = await response.json();
+    if (state.installed) {
+      status.textContent = `${state.model} · ready`;
+      status.classList.add("ready");
+    } else if (state.running) {
+      status.textContent = "Model not installed";
+    } else {
+      status.textContent = "Local server or Ollama is offline";
+    }
+  } catch (error) {
+    console.error(error);
+    status.textContent = "Start app with node server.js";
+  }
+}
+
+async function submitAi(prompt) {
+  const question = prompt.trim();
+  if (!question) return;
+  appendChatMessage("user", question);
+  $("#sideAiInput").value = "";
+  $("#dashboardAiInput").value = "";
+  const answer = appendChatMessage("assistant", "Checking the local AI and reading relevant PDF text on this device…");
+  const sendButtons = [$("#sideAiForm button"), $("#dashboardAiForm button")];
+  sendButtons.forEach((button) => { button.disabled = true; });
+  try {
+    let context = "";
+    if (pdfDoc) {
+      answer.textContent = "Finding relevant pages locally…";
+      const pages = await extractPdfPagesText();
+      if (!pages.some((page) => page.text)) {
+        throw new Error("This PDF has no selectable text. Run OCR first, then ask about its contents.");
+      }
+      context = retrieveRelevantPages(question, pages);
+    }
+    answer.textContent = "Waiting for the local model…";
+    const response = await fetch("/api/ai", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question, context }),
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || `Local AI request failed (${response.status}).`);
+    answer.textContent = result.answer;
+  } catch (error) {
+    console.error(error);
+    answer.textContent = error.message.includes("Failed to fetch")
+      ? "Local AI server is unavailable. Open the app with `node server.js` and make sure Ollama is running."
+      : error.message;
+  } finally {
+    sendButtons.forEach((button) => { button.disabled = false; });
+    elements.chatThread.scrollTop = elements.chatThread.scrollHeight;
+  }
+}
+
+$$("[data-view]").forEach((button) => button.addEventListener("click", () => setView(button.dataset.view)));
+$$(".ai-trigger").forEach((button) => button.addEventListener("click", () => openAiPanel()));
+$("#closeAi").addEventListener("click", closeAiPanel);
+$("#openPdfButton").addEventListener("click", () => { pendingOpenView = null; elements.fileInput.click(); });
+$("#quickOpen").addEventListener("click", () => { pendingOpenView = null; elements.fileInput.click(); });
+$("#browseFiles").addEventListener("click", () => { pendingOpenView = null; elements.fileInput.click(); });
+$("#readerOpen").addEventListener("click", () => { pendingOpenView = null; elements.fileInput.click(); });
+elements.fileInput.addEventListener("change", (event) => {
+  const file = event.target.files?.[0];
+  if (file) openPdf(file);
+  event.target.value = "";
+});
+elements.fileInput.addEventListener("cancel", () => { pendingOpenView = null; });
+$("#menuButton").addEventListener("click", () => elements.sidebar.classList.toggle("open"));
+$("#prevPage").addEventListener("click", () => scrollToPage(currentPage - 1));
+$("#nextPage").addEventListener("click", () => scrollToPage(currentPage + 1));
+$("#pageNumber").addEventListener("change", () => scrollToPage($("#pageNumber").value));
+$("#zoomOut").addEventListener("click", () => adjustZoom(-0.15));
+$("#zoomIn").addEventListener("click", () => adjustZoom(0.15));
+$("#fitWidth").addEventListener("click", async () => {
+  if (!pdfDoc) return;
+  const page = await pdfDoc.getPage(currentPage);
+  const baseWidth = page.getViewport({ scale: 1, rotation }).width;
+  zoom = Math.min(3, Math.max(0.5, ($("#pdfStage").clientWidth - 80) / baseWidth));
+  $("#zoomLabel").textContent = `${Math.round(zoom * 100)}%`;
+  renderDocumentPages();
+});
+$("#rotatePage").addEventListener("click", () => {
+  if (!pdfDoc) return;
+  rotation = (rotation + 90) % 360;
+  renderDocumentPages();
+});
+$("#nightMode").addEventListener("click", () => {
+  const enabled = elements.pdfStage.classList.toggle("night-mode");
+  $("#nightMode").classList.toggle("active", enabled);
+});
+$("#scrollMode").addEventListener("click", () => {
+  continuousScrolling = !continuousScrolling;
+  $("#scrollMode").classList.toggle("active", continuousScrolling);
+  $("#scrollMode").setAttribute("aria-pressed", String(continuousScrolling));
+  $("#pdfPages").classList.toggle("single-page-mode", !continuousScrolling);
+  $$(".pdf-page").forEach((item) => item.classList.toggle("is-current", Number(item.dataset.page) === currentPage));
+  if (continuousScrolling) scrollToPage(currentPage, false);
+  showToast(continuousScrolling ? "Continuous scroll is on." : "Single-page view is on.");
+});
+$("#readAloud").addEventListener("click", readPageAloud);
+$("#bookmarkButton").addEventListener("click", toggleBookmark);
+$("#downloadPdf").addEventListener("click", () => {
+  if (!currentDocument?.file) {
+    showToast("Open the PDF from your device to download it.");
+    return;
+  }
+  const url = URL.createObjectURL(currentDocument.file);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = currentDocument.name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+$("#findForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+  searchPdf($("#findInput").value);
+});
+$("#outlineToggle").addEventListener("click", () => {
+  $(".side-tab[data-panel='outline']").click();
+});
+$$(".side-tab").forEach((button) => {
+  button.addEventListener("click", () => {
+    $$(".side-tab").forEach((tab) => tab.classList.toggle("active", tab === button));
+    $("#thumbnails").hidden = button.dataset.panel !== "thumbnails";
+    $("#outlineList").hidden = button.dataset.panel !== "outline";
+    $("#bookmarkList").hidden = button.dataset.panel !== "bookmarks";
+  });
+});
+$("#sideAiForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+  submitAi($("#sideAiInput").value);
+});
+$("#dashboardAiForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+  openAiPanel($("#dashboardAiInput").value);
+  submitAi($("#dashboardAiInput").value);
+});
+$$("[data-prompt]").forEach((button) => button.addEventListener("click", () => openAiPanel(button.dataset.prompt)));
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    closeAiPanel();
+    elements.sidebar.classList.remove("open");
+  }
+  if (currentView === "reader" && pdfDoc && !event.target.matches("input, textarea")) {
+    if (event.key === "ArrowRight") scrollToPage(currentPage + 1);
+    if (event.key === "ArrowLeft") scrollToPage(currentPage - 1);
+  }
+});
+
+renderRecentFiles();
