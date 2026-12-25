@@ -302,5 +302,3 @@ v75: PDF->Word: table-er bam-dik-e cell-padding barano (lekha border-e lege jeto
 v76: Word->PDF: je Word file-e text box, line, ar vasha-jayga-r table ache (ei app-er PDF->Word file) shegulo ekhon PDF-e thik jayga-y boshe; table ar border ar gayeb hoy na. Sadharon Word file age-er moto.
 
 v77: Word->PDF: browser-er print-e 'Background graphics' off thakleo table-er line/border/rong ekhon print hoy (age line gulo gayeb hoye jeto).
-
-v78: OCR audit fix: low-confidence text/গণনা অক্ষর সরাসরি মুছে ফেলা থেকে সংরক্ষিত হবে, এবং শুধু কাছাকাছি numeric অংশ মিলে গেলে number merge হবে। PDF text extraction-এর line grouping ও PDF->Word-এর text flow আরও নির্ভরযোগ্য করা হয়েছে।

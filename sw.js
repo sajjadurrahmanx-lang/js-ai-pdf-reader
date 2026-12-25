@@ -3,10 +3,10 @@
    - Libraries from cdn.jsdelivr.net (pinned versions, so they never change): cache first.
    KEEP the CDN list below in sync with the library URLs used in index.html.
    To publish an update, change VERSION so old caches are replaced. */
-const VERSION = 'v78';
+const VERSION = 'v76';
 const SHELL_CACHE = 'pdfr-shell-' + VERSION;
 const CDN_CACHE = 'pdfr-cdn-' + VERSION;
-const SHELL = ['./', 'index.html', 'js-reader-improvements.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-48.png', 'icons/icon-256.png'];
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-48.png', 'icons/icon-256.png'];
 const CDN = 'https://cdn.jsdelivr.net/npm/';
 const PRECACHE_CDN = [
   CDN + 'pdfjs-dist@3.11.174/build/pdf.min.js',
