@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- SECURITY: this file's hashed script, the same-origin icon script and pinned jsDelivr libraries may run. No inline
+<!-- SECURITY: only this file's own script (by hash) and the jsDelivr CDN may run code. No inline
      handlers, no eval, no frames, no plugins, no form posts. Nothing is ever uploaded. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client 'sha256-bjUOKCeGZA19UIZJ6jKaO8HeHob/xIDubLH41CLj27M=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; manifest-src 'self'; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; font-src data: blob: https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://accounts.google.com/gsi/ https://www.googleapis.com https://api.mymemory.translated.net blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://accounts.google.com/gsi/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://accounts.google.com/gsi/client 'sha256-ANrMosJuB5I8b0d8BYnHbNc6rrrnizfqIP1YTOYFIvg=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/typo-js@2.0.0/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; manifest-src 'self'; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; font-src data: blob: https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://accounts.google.com/gsi/ https://www.googleapis.com https://api.mymemory.translated.net blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://accounts.google.com/gsi/">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f8aa99">
 <link rel="manifest" href="manifest.webmanifest">
@@ -684,6 +684,48 @@ body.dark{
   .tbar-actions>.grow,.tbar-actions>.sep{display:none}
   .tbar-actions>#btnTools{order:-1}
 }
+/* v76: line icons with names on the toolbar and tool tiles */
+.ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.toolbar .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 10px}
+.toolbar .btn[hidden]{display:none}
+.toolbar .btn .tlb{font-size:12.5px;font-weight:600;line-height:1.15;white-space:nowrap}
+.toolbar #btnBookmark.active .ico{fill:currentColor}
+.pagelab{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 10px;border-radius:13px;background:#fff;color:#8f0f20;box-shadow:0 2px 6px rgba(143,15,32,.16);font-size:12.5px;font-weight:600;white-space:nowrap}
+@media screen{.toolbar .btn,body.dark .toolbar .btn{color:#8f0f20}body.dark .toolbar .btn:hover{background:#ffe9ec}}
+.tile .ti{color:#c82032}
+.tile .ti .ico{width:32px;height:32px}
+@media screen and (max-width:600px){
+  .toolbar>.btn .tlb,.page-ctl .tlb,.pagelab,#btnFull{display:none}
+  .toolbar>.btn,.page-ctl .btn{padding:0 6px}
+}
+/* v77: resize image */
+.rsz input[type=number]{padding:8px 10px;font-size:15px;border:1px solid var(--border);border-radius:8px;background:transparent;color:inherit;width:150px}
+.rsz .img-row .nm{white-space:normal;overflow-wrap:anywhere;font-size:13px}
+/* v78: spelling check */
+.spl [hidden]{display:none!important}
+.spl-caps{display:flex;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+.spl-caps input{width:auto}
+.spl-sum{margin:10px 0 4px;font-weight:600}
+.spl-item{border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin:8px 0}
+.spl-item.done{opacity:.55}
+.spl-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap;overflow-wrap:anywhere}
+.spl-head b{color:#d32f2f;font-size:17px}
+.spl-ctx{font-size:13px;opacity:.8;margin:3px 0 6px;overflow-wrap:anywhere}
+.spl-ctx mark{background:#ffe08a;color:#000;border-radius:3px}
+.spl-chips,.spl-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
+.spl-chip{border-color:#2e7d32;font-size:16px}
+.spl-sm{font-size:12px;padding:4px 8px}
+/* v80: combine files */
+.comb-item{display:flex;gap:10px;border:1px solid var(--border);border-radius:10px;padding:8px;margin:8px 0;cursor:grab}
+.comb-th{width:56px;flex:none;display:flex;align-items:center;justify-content:center}
+.comb-th img{max-width:56px;max-height:72px;border:1px solid var(--border);background:#fff}
+.comb-mid{flex:1;min-width:0}
+.comb-name{font-weight:600;overflow-wrap:anywhere}
+.comb-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
+.comb-btns button{min-width:36px;padding:5px 8px;border:1px solid var(--border);border-radius:8px;background:transparent;color:inherit;cursor:pointer}
+.comb-btns button:disabled{opacity:.35}
+.comb-btns input{width:90px;padding:5px 6px;border:1px solid var(--border);border-radius:8px;background:transparent;color:inherit}
+.comb-btns input[hidden]{display:none}
 /* v70: a long checkbox label stays beside its box */
 label.frow:has(>input[type=checkbox]){flex-wrap:nowrap}
 label.frow>input[type=checkbox]{flex:none}
@@ -712,6 +754,7 @@ label.frow>input[type=checkbox]+span{flex:1;min-width:0}
   <span class="sep"></span>
   <div class="page-ctl">
     <button class="btn" id="btnPrev" title="Previous page">◀</button>
+    <span class="pagelab"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 6 20M16 4l-2 16M4 9h16M3 15h16"/></svg><span>Page number</span></span>
     <input id="pageInput" type="number" min="1" value="1" aria-label="Page number">
     <span class="muted">/ <span id="pageTotal">0</span></span>
     <button class="btn" id="btnNext" title="Next page">▶</button>
@@ -737,6 +780,8 @@ label.frow>input[type=checkbox]+span{flex:1;min-width:0}
   <button class="btn" id="btnMark" title="Draw, type text and sign">✍</button>
   <button class="btn" id="btnSpeak" title="Read aloud">🔊</button>
   <button class="btn" id="btnEdit" title="Edit PDF: change text, add pictures">✏️</button>
+  <button class="btn" id="btnResize" title="Resize pictures">📐</button>
+  <button class="btn" id="btnSpell" title="Check spelling (Bangla and English)">🔤</button>
   <button class="btn" id="btnPageNum" title="Page numbers">🔢</button>
   <button class="btn" id="btnTranslate" title="Translate this page">🌐</button>
   <button class="btn" id="btnShare" title="Share this PDF (Gmail, WhatsApp…)">📤</button>
@@ -747,7 +792,7 @@ label.frow>input[type=checkbox]+span{flex:1;min-width:0}
   <button class="btn" id="btnInstall" title="Install as an app" hidden>📲<span class="hide-sm">Install</span></button>
   <button class="btn" id="btnAcct" title="Sign in">👤</button>
   <button class="btn" id="btnTheme" title="Dark mode (D)">🌙</button>
-  <button class="btn hide-sm" id="btnFull" title="Fullscreen (F)">⛶</button>
+  <button class="btn" id="btnFull" title="Fullscreen (F)">⛶</button>
   <button class="btn" id="btnPrint" title="Print (Ctrl+P)">🖨</button>
   <button class="btn" id="btnDownload" title="Download (includes your highlights, notes and form entries)">⬇</button>
   </div>
@@ -1311,7 +1356,6 @@ async function gotoDest(it) {
 /* ---- user bookmarks ---- */
 function updateBookmarkUI() {
   const on = S.bookmarks.some(b => b.page === S.current);
-  $('btnBookmark').textContent = on ? '★' : '☆';
   $('btnBookmark').classList.toggle('active', on);
 }
 function toggleBookmark() {
@@ -1692,10 +1736,12 @@ const LIBS = {
   docx:    [['https://cdn.jsdelivr.net/npm/docx@7.5.0/build/index.js', 'https://cdn.jsdelivr.net/npm/docx@9.8.1/dist/index.umd.cjs'], 'docx'],
   mammoth: ['https://cdn.jsdelivr.net/npm/mammoth@1.13.1/mammoth.browser.min.js', 'mammoth'],
   tesseract: ['https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js', 'Tesseract'],
-  pdfjs:   [CDN + '/build/pdf.min.js', 'pdfjsLib']
+  pdfjs:   [CDN + '/build/pdf.min.js', 'pdfjsLib'],
+  typo:    ['https://cdn.jsdelivr.net/npm/typo-js@2.0.0/typo.js', 'Typo']
 };
 // SECURITY: each library file must match its fingerprint. When you change a library version, change its line too.
 const SRI = {
+  'https://cdn.jsdelivr.net/npm/typo-js@2.0.0/typo.js': 'sha384-oei3ZvBu6biZOwRSr0GDP0T14e1YvuDcBDxOtoQYLcXeZY5t+aVBhBPTkZALk16s',
   'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js': 'sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e',
   'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js': 'sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI',
   'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js': 'sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG',
@@ -1735,7 +1781,7 @@ function backBtn() {
   return b;
 }
 
-const APP_VERSION = 'v75 · 25 Dec 2026';
+const APP_VERSION = 'v81 · 28 Dec 2026';
 function toolHome() {
   releaseImgs();
   toolTitle.textContent = 'Tools & converters';
@@ -1744,7 +1790,10 @@ function toolHome() {
     ['🔄', 'Check for update', 'See if a newer version of this app is available and update', toolUpdate, false, 'upgrade version new আপডেট'],
     ['🕘', 'Recent files', 'Reopen files you used before and continue where you stopped', toolRecent, false],
     ['🖼', 'Images → PDF', 'Combine images from your files into one PDF', toolImg2Pdf, false],
-    ['➕', 'Merge PDFs', 'Join several PDF files into one', toolMerge, false],
+    ['🏛', 'PDF/A, PDF/X, PDF/E', 'Make an ISO standard copy: PDF/A for archives, PDF/X for printing, PDF/E for engineering', toolStandard, false, 'pdfa pdfx pdfe iso standard archive print press engineering convert আর্কাইভ প্রিন্ট স্ট্যান্ডার্ড'],
+    ['🔤', 'Spelling check', 'Find wrong Bangla and English spellings in typed text, a Word or text file, or the open PDF', toolSpell, false, 'spell spelling check grammar dictionary proofread বানান যাচাই পরীক্ষা ভুল শুদ্ধ'],
+    ['📐', 'Resize image', 'Change the size of pictures: pixels, mm, percent or a KB limit; passport and job application photo sizes', toolResize, false, 'image photo picture resize compress kb signature passport ছবি সাইজ ছোট বড় রিসাইজ স্বাক্ষর পাসপোর্ট'],
+    ['➕', 'Combine files', 'Put PDFs, pictures and text files into one PDF, in the order you want', toolMerge, false, 'merge join combine arrange pdf image text জোড়া একসাথে সাজানো'],
     ['🔀', 'Organize pages', 'Reorder, rotate, delete or duplicate pages of the open PDF', toolOrganize, true],
     ['✂', 'Extract / split pages', 'Save some pages as a new PDF, or split into parts (ZIP)', toolExtract, true],
     ['🔎', 'OCR (scanned PDF)', 'Read Bengali/English text from scanned pages; makes them searchable', toolOcr, true],
@@ -1790,11 +1839,11 @@ function toolHome() {
   tq.onkeydown = e => { if (e.key === 'Escape' && tq.value) { tq.value = ''; tq.oninput(); e.stopPropagation(); } else if (e.key === 'Enter') { const f = [...toolBody.querySelectorAll('.tile')].find(b => !b.hidden); if (f) f.click(); } };
   toolBody.replaceChildren(
     tq, tnone,
-    h('div', { className: 'tgrid' }, ...defs.map(([icon, title, desc, fn, needPdf, kw]) => {
+    h('div', { className: 'tgrid' }, ...defs.map(([, title, desc, fn, needPdf, kw]) => {
       const b = h('button', { className: 'tile' + (needPdf && !S.pdf ? ' off' : ''), title: desc });
       b.dataset.k = (title + ' ' + desc + ' ' + (kw || '')).toLowerCase();
       b.append(
-        h('span', { className: 'ti', textContent: icon }), h('span', { className: 'tl', textContent: title }));
+        h('span', { className: 'ti' }, icon(TOOL_ICONS[title])), h('span', { className: 'tl', textContent: title }));
       b.setAttribute('aria-label', title + '. ' + desc);
       b.onclick = () => { if (needPdf && !S.pdf) { toast('Open a PDF first'); return; } fn(); };
       return b;
@@ -1802,6 +1851,627 @@ function toolHome() {
     h('div', { className: 'tool-hint', textContent: 'Version ' + APP_VERSION + '  (if this is not the newest, close all tabs of this app and open it again)' }),
     h('div', { className: 'tool-hint', textContent: '🔒 Everything is converted on your device. Nothing is uploaded.' })
   );
+}
+
+/* ---------- Resize image ---------- */
+const RS_MAX_SIDE = 10000, RS_MAX_AREA = 40e6;
+const RS_PRESETS = [
+  ['', 'Custom size'],
+  ['job-photo', 'Job application photo: 300×300 px, max 100 KB', { mode: 'size', w: 300, h: 300, unit: 'px', fit: 'crop', fmt: 'jpg', kb: 100 }],
+  ['job-sign', 'Job application signature: 300×80 px, max 60 KB', { mode: 'size', w: 300, h: 80, unit: 'px', fit: 'pad', fmt: 'jpg', kb: 60 }],
+  ['passport', 'Passport photo: 35×45 mm (300 DPI)', { mode: 'size', w: 35, h: 45, unit: 'mm', fit: 'crop', fmt: 'jpg' }],
+  ['stamp', 'Stamp size photo: 20×25 mm (300 DPI)', { mode: 'size', w: 20, h: 25, unit: 'mm', fit: 'crop', fmt: 'jpg' }],
+  ['fhd', 'Large: longest side 1920 px', { mode: 'side', side: 1920 }],
+  ['share', 'WhatsApp / e-mail: longest side 1280 px', { mode: 'side', side: 1280, fmt: 'jpg' }],
+  ['small', 'Small: longest side 800 px', { mode: 'side', side: 800 }],
+  ['half', 'Half size (50%)', { mode: 'pct', pct: 50 }]
+];
+function rsDraw(src, sx, sy, sw, sh, dw, dh) {          // halve step by step first, so a big photo stays sharp when made small
+  let c = src, x = sx, y = sy, w = sw, h2 = sh;
+  while (w / 2 >= dw && h2 / 2 >= dh) {
+    const n = document.createElement('canvas'); n.width = Math.max(1, Math.round(w / 2)); n.height = Math.max(1, Math.round(h2 / 2));
+    const g = n.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(c, x, y, w, h2, 0, 0, n.width, n.height);
+    c = n; x = 0; y = 0; w = n.width; h2 = n.height;
+  }
+  return { c, x, y, w, h: h2 };
+}
+function rsPlan(iw, ih, o) {                             // output size, and which part of the picture goes where
+  let W, H, sx = 0, sy = 0, sw = iw, sh = ih, dx = 0, dy = 0, dw, dh;
+  if (o.mode === 'pct') { W = iw * o.pct / 100; H = ih * o.pct / 100; }
+  else if (o.mode === 'side') { const k = o.side / Math.max(iw, ih); W = iw * k; H = ih * k; }
+  else if (o.w && o.h && o.fit !== 'keep') { W = o.w; H = o.h; }
+  else { const k = o.w && o.h ? Math.min(o.w / iw, o.h / ih) : o.w ? o.w / iw : o.h / ih; W = iw * k; H = ih * k; }
+  W = Math.max(1, Math.round(W)); H = Math.max(1, Math.round(H)); dw = W; dh = H;
+  if (o.mode === 'size' && o.w && o.h && o.fit === 'crop') { const k = Math.max(W / iw, H / ih); sw = W / k; sh = H / k; sx = (iw - sw) / 2; sy = (ih - sh) / 2; }
+  if (o.mode === 'size' && o.w && o.h && o.fit === 'pad') { const k = Math.min(W / iw, H / ih); dw = Math.max(1, Math.round(iw * k)); dh = Math.max(1, Math.round(ih * k)); dx = Math.round((W - dw) / 2); dy = Math.round((H - dh) / 2); }
+  return { W, H, sx, sy, sw, sh, dx, dy, dw, dh };
+}
+async function rsEncode(canvas, type, q) {
+  const b = await new Promise(res => canvas.toBlob(res, type, q));
+  if (!b || b.type !== type) throw new Error('This browser cannot save ' + type.split('/')[1].toUpperCase() + ' pictures. Choose JPG or PNG.');
+  return b;
+}
+async function rsSetDpi(blob, dpi) {                     // so that a 35×45 mm photo also prints at 35×45 mm
+  const u = new Uint8Array(await blob.arrayBuffer());
+  if (!(u[2] === 0xFF && u[3] === 0xE0 && u[6] === 0x4A && u[7] === 0x46)) return blob;
+  u[13] = 1; u[14] = u[16] = dpi >> 8; u[15] = u[17] = dpi & 255;
+  return new Blob([u], { type: 'image/jpeg' });
+}
+async function rsOne(item, o) {
+  let bmp;
+  try { bmp = await createImageBitmap(item.file, { imageOrientation: 'from-image' }); }
+  catch { throw new Error('Could not read this picture: ' + safeFileName(item.file.name)); }
+  let src = bmp;
+  if (item.rot) {
+    const c = document.createElement('canvas'), turn = item.rot % 180 !== 0; c.width = turn ? bmp.height : bmp.width; c.height = turn ? bmp.width : bmp.height;
+    const g = c.getContext('2d'); g.translate(c.width / 2, c.height / 2); g.rotate(item.rot * Math.PI / 180); g.drawImage(bmp, -bmp.width / 2, -bmp.height / 2); src = c;
+  }
+  const own = { 'image/jpeg': 'image/jpeg', 'image/webp': 'image/webp' }[item.file.type] || 'image/png';
+  let type = o.fmt === 'same' ? own : 'image/' + (o.fmt === 'jpg' ? 'jpeg' : o.fmt), note = '';
+  if (o.kb && type === 'image/png') { type = 'image/jpeg'; note = 'Saved as JPG, because a PNG cannot be squeezed to a size limit.'; }
+  const p = rsPlan(src.width, src.height, o);
+  if (p.W > RS_MAX_SIDE || p.H > RS_MAX_SIDE || p.W * p.H > RS_MAX_AREA) throw new Error('That size is too big (' + p.W + '×' + p.H + ' px). Choose a smaller one.');
+  const paint = scale => {
+    const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(p.W * scale)); c.height = Math.max(1, Math.round(p.H * scale));
+    const g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
+    if (type === 'image/jpeg' || o.mode === 'size' && o.fit === 'pad') { g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); }
+    const s = rsDraw(src, p.sx, p.sy, p.sw, p.sh, p.dw * scale, p.dh * scale);
+    g.drawImage(s.c, s.x, s.y, s.w, s.h, p.dx * scale, p.dy * scale, p.dw * scale, p.dh * scale);
+    return c;
+  };
+  let canvas = paint(1), blob = await rsEncode(canvas, type, o.q);
+  if (o.kb && blob.size > o.kb * 1024) {
+    const fixed = o.mode === 'size' && o.w && o.h && o.fit !== 'keep';   // an exact size asked for is never changed
+    for (let scale = 1; ; scale *= 0.85) {
+      if (scale < 1) canvas = paint(scale);
+      let lo = 0.3, hi = o.q, best = null;
+      for (let i = 0; i < 7; i++) { const mid = (lo + hi) / 2, t = await rsEncode(canvas, type, mid); if (t.size <= o.kb * 1024) { best = t; lo = mid; } else hi = mid; }
+      if (!best) { const t = await rsEncode(canvas, type, 0.3); if (t.size <= o.kb * 1024) best = t; else blob = t; }
+      if (best) { blob = best; if (scale < 1) note = (note + ' Made smaller in pixels too, to get under ' + o.kb + ' KB.').trim(); break; }
+      if (fixed || canvas.width < 60 || canvas.height < 60) { note = (note + ' Could not get under ' + o.kb + ' KB at this size.').trim(); break; }
+    }
+  }
+  if (o.dpi && type === 'image/jpeg') blob = await rsSetDpi(blob, o.dpi);
+  bmp.close();
+  const ext = type === 'image/jpeg' ? 'jpg' : type.split('/')[1];
+  return { blob, w: canvas.width, h: canvas.height, note, name: safeFileName(item.file.name.replace(/\.[^.]*$/, '') + '-' + canvas.width + 'x' + canvas.height + '.' + ext) };
+}
+function toolResize() {
+  releaseImgs();
+  toolTitle.textContent = 'Resize image';
+  const input = h('input', { type: 'file', multiple: true, accept: 'image/jpeg,image/png,image/webp,image/gif,image/bmp', hidden: true });
+  const addBtn = h('button', { className: 'btn-block', type: 'button', textContent: '＋ Choose pictures' });
+  addBtn.onclick = () => input.click();
+  const list = h('div'), out = h('div');
+  const num = (ph, val) => h('input', { type: 'number', min: '1', step: 'any', placeholder: ph, value: val || '', inputMode: 'decimal' });
+  const preset = h('select', {}, ...RS_PRESETS.map(p => opt(p[0], p[1])));
+  const mode = h('select', {}, opt('size', 'Width and height'), opt('pct', 'Percent of the original'), opt('side', 'Longest side'));
+  const unit = h('select', {}, opt('px', 'Pixels'), opt('cm', 'Centimetres'), opt('mm', 'Millimetres'), opt('in', 'Inches'));
+  const dpi = num('300', 300), wIn = num('automatic'), hIn = num('automatic'), pct = num('50', 50), side = num('1280', 1280), kb = num('no limit');
+  const fit = h('select', {}, opt('keep', 'Keep the shape (fit inside)'), opt('crop', 'Exact size: cut the extra edges (middle stays)'), opt('pad', 'Exact size: add white border, nothing cut'), opt('stretch', 'Exact size: stretch'));
+  const fmt = h('select', {}, opt('same', 'Same as the original'), opt('jpg', 'JPG'), opt('png', 'PNG'), opt('webp', 'WebP'));
+  const q = h('input', { type: 'range', min: '30', max: '100', value: '92' }), qv = h('span', { textContent: '92%' });
+  const rows = { unit: frow('Unit', unit), dpi: frow('DPI (print quality)', dpi), w: frow('Width', wIn), h: frow('Height', hIn), fit: frow('If both are given', fit), pct: frow('Percent', pct), side: frow('Longest side (px)', side), q: frow('Quality', h('span', {}, q, ' ', qv)) };
+  const sync = () => {
+    const size = mode.value === 'size';
+    ['unit', 'w', 'h', 'fit'].forEach(k => { rows[k].hidden = !size; });
+    rows.dpi.hidden = !size || unit.value === 'px'; rows.pct.hidden = mode.value !== 'pct'; rows.side.hidden = mode.value !== 'side';
+    rows.q.hidden = fmt.value === 'png'; qv.textContent = q.value + '%';
+  };
+  let run = 0;
+  const stale = () => { run++; out.replaceChildren(); };       // a changed setting makes the old result wrong
+  preset.onchange = () => {
+    const v = (RS_PRESETS.find(p => p[0] === preset.value) || [])[2];
+    if (v) { mode.value = v.mode; unit.value = v.unit || 'px'; wIn.value = v.w || ''; hIn.value = v.h || ''; fit.value = v.fit || 'keep'; fmt.value = v.fmt || 'same'; kb.value = v.kb || ''; dpi.value = 300; if (v.side) side.value = v.side; if (v.pct) pct.value = v.pct; }
+    sync(); stale();
+  };
+  [mode, unit, dpi, wIn, hIn, pct, side, kb, fit, fmt, q].forEach(el => { el.oninput = () => { if (el !== q && el !== kb && el !== fmt) preset.value = ''; sync(); stale(); }; });
+  const draw = () => {
+    list.replaceChildren();
+    imgItems.forEach((it, i) => {
+      const rt = h('button', { type: 'button', textContent: '⟳', title: 'Turn 90° clockwise' }); rt.onclick = () => { it.rot = ((it.rot || 0) + 90) % 360; stale(); draw(); };
+      const rm = h('button', { type: 'button', textContent: '✕', title: 'Remove' }); rm.onclick = () => { URL.revokeObjectURL(it.url); imgItems.splice(i, 1); stale(); draw(); };
+      const im = h('img', { src: it.url, alt: '' }), nm = h('span', { className: 'nm' });
+      const info = () => { nm.textContent = it.file.name + ' · ' + (im.naturalWidth ? im.naturalWidth + '×' + im.naturalHeight + ' px · ' : '') + fmtSize(it.file.size) + (it.rot ? ' · turned ' + it.rot + '°' : ''); };
+      im.onload = info; info(); if (it.rot) im.style.transform = 'rotate(' + it.rot + 'deg)';
+      list.append(h('div', { className: 'img-row' }, im, nm, rt, rm));
+    });
+    if (!imgItems.length) list.append(h('div', { className: 'tool-hint', textContent: 'No picture yet. Choose one or many (JPG, PNG, WebP, GIF, BMP), or drop them here.' }));
+  };
+  const add = files => {
+    for (const f of files) {
+      if (!/^image\/(jpeg|png|webp|gif|bmp)$/.test(f.type)) { toast('Skipped (unsupported type): ' + safeFileName(f.name)); continue; }
+      if (f.size > MAX_IMG_BYTES) { toast('Skipped (over 40 MB): ' + safeFileName(f.name)); continue; }
+      if (imgItems.length >= MAX_IMG_FILES) { toast('Maximum ' + MAX_IMG_FILES + ' images'); break; }
+      imgItems.push({ file: f, url: URL.createObjectURL(f) });
+    }
+    stale(); draw();
+  };
+  input.onchange = () => { add(input.files); input.value = ''; };
+  const drop = h('div', {}, addBtn, input, list);
+  drop.ondragover = e => { e.preventDefault(); e.stopPropagation(); };
+  drop.ondrop = e => { e.preventDefault(); e.stopPropagation(); add(e.dataTransfer.files); };
+
+  const go = h('button', { className: 'btn-primary', type: 'button', textContent: 'Resize' });
+  go.onclick = async () => {
+    if (!imgItems.length) { toast('Choose a picture first'); return; }
+    const o = { mode: mode.value, fit: fit.value, fmt: fmt.value, q: q.value / 100, kb: +kb.value > 0 ? +kb.value : 0, pct: +pct.value, side: +side.value };
+    if (o.mode === 'size') {
+      const d = +dpi.value > 0 ? Math.min(2400, Math.round(+dpi.value)) : 300, k = { px: 1, in: d, cm: d / 2.54, mm: d / 25.4 }[unit.value];
+      o.w = +wIn.value > 0 ? Math.round(wIn.value * k) : 0; o.h = +hIn.value > 0 ? Math.round(hIn.value * k) : 0;
+      if (unit.value !== 'px') o.dpi = d;
+      if (!o.w && !o.h) { toast('Type a width or a height'); return; }
+    }
+    if (o.mode === 'pct' && !(o.pct > 0) || o.mode === 'side' && !(o.side >= 1)) { toast('Type a number'); return; }
+    stale(); const me = run, done = [];
+    try {
+      for (let i = 0; i < imgItems.length; i++) { showLoading(true, 'Resizing ' + (i + 1) + ' / ' + imgItems.length + '…'); done.push(await rsOne(imgItems[i], o)); if (me !== run) return; }
+      const info = r => r.w + '×' + r.h + ' px · ' + fmtSize(r.blob.size) + (r.note ? ' · ' + r.note : '');
+      if (done.length === 1) {
+        const r = done[0], u = URL.createObjectURL(r.blob), pv = h('img', { src: u, alt: 'Resized picture' });
+        pv.style.cssText = 'display:block;max-width:100%;max-height:320px;margin:10px auto;border:1px solid var(--border)';
+        pv.onload = () => URL.revokeObjectURL(u);
+        out.append(h('div', { className: 'tool-hint', textContent: 'Result: ' + info(r) }), pv, saveRow(r.blob, r.name));
+      } else {
+        const used = new Set(), packed = [];
+        done.forEach(r => {
+          let n = r.name; for (let k = 2; used.has(n); k++) n = r.name.replace(/(\.\w+)$/, '-' + k + '$1'); used.add(n); packed.push([n, r.blob]);
+          const d = h('button', { type: 'button', textContent: '⬇', title: 'Download ' + n }); d.onclick = () => saveBlob(r.blob, n, true);
+          out.append(h('div', { className: 'img-row' }, h('span', { className: 'nm', textContent: n + ' · ' + info(r) }), d));
+        });
+        await loadLib('jszip');              // the single downloads above work even if the ZIP library cannot load
+        const zip = new JSZip(); packed.forEach(([n, b]) => zip.file(n, b));
+        out.append(saveRow(await zip.generateAsync({ type: 'blob' }), 'resized-images.zip', 'application/zip'));
+      }
+      out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } catch (e) { toast(e.message || 'Could not resize'); out.append(h('div', { className: 'tool-hint', textContent: '⚠ ' + (e.message || 'Could not resize') })); }
+    finally { showLoading(false); }
+  };
+  sync(); draw();
+  const box = h('div', { className: 'rsz' });
+  box.append(backBtn(), drop, frow('Ready sizes', preset), frow('Resize by', mode), rows.unit, rows.w, rows.h, rows.fit, rows.dpi, rows.pct, rows.side,
+    frow('Save as', fmt), rows.q, frow('Maximum file size (KB)', kb), go, out,
+    h('div', { className: 'tool-hint', textContent: '🔒 Pictures are resized on your device. Nothing is uploaded. An animated GIF keeps only its first frame.' }));
+  toolBody.replaceChildren(box);
+}
+
+/* ---------- spelling check (English + Bangla, everything on this device) ---------- */
+const SPL_DICT = {
+  us: ['https://cdn.jsdelivr.net/npm/typo-js@2.0.0/dictionaries/en_US/en_US.aff', 'https://cdn.jsdelivr.net/npm/typo-js@2.0.0/dictionaries/en_US/en_US.dic'],
+  gb: ['https://cdn.jsdelivr.net/npm/dictionary-en-gb@3.0.0/index.aff', 'https://cdn.jsdelivr.net/npm/dictionary-en-gb@3.0.0/index.dic'],
+  bn: ['https://cdn.jsdelivr.net/npm/bengali-spell-checker@0.4.1/dictionary/bn_BD.freq', 'https://cdn.jsdelivr.net/npm/bengali-spell-checker@0.4.1/dictionary/bn_BD.removals',
+       'https://cdn.jsdelivr.net/npm/bengali-spell-checker@0.4.1/dictionary/bn_BD.variants', 'https://cdn.jsdelivr.net/npm/bengali-spell-checker@0.4.1/dictionary/bn_BD.names']
+};
+const SPL_SRI = {
+  'https://cdn.jsdelivr.net/npm/typo-js@2.0.0/dictionaries/en_US/en_US.aff': 'sha384-/P5B0jVP7QXgvynOMNiP5a+OFRqvn+JJmiYZmq4o1Y4vc93N3/goz8yyFz8iISRi',
+  'https://cdn.jsdelivr.net/npm/typo-js@2.0.0/dictionaries/en_US/en_US.dic': 'sha384-iCAD1eau2Nvskji81XhOyqgkNzbmO85f6XiGRz1mOJCWedk2VPpjUevyBesBQpcO',
+  'https://cdn.jsdelivr.net/npm/dictionary-en-gb@3.0.0/index.aff': 'sha384-Z7zqq9ccCHcMuTrGgjuVqB0skMrqCiS/2GjBPubjtujaSclGqmkyybbxJtBnE7HV',
+  'https://cdn.jsdelivr.net/npm/dictionary-en-gb@3.0.0/index.dic': 'sha384-rwJOLIVakhIYdUziJZafWPi4L92gE6RsO6UzbtYH7NUcp561Ili123z7zkKmcmX3',
+  'https://cdn.jsdelivr.net/npm/bengali-spell-checker@0.4.1/dictionary/bn_BD.freq': 'sha384-SRdom6+Gftuvvt1xrfJjC4R82va6zkYCfvStJSXdr8featVkaHWRqwi7CGCp8/Yb',
+  'https://cdn.jsdelivr.net/npm/bengali-spell-checker@0.4.1/dictionary/bn_BD.removals': 'sha384-+4W84rRk21bpob8gvjrh0lUXVmyoDGdVKl3fbz0Ihv/Ea1gLM/fpGTdV2JrSA1/1',
+  'https://cdn.jsdelivr.net/npm/bengali-spell-checker@0.4.1/dictionary/bn_BD.variants': 'sha384-9Hb//wLnceU7LGpxgTq+5gvl9qbY2L1hJu/fW9FGz0nxe4KNwedPvrv39LNQt+Ne',
+  'https://cdn.jsdelivr.net/npm/bengali-spell-checker@0.4.1/dictionary/bn_BD.names': 'sha384-85J5fSNM+KNETa8d6k2NZrBaxTMhRpumXMvOThqQyDplmdCrpV4V/wXfDGSxBnEX'
+};
+const SPL_MAX_CHARS = 1000000;
+const splCache = {};
+async function splFetch(url) {
+  let res;
+  try { res = await fetch(url, { integrity: SPL_SRI[url] }); } catch (e) { throw new Error('Could not load the dictionary. Check your internet connection (needed only the first time).'); }
+  if (!res.ok) throw new Error('Could not load the dictionary (' + res.status + ').');
+  return res.text();
+}
+function splOnce(key, make) { return splCache[key] || (splCache[key] = make().catch(e => { delete splCache[key]; throw e; })); }
+const splEnglish = k => splOnce(k, async () => {
+  await loadLib('typo');
+  const [aff, dic] = await Promise.all(SPL_DICT[k].map(splFetch));
+  return new Typo(k === 'us' ? 'en_US' : 'en_GB', aff, dic);
+});
+// one canonical form, so that the same word typed in two ways still matches
+const splNorm = w => w.normalize('NFC').replace(/\u09A4\u09CD\u200D/g, '\u09CE').replace(/[\u200B-\u200D\uFEFF]/g, '').replace(/’/g, "'");
+const splBangla = () => splOnce('bn', async () => {
+  const [freq, rem, vari, names] = await Promise.all(SPL_DICT.bn.map(splFetch));
+  const lines = t => t.split('\n').map(l => l.trim()).filter(l => l && l[0] !== '#');
+  const words = new Map(), old = new Map();
+  for (const l of lines(freq)) { const [w, n] = l.split('\t'); words.set(splNorm(w), +n || 1); }
+  for (const l of lines(names)) { const w = splNorm(l.split(/[\t/]/)[0]); if (!words.has(w)) words.set(w, 1); }
+  const removed = new Set(lines(rem).map(splNorm));
+  for (const l of lines(vari)) {
+    const [a, b] = l.split('\t'); if (!b) continue;
+    const noun = /\/noun$/.test(a);
+    old.set(splNorm(a.replace(/\/.*$/, '')), { to: splNorm(b), noun });
+  }
+  removed.forEach(w => words.delete(w));
+  return { words, removed, old };
+});
+
+// common endings, so that e.g. a listed word + টি / গুলোর / দেরকে is not called wrong
+const SPL_SUFFIX = ['গুলোকে', 'গুলোতে', 'গুলোর', 'গুলির', 'গুলিকে', 'গুলো', 'গুলি', 'টিকে', 'টিতে', 'টির', 'টাকে', 'টায়', 'টার', 'টি', 'টা', 'খানা', 'খানি', 'দেরকে', 'দের', 'েরা', 'রা', 'য়ের', 'ের', 'কে', 'তে', 'য়', 'ে', 'র', 'ও', 'ই'].map(s => s.normalize('NFC'));
+function splStems(w) {                                  // every [stem, ending] this word could be
+  const out = [];
+  for (const s of SPL_SUFFIX) if (w.length - s.length >= 2 && w.endsWith(s)) out.push([w.slice(0, -s.length), s]);
+  return out;
+}
+function splBnKnown(d, w, depth = 0) {
+  if (d.removed.has(w)) return false;
+  if (d.words.has(w)) return true;
+  return depth < 2 && splStems(w).some(([st]) => splBnKnown(d, st, depth + 1));
+}
+function splBnOld(d, w) {                               // an older spelling -> the Bangla Academy form, or null
+  if (d.old.has(w)) return d.old.get(w).to;
+  for (const [st, s] of splStems(w)) { const o = d.old.get(st); if (o && o.noun) return o.to + s; }
+  return null;
+}
+
+const SPL_GROUPS = ['িী', 'ুূ', 'শষস', 'নণ', 'জয', 'র\u09DC\u09DD', 'তৎট', 'টঠ', 'দডধ', 'েৈ', 'োৌ', 'ংঙ', 'বভ', 'কখ', 'গঘ', 'চছ'];
+const SPL_ALPHA = [...'অআইঈউঊঋএঐওঔকখগঘঙচছজঝঞটঠডঢণতথদধনপফবভমযরলশষসহ\u09DC\u09DD\u09DFৎংঃঁািীুূৃেৈোৌ্'];
+const splPack = w => w.replace(/\u09A1\u09BC/g, '\u09DC').replace(/\u09A2\u09BC/g, '\u09DD').replace(/\u09AF\u09BC/g, '\u09DF');
+function splBnSuggest(d, word, noStem) {
+  const w = [...splPack(word)], found = new Map();
+  const add = (chars, cost) => {
+    const c = chars.join('').normalize('NFC');
+    if (c === word || d.removed.has(c) || d.old.has(c)) return;
+    const n = d.words.get(c); if (!n) return;
+    const score = cost - Math.log10(n + 1) * 0.3;
+    if (!found.has(c) || found.get(c) > score) found.set(c, score);
+  };
+  // letters that sound alike (one or two places)
+  const swaps = [];
+  w.forEach((ch, i) => { for (const g of SPL_GROUPS) if (g.includes(ch)) for (const x of g) if (x !== ch) swaps.push([i, x]); });
+  swaps.forEach(([i, x], a) => {
+    const c = w.slice(); c[i] = x; add(c, 0.4);
+    for (let b = a + 1; b < swaps.length; b++) { const [j, y] = swaps[b]; if (j === i) continue; const c2 = c.slice(); c2[j] = y; add(c2, 0.9); }
+  });
+  // one letter missing, extra, wrong or swapped
+  for (let i = 0; i <= w.length; i++) {
+    const head = w.slice(0, i), tail = w.slice(i);
+    for (const a of SPL_ALPHA) { add([...head, a, ...tail], a === 'ঁ' || a === '্' ? 0.6 : 1.3); if (tail.length) add([...head, a, ...tail.slice(1)], 1.4); }
+    if (tail.length) add([...head, ...tail.slice(1)], 'ঁ্া'.includes(tail[0]) ? 0.7 : 1.3);
+    if (tail.length > 1) add([...head, tail[1], tail[0], ...tail.slice(2)], 1);
+  }
+  const best = [...found].sort((a, b) => a[1] - b[1]).slice(0, 5).map(x => x[0]);
+  if (!best.length && !noStem) for (const [st, s] of splStems(word)) { const r = splBnSuggest(d, st, true); if (r.length) return r.slice(0, 3).map(x => x + s); }
+  return best;
+}
+
+// the usual typing slips (two letters swapped, a letter typed twice or once too few) come first
+function splEnSuggest(ens, w) {
+  const first = [], ok = x => ens.some(t => t.check(x));
+  for (let i = 0; i + 1 < w.length; i++) {
+    const a = i ? w[i + 1] : w[0] === w[0].toUpperCase() ? w[1].toUpperCase() : w[1];
+    const b = !i && w[0] === w[0].toUpperCase() ? w[0].toLowerCase() : w[i];
+    const x = w.slice(0, i) + a + b + w.slice(i + 2);
+    if (x !== w && ok(x)) first.push(x);
+  }
+  for (let i = 0; i < w.length; i++) for (const x of [w.slice(0, i) + w[i] + w.slice(i), w[i] === w[i - 1] ? w.slice(0, i) + w.slice(i + 1) : w]) if (x !== w && ok(x)) first.push(x);
+  const rest = [];
+  if (w.length <= 20) for (const t of ens) rest.push(...t.suggest(w, 5));
+  return [...first, ...rest];
+}
+
+function splTokens(text) {                              // [{ i, raw, lang }] : lang 'en' | 'bn'
+  const out = [], re = /(https?:\/\/\S+|www\.\S+|[\w.+-]+@[\w-]+\.[\w.-]+)|([\p{L}\p{M}\p{N}_'’\u200C\u200D]+)/gu;
+  for (let m; (m = re.exec(text));) {
+    if (!m[2]) continue;
+    let raw = m[2], i = m.index;
+    const lead = raw.match(/^['’]*/)[0].length; raw = raw.slice(lead).replace(/['’]+$/, ''); i += lead;
+    if (raw.length < 2 || /[\p{N}_]/u.test(raw)) continue;
+    if (/^[A-Za-zÀ-ÖØ-öø-ÿ'’]+$/.test(raw)) out.push({ i, raw, lang: 'en' });
+    else if (/^[\u0980-\u09FF\u200C\u200D]+$/.test(raw)) out.push({ i, raw, lang: 'bn' });
+  }
+  return out;
+}
+
+const splMine = () => new Set(Store.get('spellWords') || []);
+
+function toolSpell() {
+  releaseImgs();
+  toolTitle.textContent = 'Spelling check';
+  const src = h('select', null, opt('type', 'Write or paste text'), opt('file', 'A file (.txt or Word .docx)'));
+  if (S.pdf) src.append(opt('page', 'Open PDF: page ' + S.current), opt('all', 'Open PDF: all pages'));
+  const eng = h('select', null, opt('both', 'American + British (both accepted)'), opt('us', 'American (color)'), opt('gb', 'British (colour)'));
+  eng.value = Store.get('spellEn') || 'both';
+  eng.onchange = () => Store.set('spellEn', eng.value);
+  const caps = h('input', { type: 'checkbox', checked: true });
+  const file = h('input', { type: 'file', accept: '.txt,.docx,text/plain' });
+  const ta = h('textarea', { rows: 8, spellcheck: true, placeholder: 'Write or paste Bangla and/or English text here…  এখানে লিখুন বা পেস্ট করুন…' });
+  const go = h('button', { className: 'btn btn-primary btn-block', textContent: '🔎 Check spelling' });
+  const summary = h('div', { className: 'spl-sum' }), list = h('div', { className: 'spl-list' });
+  const copy = h('button', { className: 'btn', textContent: '📋 Copy text' });
+  const save = h('button', { className: 'btn', textContent: '💾 Save as .txt' });
+  const forget = h('button', { className: 'btn' });
+  const fileRow = frow('File', file);
+  const wrap = h('div', { className: 'spl' });
+  let run = 0, pages = null, ignored = new Set();
+
+  const showMine = () => { const n = splMine().size; forget.hidden = !n; forget.textContent = 'Forget my ' + n + ' added word' + (n === 1 ? '' : 's'); };
+  const clear = () => { run++; summary.textContent = ''; list.replaceChildren(); };
+  forget.onclick = () => { if (!confirm('Remove all words you added to your dictionary?')) return; Store.set('spellWords', []); showMine(); clear(); };
+  src.onchange = () => { fileRow.hidden = src.value !== 'file'; if (src.value === 'page' || src.value === 'all') { ta.value = ''; pages = null; clear(); } if (src.value === 'file') file.click(); };
+  fileRow.hidden = true;
+  eng.onchange = () => { Store.set('spellEn', eng.value); clear(); };
+  ta.oninput = () => { pages = null; clear(); };
+
+  file.onchange = async () => {
+    const f = file.files[0]; if (!f) return;
+    const docx = /\.docx$/i.test(f.name);
+    if (!docx && !/\.txt$/i.test(f.name) && f.type !== 'text/plain') { toast('Choose a .txt or .docx file'); return; }
+    if (f.size > MAX_DOCX_BYTES) { toast('File is too large (max 50 MB)'); return; }
+    showLoading(true, 'Reading the file…');
+    try {
+      if (docx) { await loadLib('mammoth'); ta.value = (await mammoth.extractRawText({ arrayBuffer: await f.arrayBuffer() })).value.replace(/\n{3,}/g, '\n\n'); }
+      else ta.value = await f.text();
+      pages = null; clear(); showLoading(false); go.click();
+    } catch (e) { console.error(e); showLoading(false); toast('Could not read this file'); }
+  };
+
+  async function readPdf() {
+    if (S.pdf.numPages > MAX_EXPORT_PAGES && src.value === 'all') throw new Error('This PDF has more than ' + MAX_EXPORT_PAGES + ' pages. Check it page by page.');
+    const nums = src.value === 'page' ? [S.current] : Array.from({ length: S.pdf.numPages }, (_, i) => i + 1);
+    let text = ''; const marks = [];
+    for (const n of nums) {
+      showLoading(true, 'Reading page ' + n + '…');
+      const t = (await pageParagraphs(await pgOf(n))).join('\n').replace(/(\p{L})- (?=\p{Ll})/gu, '$1');   // join words cut at a line end
+      marks.push([text.length, n]); text += t + '\n\n';
+    }
+    ta.value = text.trim(); pages = marks;
+    if (!ta.value) throw new Error('No text was found on these pages. For a scanned PDF, run OCR first.');
+  }
+
+  go.onclick = async () => {
+    clear(); const mine_ = run;
+    go.disabled = true;
+    try {
+      if ((src.value === 'page' || src.value === 'all') && !pages) await readPdf();
+      const text = ta.value;
+      if (!text.trim()) { toast('There is no text to check yet'); return; }
+      if (text.length > SPL_MAX_CHARS) { toast('The text is too long. Check it in smaller parts.'); return; }
+      const toks = splTokens(text);
+      showLoading(true, 'Loading the dictionary (first time only)…');
+      const hasEn = toks.some(t => t.lang === 'en'), hasBn = toks.some(t => t.lang === 'bn');
+      const ens = hasEn ? await Promise.all((eng.value === 'both' ? ['us', 'gb'] : [eng.value]).map(splEnglish)) : [];
+      const bn = hasBn ? await splBangla() : null;
+      if (mine_ !== run || !wrap.isConnected) return;
+      showLoading(true, 'Checking…');
+      await new Promise(r => setTimeout(r, 30));
+      check(toks, text, ens, bn);
+    } catch (e) { console.error(e); toast(e.message || 'Spelling check failed'); }
+    finally { showLoading(false); go.disabled = false; }
+  };
+
+  const enKnown = (ens, w) => ens.some(t => t.check(w) || (/'s$/i.test(w) && t.check(w.slice(0, -2))));
+
+  function check(toks, text, ens, bn) {
+    const mine = splMine(), bad = new Map(), seen = new Map();
+    let total = 0;
+    for (const t of toks) {
+      const w = splNorm(t.raw), low = w.toLowerCase();
+      if (mine.has(low) || ignored.has(low)) continue;
+      if (t.lang === 'en' && caps.checked && w === w.toUpperCase()) continue;
+      total++;
+      let r = seen.get(w);
+      if (r === undefined) {
+        if (t.lang === 'en') r = enKnown(ens, w) || /\p{Ll}\p{Lu}/u.test(w) ? null : {};
+        else { const o = splBnOld(bn, w); r = o ? { old: o } : splBnKnown(bn, w) ? null : {}; }
+        seen.set(w, r);
+      }
+      if (!r) continue;
+      let b = bad.get(w);
+      if (!b) bad.set(w, b = { w, lang: t.lang, old: r.old, at: t.i, raw: t.raw, count: 0, pages: new Set() });
+      b.count++;
+      if (pages) { let p = pages[0][1]; for (const [from, n] of pages) if (from <= t.i) p = n; b.pages.add(p); }
+    }
+    render([...bad.values()], total, text, ens, bn);
+  }
+
+  function replaceWord(w, to) {
+    const text = ta.value; let out = '', last = 0;
+    for (const t of splTokens(text)) if (splNorm(t.raw) === w) { out += text.slice(last, t.i) + to; last = t.i + t.raw.length; }
+    if (pages) { toast('Changed in the text box. The PDF itself is not changed.'); pages = null; src.value = 'type'; }
+    ta.value = out + text.slice(last);
+  }
+
+  function render(bad, total, text, ens, bn) {
+    const myRun = run, queue = [];
+    let open = bad.length;
+    const say = () => { summary.textContent = open ? '⚠ ' + open + ' word' + (open === 1 ? '' : 's') + ' to look at (out of ' + total + ' checked). Tap a suggestion to correct it.' : '✅ No spelling mistakes found' + (total ? ' (' + total + ' words checked).' : '.'); };
+    say();
+    for (const b of bad.slice(0, 300)) {
+      const from = Math.max(0, b.at - 30), end = b.at + b.raw.length;
+      const around = h('div', { className: 'spl-ctx' }, (from ? '…' : '') + text.slice(from, b.at).replace(/\s+/g, ' '), h('mark', { textContent: b.raw }), text.slice(end, end + 30).replace(/\s+/g, ' ') + (end + 30 < text.length ? '…' : ''));
+      const info = [b.old ? 'older spelling' : '', b.count > 1 ? '×' + b.count : '', b.pages.size ? 'page ' + [...b.pages].slice(0, 8).join(', ') + (b.pages.size > 8 ? '…' : '') : ''].filter(Boolean).join(' · ');
+      const chips = h('div', { className: 'spl-chips' });
+      const ign = h('button', { className: 'btn spl-sm', textContent: 'Ignore' });
+      const add = h('button', { className: 'btn spl-sm', textContent: '+ My dictionary' });
+      const row = h('div', { className: 'spl-item' }, h('div', { className: 'spl-head' }, h('b', { textContent: b.raw }), h('small', { textContent: info })), around, chips, h('div', { className: 'spl-acts' }, ign, add));
+      const done = note => { row.classList.add('done'); chips.replaceChildren(h('span', { textContent: note })); ign.hidden = add.hidden = true; open--; say(); };
+      const fill = () => {
+        if (row.classList.contains('done')) return;
+        let s = [];
+        if (b.old) s = [b.old];
+        else if (b.lang === 'bn') s = splBnSuggest(bn, b.w);
+        else s = splEnSuggest(ens, b.w);
+        s = [...new Set(s)].slice(0, 5);
+        chips.replaceChildren(...s.map(x => { const c = h('button', { className: 'btn spl-chip', textContent: x }); c.onclick = () => { replaceWord(b.w, x); done('✔ changed to ' + x); }; return c; }));
+        if (!s.length) chips.append(h('span', { textContent: 'No suggestion. Correct it in the text box if needed.' }));
+      };
+      ign.onclick = () => { ignored.add(b.w.toLowerCase()); done('Ignored'); };
+      add.onclick = () => { const m = splMine(); m.add(b.w.toLowerCase()); Store.set('spellWords', [...m]); showMine(); done('Added to your dictionary'); };
+      if (queue.length < 40) { chips.append(h('span', { textContent: 'Finding suggestions…' })); queue.push(fill); }
+      else { const more = h('button', { className: 'btn spl-sm', textContent: 'Show suggestions' }); more.onclick = fill; chips.append(more); queue.push(null); }
+      list.append(row);
+    }
+    if (bad.length > 300) list.append(h('p', { className: 'tool-hint', textContent: 'Only the first 300 words are listed. Correct or add these, then check again.' }));
+    let k = 0;
+    const next = () => { if (myRun !== run || !wrap.isConnected) return; const f = queue[k++]; if (!f) return; f(); setTimeout(next, 0); };
+    setTimeout(next, 0);
+  }
+
+  copy.onclick = async () => { if (!ta.value) return toast('There is no text to copy'); try { await navigator.clipboard.writeText(ta.value); } catch (e) { ta.select(); document.execCommand('copy'); } toast('Text copied'); };
+  save.onclick = () => { if (!ta.value) return toast('There is no text to save'); saveBlob(new Blob(['\ufeff' + ta.value], { type: 'text/plain;charset=utf-8' }), (S.pdf ? baseName() : 'text') + '-checked.txt'); };
+  showMine();
+  wrap.append(
+    h('p', { className: 'tool-hint', textContent: 'Checks Bangla and English spelling on this device; your text is not sent anywhere. The dictionaries are downloaded the first time only.' }),
+    frow('Text from', src), fileRow, frow('English', eng),
+    h('label', { className: 'spl-caps' }, caps, ' Skip words in CAPITAL LETTERS (ICU, BDT)'),
+    ta, go, summary, list,
+    h('div', { className: 'spl-acts' }, copy, save, forget),
+    h('p', { className: 'tool-hint', textContent: 'Names, medical terms and rare words may be marked although they are right: use "+ My dictionary". Text read from a Bangla PDF can come out with broken letters because of the PDF\'s font; pasted or Word text works better.' })
+  );
+  toolBody.replaceChildren(backBtn(), wrap);
+}
+
+/* ---------- PDF/A, PDF/X, PDF/E (ISO standard copies, made on this device) ---------- */
+const STD_ICC = 'AAAJ3AAAAAACEAAAbW50clJHQiBYWVogB+oAAQABAAAAAAAAYWNzcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPbWAAEAAAAA0y0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJZGVzYwAAAPAAAABsY3BydAAAAVwAAAAhd3RwdAAAAYAAAAAUclhZWgAAAZQAAAAUZ1hZWgAAAagAAAAUYlhZWgAAAbwAAAAUclRSQwAAAdAAAAgMZ1RSQwAAAdAAAAgMYlRSQwAAAdAAAAgMZGVzYwAAAAAAAAASc1JHQiBJRUM2MTk2Ni0yLjEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAdGV4dAAAAABObyBjb3B5cmlnaHQsIHVzZSBmcmVlbHkAAAAAWFlaIAAAAAAAAPNUAAEAAAABFslYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjcWFlaIAAAAAAAACSgAAAPhAAAts9jdXJ2AAAAAAAABAAAAAAFAAoADwAUABkAHgAjACgALQAyADcAOwBAAEUASgBPAFQAWQBeAGMAaABtAHIAdwB8AIEAhgCLAJAAlQCaAJ8ApACpAK4AsgC3ALwAwQDGAMsA0ADVANsA4ADlAOsA8AD2APsBAQEHAQ0BEwEZAR8BJQErATIBOAE+AUUBTAFSAVkBYAFnAW4BdQF8AYMBiwGSAZoBoQGpAbEBuQHBAckB0QHZAeEB6QHyAfoCAwIMAhQCHQImAi8COAJBAksCVAJdAmcCcQJ6AoQCjgKYAqICrAK2AsECywLVAuAC6wL1AwADCwMWAyEDLQM4A0MDTwNaA2YDcgN+A4oDlgOiA64DugPHA9MD4APsA/kEBgQTBCAELQQ7BEgEVQRjBHEEfgSMBJoEqAS2BMQE0wThBPAE/gUNBRwFKwU6BUkFWAVnBXcFhgWWBaYFtQXFBdUF5QX2BgYGFgYnBjcGSAZZBmoGewaMBp0GrwbABtEG4wb1BwcHGQcrBz0HTwdhB3QHhgeZB6wHvwfSB+UH+AgLCB8IMghGCFoIbgiCCJYIqgi+CNII5wj7CRAJJQk6CU8JZAl5CY8JpAm6Cc8J5Qn7ChEKJwo9ClQKagqBCpgKrgrFCtwK8wsLCyILOQtRC2kLgAuYC7ALyAvhC/kMEgwqDEMMXAx1DI4MpwzADNkM8w0NDSYNQA1aDXQNjg2pDcMN3g34DhMOLg5JDmQOfw6bDrYO0g7uDwkPJQ9BD14Peg+WD7MPzw/sEAkQJhBDEGEQfhCbELkQ1xD1ERMRMRFPEW0RjBGqEckR6BIHEiYSRRJkEoQSoxLDEuMTAxMjE0MTYxODE6QTxRPlFAYUJxRJFGoUixStFM4U8BUSFTQVVhV4FZsVvRXgFgMWJhZJFmwWjxayFtYW+hcdF0EXZReJF64X0hf3GBsYQBhlGIoYrxjVGPoZIBlFGWsZkRm3Gd0aBBoqGlEadxqeGsUa7BsUGzsbYxuKG7Ib2hwCHCocUhx7HKMczBz1HR4dRx1wHZkdwx3sHhYeQB5qHpQevh7pHxMfPh9pH5Qfvx/qIBUgQSBsIJggxCDwIRwhSCF1IaEhziH7IiciVSKCIq8i3SMKIzgjZiOUI8Ij8CQfJE0kfCSrJNolCSU4JWgllyXHJfcmJyZXJocmtyboJxgnSSd6J6sn3CgNKD8ocSiiKNQpBik4KWspnSnQKgIqNSpoKpsqzysCKzYraSudK9EsBSw5LG4soizXLQwtQS12Last4S4WLkwugi63Lu4vJC9aL5Evxy/+MDUwbDCkMNsxEjFKMYIxujHyMioyYzKbMtQzDTNGM38zuDPxNCs0ZTSeNNg1EzVNNYc1wjX9Njc2cjauNuk3JDdgN5w31zgUOFA4jDjIOQU5Qjl/Obw5+To2OnQ6sjrvOy07azuqO+g8JzxlPKQ84z0iPWE9oT3gPiA+YD6gPuA/IT9hP6I/4kAjQGRApkDnQSlBakGsQe5CMEJyQrVC90M6Q31DwEQDREdEikTORRJFVUWaRd5GIkZnRqtG8Ec1R3tHwEgFSEtIkUjXSR1JY0mpSfBKN0p9SsRLDEtTS5pL4kwqTHJMuk0CTUpNk03cTiVObk63TwBPSU+TT91QJ1BxULtRBlFQUZtR5lIxUnxSx1MTU19TqlP2VEJUj1TbVShVdVXCVg9WXFapVvdXRFeSV+BYL1h9WMtZGllpWbhaB1pWWqZa9VtFW5Vb5Vw1XIZc1l0nXXhdyV4aXmxevV8PX2Ffs2AFYFdgqmD8YU9homH1YklinGLwY0Njl2PrZEBklGTpZT1lkmXnZj1mkmboZz1nk2fpaD9olmjsaUNpmmnxakhqn2r3a09rp2v/bFdsr20IbWBtuW4SbmtuxG8eb3hv0XArcIZw4HE6cZVx8HJLcqZzAXNdc7h0FHRwdMx1KHWFdeF2Pnabdvh3VnezeBF4bnjMeSp5iXnnekZ6pXsEe2N7wnwhfIF84X1BfaF+AX5ifsJ/I3+Ef+WAR4CogQqBa4HNgjCCkoL0g1eDuoQdhICE44VHhauGDoZyhteHO4efiASIaYjOiTOJmYn+imSKyoswi5aL/IxjjMqNMY2Yjf+OZo7OjzaPnpAGkG6Q1pE/kaiSEZJ6kuOTTZO2lCCUipT0lV+VyZY0lp+XCpd1l+CYTJi4mSSZkJn8mmia1ZtCm6+cHJyJnPedZJ3SnkCerp8dn4uf+qBpoNihR6G2oiailqMGo3aj5qRWpMelOKWpphqmi6b9p26n4KhSqMSpN6mpqhyqj6sCq3Wr6axcrNCtRK24ri2uoa8Wr4uwALB1sOqxYLHWskuywrM4s660JbSctRO1irYBtnm28Ldot+C4WbjRuUq5wro7urW7LrunvCG8m70VvY++Cr6Evv+/er/1wHDA7MFnwePCX8Lbw1jD1MRRxM7FS8XIxkbGw8dBx7/IPci8yTrJuco4yrfLNsu2zDXMtc01zbXONs62zzfPuNA50LrRPNG+0j/SwdNE08bUSdTL1U7V0dZV1tjXXNfg2GTY6Nls2fHadtr724DcBdyK3RDdlt4c3qLfKd+v4DbgveFE4cziU+Lb42Pj6+Rz5PzlhOYN5pbnH+ep6DLovOlG6dDqW+rl63Dr++yG7RHtnO4o7rTvQO/M8Fjw5fFy8f/yjPMZ86f0NPTC9VD13vZt9vv3ivgZ+Kj5OPnH+lf65/t3/Af8mP0p/br+S/7c/23//w==';
+const STD_FONT = 'AAEAAAAKAIAAAwAgT1MvMkT8Q7AAAAEoAAAAYGNtYXAADABzAAABkAAAADRnbHlmAAAAAAAAAcwAAAABaGVhZC3EZkgAAACsAAAANmhoZWEDIgEuAAAA5AAAACRobXR4AfQAAAAAAYgAAAAGbG9jYQAAAAAAAAHEAAAABm1heHAAAwACAAABCAAAACBuYW1lqWij/wAAAdAAAABmcG9zdABOAAAAAAI4AAAAJgABAAAAAQAAYl/94F8PPPUAAwPoAAAAAOdXErQAAAAA51cStAAAAAAAAAAAAAAAAwACAAAAAAAAAAEAAAMg/zgAAAH0AAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAEAAAACAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAwH0AZAABQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAPz8/PwAAACAAIAMg/zgAAAMgAMgAAAAAAAAAAAAAAAAAAAAgAAAB9AAAAAAAAAAAAAIAAAADAAAAFAADAAEAAAAUAAQAIAAAAAQABAABAAAAIP//AAAAIP///+EAAQAAAAAAAAAAAAAAAAAAAAAAAAAEADYAAQAAAAAAAQAJAAAAAQAAAAAAAgAHAAkAAwABBAkAAQASABAAAwABBAkAAgAOACJHbHlwaExlc3NSZWd1bGFyAEcAbAB5AHAAaABMAGUAcwBzAFIAZQBnAHUAbABhAHIAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAABKAAA=';
+const STD_TYPES = {
+  a: { name: 'PDF/A-2b', iso: 'ISO 19005-2', suffix: 'PDFA', head: '1.7', about: 'Long-term archive copy (offices, hospital records, government).' },
+  x: { name: 'PDF/X-1a:2003', iso: 'ISO 15930-4', suffix: 'PDFX', head: '1.4', about: 'For a printing press: CMYK colours, printing condition Coated FOGRA39.' },
+  e: { name: 'PDF/E-1', iso: 'ISO 24517-1', suffix: 'PDFE', head: '1.6', about: 'Engineering documents. Drawings become pictures, so choose a high quality.' }
+};
+const stdBytes = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+const stdXml = t => t.replace(/[\u0000-\u001F\uFFFE\uFFFF]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+function stdFont(doc) {                                 // an invisible font, embedded, for the searchable text layer
+  const { PDFName, PDFString } = PDFLib, cx = doc.context;
+  const ttf = stdBytes(STD_FONT);
+  const file = cx.register(cx.flateStream(ttf, { Length1: ttf.length }));
+  const gid = new Uint8Array(131072); for (let i = 1; i < gid.length; i += 2) gid[i] = 1;
+  const map = cx.register(cx.flateStream(gid));
+  const hx = n => n.toString(16).padStart(4, '0').toUpperCase(), ranges = [];
+  for (let hi = 0; hi < 256; hi++) if (hi < 0xD8 || hi > 0xDF) ranges.push('<' + hx(hi << 8) + '> <' + hx((hi << 8) + (hi === 255 ? 0xFD : 255)) + '> <' + hx(hi << 8) + '>');
+  let cmap = '/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n/CMapName /Adobe-Identity-UCS def\n/CMapType 2 def\n1 begincodespacerange\n<0000> <FFFF>\nendcodespacerange\n';
+  for (let i = 0; i < ranges.length; i += 100) { const part = ranges.slice(i, i + 100); cmap += part.length + ' beginbfrange\n' + part.join('\n') + '\nendbfrange\n'; }
+  cmap += 'endcmap\nCMapName currentdict /CMap defineresource pop\nend\nend\n';
+  const uni = cx.register(cx.flateStream(cmap));
+  const fd = cx.register(cx.obj({ Type: 'FontDescriptor', FontName: 'GlyphLess', Flags: 4, FontBBox: [0, -200, 500, 800], ItalicAngle: 0, Ascent: 800, Descent: -200, CapHeight: 800, StemV: 80, FontFile2: file }));
+  const cid = cx.register(cx.obj({ Type: 'Font', Subtype: 'CIDFontType2', BaseFont: 'GlyphLess', CIDSystemInfo: { Registry: PDFString.of('Adobe'), Ordering: PDFString.of('Identity'), Supplement: 0 }, FontDescriptor: fd, DW: 500, CIDToGIDMap: map }));
+  return cx.register(cx.obj({ Type: 'Font', Subtype: 'Type0', BaseFont: 'GlyphLess', Encoding: PDFName.of('Identity-H'), DescendantFonts: [cid], ToUnicode: uni }));
+}
+
+function stdTextOps(tc, vp) {                           // the page's text, invisible, exactly over the picture
+  let ops = '';
+  const f = n => (Math.round(n * 1000) / 1000).toString();
+  for (const it of tc.items) {
+    if (typeof it.str !== 'string' || !it.str.trim() || !it.width) continue;
+    const str = it.str.replace(/[\u0000-\u001F\uD800-\uDFFF\uFEFF\uFFFE\uFFFF]/g, ''); if (!str) continue;
+    const [A, B, C, D, E, F] = pdfjsLib.Util.transform(vp.transform, it.transform), size = Math.hypot(A, B);
+    if (!(size > 0.01)) continue;
+    let hex = ''; for (let i = 0; i < str.length; i++) hex += str.charCodeAt(i).toString(16).padStart(4, '0');
+    const tz = it.width / (str.length * 0.5 * size) * 100;
+    ops += f(tz) + ' Tz ' + [A, -B, C, -D, E, vp.height - F].map(f).join(' ') + ' Tm <' + hex + '> Tj\n';
+  }
+  return ops ? 'q BT 3 Tr /GLS 1 Tf\n' + ops + 'ET Q\n' : '';
+}
+
+function stdCmyk(rgba) {                                // screen colours -> printing inks (black goes to the K plate)
+  const out = new Uint8Array(rgba.length);
+  for (let i = 0; i < rgba.length; i += 4) {
+    const r = rgba[i], g = rgba[i + 1], b = rgba[i + 2], m = Math.max(r, g, b);
+    if (m === 0) { out[i + 3] = 255; continue; }
+    out[i] = Math.round((m - r) * 255 / m); out[i + 1] = Math.round((m - g) * 255 / m); out[i + 2] = Math.round((m - b) * 255 / m); out[i + 3] = 255 - m;
+  }
+  return out;
+}
+
+async function stdBuild(source, kind, dpi, title, own) {     // own: the PDF open in the reader, with its notes and filled forms
+  await loadLib('pdflib');
+  const { PDFDocument, PDFName, PDFString, PDFHexString } = PDFLib, T = STD_TYPES[kind];
+  const n = source.numPages;
+  if (n > MAX_EXPORT_PAGES) throw new Error('Too many pages (limit ' + MAX_EXPORT_PAGES + ')');
+  const doc = await PDFDocument.create({ updateMetadata: false }), cx = doc.context;
+  const font = stdFont(doc);
+  if (own) await preloadMarkImgs();
+  let textPages = 0;
+  for (let i = 1; i <= n; i++) {
+    showLoading(true, 'Making ' + T.name + ' · page ' + i + ' / ' + n + '…');
+    const page = await source.getPage(i), rotation = (page.rotate + (own ? S.rotation : 0)) % 360;
+    const one = page.getViewport({ scale: 1, rotation });
+    let sc = dpi / 72; const longest = Math.max(one.width, one.height) * sc, most = kind === 'x' ? 3600 : 5000; if (longest > most) sc *= most / longest;
+    const vp = page.getViewport({ scale: sc, rotation });
+    const c = h('canvas'); c.width = Math.max(1, Math.round(vp.width)); c.height = Math.max(1, Math.round(vp.height));
+    const g = c.getContext('2d', { willReadFrequently: kind === 'x' });
+    g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+    await page.render({ canvasContext: g, viewport: vp, intent: 'print' }).promise;
+    if (own) { drawForms(g, vp, i); drawAnnots(g, vp, S.annots.filter(a => a.page === i)); drawMarks(g, vp, i); }
+    const pg = doc.addPage([one.width, one.height]);
+    if (kind === 'x') {
+      const img = cx.register(cx.flateStream(stdCmyk(g.getImageData(0, 0, c.width, c.height).data), { Type: 'XObject', Subtype: 'Image', Width: c.width, Height: c.height, ColorSpace: 'DeviceCMYK', BitsPerComponent: 8 }));
+      pg.node.setXObject(PDFName.of('Pic'), img);
+      pg.node.addContentStream(cx.register(cx.flateStream('q ' + one.width + ' 0 0 ' + one.height + ' 0 0 cm /Pic Do Q\n')));
+      pg.setTrimBox(0, 0, one.width, one.height);
+    } else {
+      const blob = await new Promise(res => c.toBlob(res, 'image/jpeg', 0.92));
+      if (!blob) throw new Error('Could not make the page picture (the page may be too large)');
+      pg.drawImage(await doc.embedJpg(new Uint8Array(await blob.arrayBuffer())), { x: 0, y: 0, width: one.width, height: one.height });
+    }
+    c.width = c.height = 0;
+    const ops = stdTextOps(await page.getTextContent(), one);
+    if (ops) { textPages++; pg.node.setFontDictionary(PDFName.of('GLS'), font); pg.node.addContentStream(cx.register(cx.flateStream(ops))); }
+  }
+
+  const now = new Date(Math.floor(Date.now() / 1000) * 1000), iso = now.toISOString().replace('.000Z', 'Z'), app = 'JS PDF Reader';
+  doc.setTitle(title); doc.setCreator(app); doc.setProducer(app); doc.setCreationDate(now); doc.setModificationDate(now);
+  const extra = kind === 'a' ? '<pdfaid:part>2</pdfaid:part><pdfaid:conformance>B</pdfaid:conformance>' : kind === 'e' ? '<pdfe:ISO_PDFEVersion>PDF/E-1</pdfe:ISO_PDFEVersion>' : '';
+  const xmp = '<?xpacket begin="\uFEFF" id="W5M0MpCehiHzreSzNTczkc9d"?>\n<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xmp="http://ns.adobe.com/xap/1.0/" xmlns:pdf="http://ns.adobe.com/pdf/1.3/" xmlns:pdfaid="http://www.aiim.org/pdfa/ns/id/" xmlns:pdfe="http://www.aiim.org/pdfe/ns/id/">' +
+    extra + '<dc:format>application/pdf</dc:format><dc:title><rdf:Alt><rdf:li xml:lang="x-default">' + stdXml(title) + '</rdf:li></rdf:Alt></dc:title><xmp:CreatorTool>' + app + '</xmp:CreatorTool><xmp:CreateDate>' + iso + '</xmp:CreateDate><xmp:ModifyDate>' + iso + '</xmp:ModifyDate><pdf:Producer>' + app + '</pdf:Producer></rdf:Description></rdf:RDF></x:xmpmeta>\n' + ' '.repeat(2000) + '\n<?xpacket end="w"?>';
+  doc.catalog.set(PDFName.of('Metadata'), cx.register(cx.stream(new TextEncoder().encode(xmp), { Type: 'Metadata', Subtype: 'XML' })));
+
+  const intent = { Type: 'OutputIntent', S: kind === 'a' ? 'GTS_PDFA1' : kind === 'e' ? 'GTS_PDFE1' : 'GTS_PDFX' };
+  if (kind === 'x') {
+    Object.assign(intent, { OutputConditionIdentifier: PDFString.of('FOGRA39'), OutputCondition: PDFString.of('Coated FOGRA39'), Info: PDFString.of('Coated FOGRA39 (ISO 12647-2:2004)'), RegistryName: PDFString.of('http://www.color.org') });
+    const info = cx.lookup(cx.trailerInfo.Info);
+    info.set(PDFName.of('GTS_PDFXVersion'), PDFString.of('PDF/X-1a:2003'));
+    info.set(PDFName.of('Trapped'), PDFName.of('False'));
+  } else {
+    Object.assign(intent, { OutputConditionIdentifier: PDFString.of('sRGB IEC61966-2.1'), Info: PDFString.of('sRGB IEC61966-2.1'), DestOutputProfile: cx.register(cx.flateStream(stdBytes(STD_ICC), { N: 3 })) });
+  }
+  doc.catalog.set(PDFName.of('OutputIntents'), cx.obj([cx.register(cx.obj(intent))]));
+  const id = PDFHexString.of([...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, '0')).join(''));
+  cx.trailerInfo.ID = cx.obj([id, id]);
+
+  showLoading(true, 'Saving…');
+  const bytes = await doc.save({ useObjectStreams: false, addDefaultPage: false, updateFieldAppearances: false });
+  bytes.set(new TextEncoder().encode('%PDF-' + T.head), 0);        // the version each standard is based on
+  return { bytes, pages: n, textPages };
+}
+
+function toolStandard() {
+  releaseImgs();
+  toolTitle.textContent = 'PDF/A · PDF/X · PDF/E';
+  const src = h('select', null);
+  if (S.pdf) src.append(opt('open', 'The PDF open in the reader'));
+  src.append(opt('file', 'A PDF file from this device'));
+  const file = h('input', { type: 'file', accept: '.pdf,application/pdf' }), fileRow = frow('PDF file', file);
+  const type = h('select', null, opt('a', 'PDF/A-2b: archive (ISO 19005-2)'), opt('x', 'PDF/X-1a: printing press (ISO 15930-4)'), opt('e', 'PDF/E-1: engineering (ISO 24517-1)'));
+  const dpi = h('select', null, opt('150', 'Normal (150 dpi, small file)'), opt('200', 'Good (200 dpi)'), opt('300', 'Best (300 dpi, large file)'));
+  dpi.value = '200';
+  const about = h('p', { className: 'tool-hint' }), out = h('div', {});
+  const go = h('button', { className: 'btn btn-primary btn-block', textContent: 'Create the file' });
+  const sync = () => { fileRow.hidden = src.value !== 'file'; about.textContent = STD_TYPES[type.value].about; go.textContent = 'Create ' + STD_TYPES[type.value].name; out.replaceChildren(); };
+  src.onchange = dpi.onchange = file.onchange = sync;
+  type.onchange = () => { dpi.value = type.value === 'a' ? '200' : '300'; sync(); };
+  go.onclick = async () => {
+    out.replaceChildren();
+    const own = src.value === 'open', f = file.files[0];
+    if (!own && !f) { toast('Choose a PDF file first'); return; }
+    if (!own && f.size > 300 * 1024 * 1024) { toast('File is too large (max 300 MB)'); return; }
+    go.disabled = true; showLoading(true, 'Reading…');
+    let other = null;
+    try {
+      if (!own) other = await openPdfjsBytes(new Uint8Array(await f.arrayBuffer()));
+      const T = STD_TYPES[type.value], name = own ? baseName() : safeFileName(f.name.replace(/\.pdf$/i, ''));
+      const r = await stdBuild(own ? S.pdf : other, type.value, +dpi.value, name, own);
+      if (!out.isConnected) return;
+      out.append(h('p', { className: 'tool-hint', textContent: '✅ ' + T.name + ' (' + T.iso + ') copy is ready: ' + r.pages + ' page' + (r.pages === 1 ? '' : 's') + '. ' + (r.textPages ? 'Text can be searched and copied on ' + r.textPages + ' of them.' : 'No text was found, so the pages are pictures only.') }),
+        saveRow(r.bytes, name + '-' + T.suffix + '.pdf'));
+    } catch (e) { console.error(e); toast(isEncryptedError(e) || e.name === 'PasswordException' ? 'This PDF is password-protected. Unlock it first.' : e.message || 'Could not create the file'); }
+    finally { closePj(other); showLoading(false); go.disabled = false; }
+  };
+  toolBody.replaceChildren(backBtn(),
+    h('p', { className: 'tool-hint', textContent: 'Makes a new copy of a PDF in an ISO standard format, on this device. Your original file is not changed.' }),
+    frow('Source', src), fileRow, frow('Standard', type), about, frow('Quality', dpi), go, out,
+    h('p', { className: 'tool-hint', textContent: 'Each page is stored as a sharp picture with invisible searchable text over it. Links, bookmarks, form fields and digital signatures are not carried over. PDF/X colours are converted by a simple formula, so ask the press for a proof if exact colour matters. If an office or press requires a certificate, check the file with their validator or Adobe Acrobat Preflight.' }));
+  sync();
 }
 
 /* ---------- Images -> PDF ---------- */
@@ -2048,8 +2718,8 @@ function toolPdf2Word() {
   const layoutSel = h('select', {}, opt('page', 'Same pages as the PDF: every paragraph and table stays where it is (recommended)'), opt('frames', 'Same as above, with every line of text separate (labels, forms)'), opt('flow', 'Free text flow: easier to edit, page count may change'));
   const autoOcr = h('input', { type: 'checkbox' }); autoOcr.checked = true;
   const ocrRow = h('label', { className: 'dcChk' }, autoOcr, h('span', { textContent: 'If a page is only a picture (scan or photo), read its text automatically (OCR)' }));
-  const ocrLang = h('select', {}, opt('eng', 'English only'), opt('ben+eng', 'Bengali + English'), opt('ben', 'Bengali only')), ocrQ = h('select', {}, opt('best', 'High accuracy (larger first download)'), opt('fast', 'Standard (smaller download)'));
-  const ocrBox = h('div', {}, frow('Language in the picture', ocrLang), frow('Accuracy', ocrQ)); autoOcr.onchange = () => { ocrBox.hidden = !autoOcr.checked; };
+  const ocrLang = ocrLangPicker(), ocrQ = h('select', {}, opt('best', 'High accuracy (larger first download)'), opt('fast', 'Standard (smaller download)'));
+  const ocrBox = h('div', {}, ...ocrLang.rows, frow('Accuracy', ocrQ)); autoOcr.onchange = () => { ocrBox.hidden = !autoOcr.checked; };
   const status = h('div', { className: 'tool-hint' }), res = h('div');
   const go = h('button', { className: 'btn-primary', textContent: 'Convert to Word' });
   go.onclick = guarded(async () => {
@@ -2063,7 +2733,7 @@ function toolPdf2Word() {
         if (need.length > 30 && !confirm('Read the text of ' + need.length + ' picture pages (OCR)? On a phone this can take a long time.')) return;
         let last = 0;
         try {
-          await runOcr({ langs: ocrLang.value.split('+'), quality: ocrQ.value, pages: need, isCancelled: () => false, onStatus: m => {
+          await runOcr({ langs: ocrLang.get().split('+'), prep: 'auto', quality: ocrQ.value, pages: need, isCancelled: () => false, onStatus: m => {
             if (m.total) { last = m.done; showLoading(true, 'Read ' + m.done + ' / ' + m.total + ' picture page(s)…'); }
             else if (m.status) showLoading(true, (/load|init/i.test(m.status) ? 'Preparing OCR (first time downloads language data)… ' : 'Reading the picture… ') + Math.round((m.progress || 0) * 100) + '%' + (last ? '  [' + last + ' / ' + need.length + ']' : ''));
           } });
@@ -2762,46 +3432,112 @@ async function mergePdfs(items, includeCurrent, withMarks) {
   const total = items.length + (includeCurrent ? 1 : 0);
   let n = 0;
   const marks = [];
-  const addAll = async (src, title, range) => {
+  const addAll = async (src, title, range, rot) => {
     let idx = src.getPageIndices();
     if (range && range.trim()) { const sel = parseRange(range, idx.length); if (!sel || !sel.length) throw new Error('Wrong page range for "' + title + '" (it has ' + idx.length + ' pages)'); idx = sel.map(k => k - 1); }
     marks.push({ title: String(title).replace(/\.pdf$/i, ''), pageIndex: out.getPageCount() });
-    const pgs = await out.copyPages(src, idx); pgs.forEach(p => out.addPage(p));
+    const pgs = await out.copyPages(src, idx); pgs.forEach(p => { if (rot) p.setRotation(PDFLib.degrees((p.getRotation().angle + rot) % 360)); out.addPage(p); });
   };
   if (includeCurrent) { showLoading(true, 'Merging 1 / ' + total + '…'); await addAll((await prepareDoc()).doc, S.fileName || 'Document'); n++; }
   for (const it of items) {
     showLoading(true, 'Merging ' + (++n) + ' / ' + total + '…');
-    await addAll(await PDFDocument.load(it.bytes, { updateMetadata: false }), it.name, it.range);
+    await addAll(await PDFDocument.load(it.bytes, { updateMetadata: false }), it.name, it.range, it.rot);
   }
   if (withMarks && marks.length && out.getPageCount()) { try { addOutline(out, marks); } catch (e) { console.warn('Outline failed', e); } }
   showLoading(true, 'Saving…');
   return await out.save();
 }
 
+const COMB_IMG = /\.(jpe?g|png|webp|gif|bmp)$/i;
+async function textToPdfBytes(text) {                   // plain text -> A4 pages (drawn as pictures, so Bangla comes out right)
+  const W = 1240, H = 1754, M = 110, LH = 36, font = '24px "Noto Sans Bengali", "Nirmala UI", Arial, sans-serif';
+  const c = h('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d'); g.font = font;
+  const lines = [];
+  for (const para of text.replace(/\r\n?/g, '\n').replace(/\t/g, '    ').split('\n')) {
+    let line = '';
+    for (let word of para.split(/(\s+)/)) {
+      if (g.measureText(line + word).width <= W - 2 * M) { line += word; continue; }
+      if (line.trim()) lines.push(line);
+      line = ''; if (!word.trim()) continue;
+      while (g.measureText(word).width > W - 2 * M) { let k = word.length - 1; while (k > 1 && g.measureText(word.slice(0, k)).width > W - 2 * M) k--; lines.push(word.slice(0, k)); word = word.slice(k); }
+      line = word;
+    }
+    lines.push(line);
+  }
+  while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
+  if (!lines.length) throw new Error('The text file is empty');
+  const per = Math.floor((H - 2 * M) / LH), count = Math.ceil(lines.length / per);
+  if (count > MAX_EXPORT_PAGES) throw new Error('The text file is too long (over ' + MAX_EXPORT_PAGES + ' pages)');
+  const doc = await PDFLib.PDFDocument.create();
+  for (let p = 0; p < count; p++) {
+    g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.fillStyle = '#000'; g.font = font; g.textBaseline = 'top';
+    lines.slice(p * per, (p + 1) * per).forEach((l, i) => g.fillText(l, M, M + i * LH));
+    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.92));
+    doc.addPage([595.28, 841.89]).drawImage(await doc.embedJpg(new Uint8Array(await blob.arrayBuffer())), { x: 0, y: 0, width: 595.28, height: 841.89 });
+  }
+  c.width = c.height = 0;
+  return await doc.save();
+}
+async function combThumb(it) {                          // a small picture of the first page, to recognise the file
+  try {
+    const c = h('canvas'); let draw;
+    if (it.file) { const bmp = await createImageBitmap(it.file), k = 90 / Math.max(bmp.width, bmp.height); c.width = Math.max(1, bmp.width * k); c.height = Math.max(1, bmp.height * k); c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height); if (bmp.close) bmp.close(); }
+    else {
+      draw = await openPdfjsBytes(it.bytes);
+      const page = await draw.getPage(1), one = page.getViewport({ scale: 1 }), vp = page.getViewport({ scale: 90 / Math.max(one.width, one.height) });
+      c.width = Math.max(1, vp.width); c.height = Math.max(1, vp.height);
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+      await page.render({ canvasContext: g, viewport: vp }).promise; closePj(draw);
+    }
+    it.thumb = c.toDataURL('image/jpeg', 0.8);
+  } catch (e) { console.warn('No preview', e); }
+}
+
 function toolMerge() {
-  toolTitle.textContent = 'Merge PDFs';
-  const input = h('input', { type: 'file', multiple: true, accept: 'application/pdf,.pdf' }); input.hidden = true;
-  const addBtn = h('button', { className: 'btn-block', textContent: '＋ Add PDF files' }); addBtn.onclick = () => input.click();
+  toolTitle.textContent = 'Combine files';
+  const input = h('input', { type: 'file', multiple: true, accept: 'application/pdf,.pdf,image/*,.txt,text/plain' }); input.hidden = true;
+  const addBtn = h('button', { className: 'btn-block', textContent: '＋ Add files (PDF, pictures, text)' }); addBtn.onclick = () => input.click();
   const list = h('div'), info = h('div', { className: 'tool-hint' });
   const cur = h('input', { type: 'checkbox' }); cur.checked = !!S.pdf; cur.disabled = !S.pdf;
   const curRow = h('label', { className: 'frow' }, cur, h('span', { textContent: S.pdf ? 'Put the open document first: ' + S.fileName : 'No document is open' }));
   const mk = chk('Add a bookmark (contents entry) for each file', true);
+  const size = h('select', {}, opt('a4', 'A4 page'), opt('fit', 'Same size as the picture'));
+  const sizeRow = frow('Picture pages', size);
+  const sort = h('button', { className: 'btn', textContent: 'Sort by name (A → Z)' });
+  sort.onclick = () => { mergeItems.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true })); draw(); };
+  let from = -1;
+  const move = (i, j) => { const [m] = mergeItems.splice(i, 1); mergeItems.splice(j, 0, m); draw(); };
 
   const draw = () => {
     list.replaceChildren();
     mergeItems.forEach((it, i) => {
-      const up = h('button', { textContent: '▲', title: 'Move up' }); up.disabled = i === 0;
-      up.onclick = () => { [mergeItems[i - 1], mergeItems[i]] = [mergeItems[i], mergeItems[i - 1]]; draw(); };
-      const dn = h('button', { textContent: '▼', title: 'Move down' }); dn.disabled = i === mergeItems.length - 1;
-      dn.onclick = () => { [mergeItems[i + 1], mergeItems[i]] = [mergeItems[i], mergeItems[i + 1]]; draw(); };
-      const rm = h('button', { textContent: '✕', title: 'Remove' }); rm.onclick = () => { mergeItems.splice(i, 1); draw(); };
-      const rg = h('input', { type: 'text', value: it.range || '', placeholder: 'pages: all', title: 'Only these pages, e.g. 1-3,5 (empty = all)', maxLength: 60, style: 'width:90px;flex:none' });
+      const btn = (txt, title, fn, off) => { const b = h('button', { textContent: txt, title }); b.disabled = !!off; b.onclick = fn; return b; };
+      const rg = h('input', { type: 'text', value: it.range || '', placeholder: 'pages: all', title: 'Only these pages, e.g. 1-3,5 (empty = all)', maxLength: 60 });
       rg.oninput = () => { it.range = rg.value; };
-      list.append(h('div', { className: 'img-row' }, h('span', { textContent: '📄' }),
-        h('span', { className: 'nm', textContent: (i + 1) + '. ' + it.name + ' · ' + it.pages + ' p · ' + fmtSize(it.bytes.length) }), rg, up, dn, rm));
+      rg.hidden = it.pages < 2;
+      const th = h('div', { className: 'comb-th' });
+      if (it.thumb) { const img = h('img', { src: it.thumb, alt: '' }); if (it.rot) img.style.transform = 'rotate(' + it.rot + 'deg)'; th.append(img); }
+      const row = h('div', { className: 'comb-item' }, th,
+        h('div', { className: 'comb-mid' },
+          h('div', { className: 'comb-name', textContent: (i + 1) + '. ' + it.name }),
+          h('small', { textContent: it.pages + ' page' + (it.pages === 1 ? '' : 's') + ' · ' + fmtSize(it.size) + (it.rot ? ' · turned ' + it.rot + '°' : '') }),
+          h('div', { className: 'comb-btns' }, rg,
+            btn('▲', 'Move up', () => move(i, i - 1), i === 0),
+            btn('▼', 'Move down', () => move(i, i + 1), i === mergeItems.length - 1),
+            btn('⟳', 'Turn 90°', () => { it.rot = ((it.rot || 0) + 90) % 360; draw(); }),
+            btn('✕', 'Remove', () => { mergeItems.splice(i, 1); draw(); }))));
+      row.draggable = true;
+      row.addEventListener('dragstart', e => { from = i; try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', String(i)); } catch {} });
+      row.addEventListener('dragover', e => { if (from >= 0) e.preventDefault(); });
+      row.addEventListener('drop', e => { e.preventDefault(); if (from >= 0 && from !== i) move(from, i); from = -1; });
+      row.addEventListener('dragend', () => { from = -1; });
+      list.append(row);
     });
+    sizeRow.hidden = !mergeItems.some(i => i.file);
+    sort.hidden = mergeItems.length < 2;
     const pagesTotal = mergeItems.reduce((s, i) => s + i.pages, 0) + (cur.checked && S.pdf ? S.numPages : 0);
-    info.textContent = mergeItems.length ? 'Up to ' + pagesTotal + ' pages (fewer if you typed page ranges). Files are joined in this order.' : 'Add two or more PDFs.';
+    info.textContent = mergeItems.length ? 'Up to ' + pagesTotal + ' pages (fewer if you typed page ranges). Files are joined in this order; drag a row or use ▲ ▼ to arrange.' : 'Add the files you want to put together.';
   };
   cur.onchange = draw;
   input.onchange = async () => {
@@ -2809,34 +3545,49 @@ function toolMerge() {
     try {
       await loadLib('pdflib');
       for (const f of input.files) {
-        if (!/\.pdf$/i.test(f.name) && f.type !== 'application/pdf') { toast('Skipped (not a PDF): ' + safeFileName(f.name)); continue; }
-        if (f.size > MAX_MERGE_FILE) { toast('Skipped (over 200 MB): ' + safeFileName(f.name)); continue; }
-        if (mergeItems.reduce((s, i) => s + i.bytes.length, 0) + f.size > MAX_MERGE_TOTAL) { toast('Total size limit reached (400 MB)'); break; }
-        const bytes = new Uint8Array(await f.arrayBuffer());
-        if (!new TextDecoder('latin1').decode(bytes.subarray(0, 1024)).includes('%PDF-')) { toast('Skipped (not a valid PDF): ' + safeFileName(f.name)); continue; }
+        const name = safeFileName(f.name);
+        const isPdf = /\.pdf$/i.test(f.name) || f.type === 'application/pdf';
+        const isImg = !isPdf && (COMB_IMG.test(f.name) || /^image\/(jpeg|png|webp|gif|bmp)$/.test(f.type));
+        const isTxt = !isPdf && !isImg && (/\.txt$/i.test(f.name) || f.type === 'text/plain');
+        if (/\.(docx?|xlsx?|pptx?)$/i.test(f.name)) { toast('Make "' + name + '" a PDF first (Tools → Word → PDF), then add that PDF.'); continue; }
+        if (!isPdf && !isImg && !isTxt) { toast('Skipped (this type cannot be added): ' + name); continue; }
+        if (f.size > (isImg ? MAX_IMG_BYTES : isTxt ? 2 * 1024 * 1024 : MAX_MERGE_FILE)) { toast('Skipped (file too large): ' + name); continue; }
+        if (mergeItems.reduce((s, i) => s + i.size, 0) + f.size > MAX_MERGE_TOTAL) { toast('Total size limit reached (400 MB)'); break; }
         try {
-          const d = await PDFLib.PDFDocument.load(bytes, { updateMetadata: false });
-          mergeItems.push({ name: safeFileName(f.name), bytes, pages: d.getPageCount() });
+          let it;
+          if (isImg) { (await createImageBitmap(f)).close(); it = { name, file: f, pages: 1, size: f.size }; }
+          else {
+            const bytes = isTxt ? await textToPdfBytes(await f.text()) : new Uint8Array(await f.arrayBuffer());
+            if (!new TextDecoder('latin1').decode(bytes.subarray(0, 1024)).includes('%PDF-')) { toast('Skipped (not a valid PDF): ' + name); continue; }
+            const d = await PDFLib.PDFDocument.load(bytes, { updateMetadata: false });
+            it = { name, bytes, pages: d.getPageCount(), size: f.size };
+          }
+          await combThumb(it);
+          mergeItems.push(it);
         } catch (e) {
-          toast(isEncryptedError(e) ? '"' + safeFileName(f.name) + '" is password-protected. Unlock it first.' : 'Could not read "' + safeFileName(f.name) + '"');
+          toast(isEncryptedError(e) ? '"' + name + '" is password-protected. Unlock it first.' : 'Could not read "' + name + '"');
         }
       }
     } catch (e) { toast(e.message || 'Could not read the files'); }
     finally { showLoading(false); input.value = ''; draw(); }
   };
-  const run = openAfter => async () => {
+  const run = then => async () => {
     const useCur = cur.checked && !!S.pdf;
-    if (mergeItems.length + (useCur ? 1 : 0) < 2) { toast('Add at least two PDFs to merge'); return; }
+    if (mergeItems.length + (useCur ? 1 : 0) < (then === 'arrange' ? 1 : 2)) { toast(then === 'arrange' ? 'Add a file first' : 'Add at least two files to combine'); return; }
     try {
-      const bytes = await mergePdfs(mergeItems, useCur, mk.input.checked);
-      if (openAfter) { closeTools(); await openData(bytes, 'merged.pdf'); }
-      else { saveBytes(bytes, 'merged.pdf'); toast('Merged PDF saved'); showLoading(false); }
-    } catch (e) { console.error(e); showLoading(false); toast(e.message || 'Could not merge the PDFs'); }
+      const items = mergeItems.slice(), ready = [];
+      for (const it of items) ready.push(it.file ? { ...it, bytes: await imagesToPdf([it.file], size.value, size.value === 'fit' ? 0 : 20) } : it);
+      const bytes = await mergePdfs(ready, useCur, mk.input.checked);
+      if (then === 'save') { saveBytes(bytes, 'combined.pdf'); showLoading(false); return; }
+      closeTools(); await openData(bytes, 'combined.pdf');
+      if (then === 'arrange') { openTools(); toolOrganize(); }
+    } catch (e) { console.error(e); showLoading(false); toast(e.message || 'Could not combine the files'); }
   };
-  const dl = h('button', { className: 'btn-primary', textContent: '⬇ Merge and download' }); dl.onclick = run(false);
-  const op = h('button', { className: 'btn-block', textContent: '📖 Merge and open in reader' }); op.onclick = run(true);
-  toolBody.replaceChildren(backBtn(), addBtn, input, curRow, list, mk.row, info, dl, op,
-    h('div', { className: 'tool-hint', textContent: 'Type page numbers (like 1-3,5) next to a file to take only those pages. Page content is kept as is. The old bookmarks of the source files are not carried over (the new per-file bookmarks are added instead), and form fields may stop being editable in the merged file.' }));
+  const dl = h('button', { className: 'btn-primary', textContent: '⬇ Combine and download' }); dl.onclick = run('save');
+  const op = h('button', { className: 'btn-block', textContent: '📖 Combine and open in reader' }); op.onclick = run('open');
+  const ar = h('button', { className: 'btn-block', textContent: '🗂 Combine, then arrange single pages' }); ar.onclick = run('arrange');
+  toolBody.replaceChildren(backBtn(), addBtn, input, curRow, list, sort, sizeRow, mk.row, info, dl, op, ar,
+    h('div', { className: 'tool-hint', textContent: 'Type page numbers (like 1-3,5) next to a PDF to take only those pages. Word and Excel files must be made into PDF first. Text from a .txt file is placed as a picture. Old bookmarks are not carried over, and form fields may stop being editable.' }));
   draw();
 }
 
@@ -3005,6 +3756,47 @@ const OCR_DATA = {
   best: ['https://cdn.jsdelivr.net/gh/tesseract-ocr/tessdata_best@4.1.0', 'https://cdn.jsdelivr.net/gh/tesseract-ocr/tessdata_best@main']
 };
 let ocrRun = 0;
+const OCR_LANGS = [['ben', 'Bengali (বাংলা)'], ['eng', 'English'], ['hin', 'Hindi'], ['urd', 'Urdu'], ['ara', 'Arabic'], ['asm', 'Assamese'], ['nep', 'Nepali'], ['san', 'Sanskrit'], ['mar', 'Marathi'], ['guj', 'Gujarati'], ['pan', 'Punjabi'], ['ori', 'Odia'], ['tam', 'Tamil'], ['tel', 'Telugu'], ['kan', 'Kannada'], ['mal', 'Malayalam'], ['sin', 'Sinhala'], ['mya', 'Burmese'], ['tha', 'Thai'], ['khm', 'Khmer'], ['lao', 'Lao'], ['bod', 'Tibetan'],
+  ['chi_sim', 'Chinese (simplified)'], ['chi_tra', 'Chinese (traditional)'], ['jpn', 'Japanese'], ['kor', 'Korean'], ['vie', 'Vietnamese'], ['ind', 'Indonesian'], ['msa', 'Malay'], ['tgl', 'Filipino'], ['fas', 'Persian'], ['pus', 'Pashto'], ['heb', 'Hebrew'], ['tur', 'Turkish'], ['rus', 'Russian'], ['ukr', 'Ukrainian'], ['ell', 'Greek'], ['fra', 'French'], ['deu', 'German'], ['spa', 'Spanish'], ['por', 'Portuguese'], ['ita', 'Italian'], ['nld', 'Dutch'], ['pol', 'Polish'], ['ces', 'Czech'], ['ron', 'Romanian'], ['hun', 'Hungarian'], ['swe', 'Swedish'], ['nor', 'Norwegian'], ['dan', 'Danish'], ['fin', 'Finnish'], ['swa', 'Swahili'], ['lat', 'Latin']];
+const OCR_RTL = ['ara', 'urd', 'fas', 'pus', 'heb'];
+function ocrLangPicker() {                              // up to three languages, the main one first
+  const codes = OCR_LANGS.map(l => l[0]), saved = String(Store.get('ocrLangs', 'ben+eng')).split('+').filter(c => codes.includes(c));
+  if (!saved.length) saved.push('ben', 'eng');
+  const sels = [0, 1, 2].map(i => { const sel = h('select', {}, ...(i ? [opt('', '— none —')] : []), ...OCR_LANGS.map(l => opt(l[0], l[1]))); sel.value = saved[i] || ''; return sel; });
+  const get = () => [...new Set(sels.map(x => x.value).filter(Boolean))].join('+');
+  sels.forEach(x => x.addEventListener('change', () => Store.set('ocrLangs', get())));
+  return { rows: [frow('Main language', sels[0]), frow('Second language', sels[1]), frow('Third language', sels[2])], get };
+}
+function ocrRemoveRules(c) {                            // table and form lines confuse the reader: paint long straight lines white
+  const g = c.getContext('2d', { willReadFrequently: true }), W = c.width, H = c.height, im = g.getImageData(0, 0, W, H), d = im.data;
+  // find the lines on a copy with even lighting, so that a shadow or grey paper is not mistaken for ink
+  const flat = ocrCopy(c); enhanceScan(flat, 'gray');
+  const fd = flat.getContext('2d').getImageData(0, 0, W, H).data; flat.width = flat.height = 0;
+  const dark = new Uint8Array(W * H);
+  for (let p = 0, i = 0; p < dark.length; p++, i += 4) dark[p] = fd[i] < 150 ? 1 : 0;
+  const hit = new Uint8Array(W * H);
+  const scan = (outer, inner, at, min) => {
+    for (let a = 0; a < outer; a++) for (let b = 0, from = -1; b <= inner; b++) {
+      const on = b < inner && dark[at(a, b)];
+      if (on) { if (from < 0) from = b; }
+      else if (from >= 0) { if (b - from >= min) for (let k = from; k < b; k++) hit[at(a, k)] = 1; from = -1; }
+    }
+  };
+  // long enough that a Bangla word's top bar or a tall letter is never taken for a ruling line
+  scan(H, W, (y, x) => y * W + x, Math.max(420, Math.round(W * 0.2)));
+  scan(W, H, (x, y) => y * W + x, Math.max(160, Math.round(H * 0.05)));
+  let n = 0, all = 0;
+  for (let p = 0; p < hit.length; p++) { all += dark[p]; n += hit[p]; }
+  if (!n || n > all * 0.7) return false;                // nothing found, or a dark page: leave it alone
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (hit[y * W + x]) for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+    const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= W || Y >= H) continue;
+    const i = (Y * W + X) * 4; d[i] = d[i + 1] = d[i + 2] = 255;
+  }
+  g.putImageData(im, 0, 0); return true;
+}
+const ocrScore = words => words.reduce((a, w) => a + (w.c >= 35 ? (w.c / 100) ** 2 * Array.from(w.t).length : 0), 0);
+const ocrConf = words => { let n = 0, t = 0; for (const w of words) { const k = Array.from(w.t).length; n += k; t += w.c * k; } return n ? t / n : 0; };
+function ocrCopy(c) { const x = h('canvas'); x.width = c.width; x.height = c.height; x.getContext('2d', { willReadFrequently: true }).drawImage(c, 0, 0); return x; }
 const OCR_FONT = '"Noto Sans Bengali","Nirmala UI","Segoe UI",Arial,sans-serif';
 const pageHasText = tc => tc.items.some(i => typeof i.str === 'string' && i.str.trim());
 
@@ -3022,7 +3814,7 @@ async function pickLangBase(quality, langs) {
   }
   const saved = Store.get(key, null);                          // offline: try the language data the browser stored last time
   if (saved && OCR_DATA[quality].includes(saved)) return saved;
-  throw new Error('Could not reach the OCR language files. Check your internet connection and use "Check OCR files" for details.');
+  return null;                                                 // use the reader's own standard download address instead
 }
 async function checkOcrFiles(langs, quality) {
   const rows = [];
@@ -3211,7 +4003,8 @@ function ocrBuildLines(o) {
   L.forEach(l => {
     l.w.sort((a, b) => a.x0 - b.x0); l.segs = []; let cur = null;
     l.w.forEach(w => { if (!cur || w.x0 - cur.x1 > mh * 2.2) { cur = { ws: [w], x0: w.x0, x1: w.x1 }; l.segs.push(cur); } else { cur.ws.push(w); cur.x1 = Math.max(cur.x1, w.x1); } });
-    l.segs.forEach(s => { s.t = s.ws.map(w => w.t).join(' '); });
+    if (o.rtl) { l.segs.reverse(); l.segs.forEach(s => s.ws.reverse()); }
+    l.segs.forEach(s => { s.t = s.ws.map(w => w.t).join(' ').replace(/(?<=[\u3040-\u30ff\u4e00-\u9fff]) (?=[\u3040-\u30ff\u4e00-\u9fff])/g, ''); });
   });
   L.mh = mh; return L;
 }
@@ -3337,13 +4130,16 @@ function refreshPageAfterOcr(n) {
 }
 
 const tidyBn = t => String(t || '').normalize('NFC').replace(/(?<=[\u0980-\u09FF])\s*\|(?=\s|$)/g, '।').replace(/\s+([।,;?!])/g, '$1').replace(/[ \t]{2,}/g, ' ');
-async function runOcr({ langs, quality, pages, onStatus, isCancelled, prep, psm, tidy, verify, noise, english }) {
+async function runOcr({ langs, quality, pages, onStatus, isCancelled, prep, psm, tidy, verify, noise, english, rules }) {
   await loadLib('tesseract');
   onStatus({ status: 'loading language data', progress: 0 });
   const langPath = await pickLangBase(quality, langs);
   let worker = null; const basePsm = (psm && psm !== 'auto') ? String(psm) : '3';
   try {
-    worker = await Tesseract.createWorker(langs, 1, { langPath, gzip: false, logger: m => { if (!isCancelled()) onStatus(m); } });
+    // cachePath: the stored copy of one accuracy level must never be used for the other one
+    const logger = m => { if (!isCancelled()) onStatus(m); };
+    worker = await Tesseract.createWorker(langs, 1, langPath ? { langPath, gzip: false, cachePath: 'tess-' + quality, logger } : { cachePath: 'tess-npm', logger });
+    try { await worker.setParameters({ user_defined_dpi: '300', preserve_interword_spaces: '1' }); } catch (e) { console.warn(e); }
     if (psm && psm !== 'auto') { try { await worker.setParameters({ tessedit_pageseg_mode: String(psm) }); } catch (e) { console.warn('Layout option not applied', e); } }
     for (let i = 0; i < pages.length; i++) {
       if (isCancelled()) break;
@@ -3351,9 +4147,32 @@ async function runOcr({ langs, quality, pages, onStatus, isCancelled, prep, psm,
       let canvas = await renderForOcr((await pgOf(n))), ang = 0;
       if (prep === 'auto') { try { const r = deskewCanvas(canvas); if (r.angle) { canvas.width = canvas.height = 0; canvas = r.canvas; ang = r.angle; } } catch (e) { console.warn('Straighten failed', e); } }
       else if (prep && prep !== 'none') { try { enhanceScan(canvas, prep === 'bw' ? 'bw' : 'gray'); } catch (e) { console.warn('Image prep failed', e); } }
+      const noRules = c => { if (rules !== false) { try { ocrRemoveRules(c); } catch (e) { console.warn('Line removal skipped', e); } } };
+      const spare = prep === 'auto' ? ocrCopy(canvas) : null;      // untouched picture, for a second try
+      noRules(canvas);
       const res = await worker.recognize(canvas);
       if (isCancelled()) { canvas.width = canvas.height = 0; break; }
-      const o = { w: canvas.width, h: canvas.height, words: extractWords(res.data || {}), text: '', lines: null, eng: langs.includes('eng'), psm: basePsm };
+      let words = extractWords(res.data || {});
+      if (prep === 'auto' && ocrConf(words) < 82) {       // unclear page: read cleaned copies too and keep the best reading
+        for (const mode of ['small', 'tiny', 'gray', 'bw']) {
+          if (isCancelled()) break;
+          onStatus({ note: 'This page is not clear: trying again with another copy of the picture…' });
+          const k = mode === 'small' ? 0.5 : mode === 'tiny' ? 0.28 : 1;   // very large letters are read badly: try smaller copies too
+          const c2 = k === 1 ? ocrCopy(spare) : h('canvas');
+          try {
+            if (k !== 1) { c2.width = Math.round(spare.width * k); c2.height = Math.round(spare.height * k); const x = c2.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(spare, 0, 0, c2.width, c2.height); }
+            else enhanceScan(c2, mode);
+            noRules(c2);
+            const w2 = extractWords((await worker.recognize(c2)).data || {});
+            if (k !== 1) w2.forEach(w => { w.x0 /= k; w.x1 /= k; w.y0 /= k; w.y1 /= k; });
+            if (ocrScore(w2) > ocrScore(words) * 1.03) { words = w2; if (k === 1) canvas.getContext('2d').drawImage(c2, 0, 0); }
+          } catch (e) { console.warn('Second reading skipped', e); }
+          c2.width = c2.height = 0;
+          if (ocrConf(words) >= 82) break;
+        }
+      }
+      if (spare) spare.width = spare.height = 0;
+      const o = { w: canvas.width, h: canvas.height, words, text: '', lines: null, eng: langs.includes('eng'), rtl: OCR_RTL.includes(langs[0]), psm: basePsm };
       o.words.forEach(wd => { wd.t0 = wd.t; wd.t = (tidy && langs.includes('ben')) ? ocrNorm(tidyBn(wd.t)) : ocrNorm(wd.t); });
       if (noise !== false) ocrMarkNoise(o);
       ocrMergeSplitNumbers(o);
@@ -3494,11 +4313,12 @@ function ocrReview() {
 }
 function toolOcr() {
   toolTitle.textContent = 'OCR (scanned PDF)';
-  const lang = h('select', {}, opt('ben+eng', 'Bengali + English'), opt('ben', 'Bengali only'), opt('eng', 'English only'));
+  const lang = ocrLangPicker();
   const qual = h('select', {}, opt('best', 'High accuracy (larger first download)'), opt('fast', 'Standard (smaller download, less accurate)'));
   const scope = h('select', {}, opt('auto', 'Pages without text'), opt('all', 'All pages'), opt('range', 'Page range…'));
-  const prepSel = h('select', {}, opt('auto', 'Automatic: straighten the page if it is tilted (recommended)'), opt('none', 'None (use the page as it is)'), opt('clean', 'Clean grey: lift the text, remove shadows (photos, faint print)'), opt('bw', 'Black & white: very crisp (clean scans, thin Bengali letters)'));
+  const prepSel = h('select', {}, opt('auto', 'Automatic: straighten, and retry unclear pages to keep the best result (recommended)'), opt('none', 'None (use the page as it is)'), opt('clean', 'Clean grey: lift the text, remove shadows (photos, faint print)'), opt('bw', 'Black & white: very crisp (clean scans, thin Bengali letters)'));
   const psmSel = h('select', {}, opt('auto', 'Automatic'), opt('4', 'One column of text (books, letters)'), opt('6', 'One block of text'), opt('11', 'Scattered text (forms, labels)'));
+  const rulesBox = chk('Remove table and form lines before reading (better for forms and tables)', true);
   const tidyBox = chk('Tidy Bengali text (fix “|” to “।”, spaces before punctuation)', true);
   const verBox = chk('Check every number twice (IDs, phone, dates, amounts). Mark it ⚠ if the readings disagree', true);
   const noiseBox2 = chk('Remove stray marks and noise (kept in the check window, you can bring them back)', true);
@@ -3512,7 +4332,7 @@ function toolOcr() {
   const cancel = h('button', { className: 'btn-block', textContent: '✋ Stop' }); cancel.hidden = true;
   const check = h('button', { className: 'btn-block', textContent: '🩺 Check OCR download files' });
   const outBox = h('div'), printBox = h('div');
-  const langs = () => lang.value.split('+');
+  const langs = () => lang.get().split('+');
 
   check.onclick = async () => {
     status.textContent = 'Checking…'; check.disabled = true;
@@ -3569,7 +4389,7 @@ function toolOcr() {
       if (pages.length > 30 && !confirm('Scan ' + pages.length + ' pages? On a phone this can take a long time. You can stop at any moment and keep what is done.')) return;
       let last = 0;
       await runOcr({
-        langs: langs(), quality: qual.value, pages, isCancelled, prep: prepSel.value, psm: psmSel.value, tidy: tidyBox.input.checked, verify: verBox.input.checked, noise: noiseBox2.input.checked, english: engBox.input.checked,
+        langs: langs(), quality: qual.value, pages, isCancelled, prep: prepSel.value, psm: psmSel.value, tidy: tidyBox.input.checked, verify: verBox.input.checked, noise: noiseBox2.input.checked, english: engBox.input.checked, rules: rulesBox.input.checked,
         onStatus: m => {
           if (m.note) { status.textContent = m.note; return; }
           if (m.total) { last = m.done; bar.value = m.done / m.total; status.textContent = 'Scanned ' + m.done + ' / ' + m.total + ' pages (page ' + m.page + ' done)'; }
@@ -3590,8 +4410,8 @@ function toolOcr() {
 
   toolBody.replaceChildren(backBtn(),
     h('div', { className: 'tool-hint', textContent: 'Reads text from scanned pages so you can search, select and copy it. Everything runs on your device; only the free language data is downloaded once.' }),
-    frow('Language', lang), frow('Accuracy', qual), frow('Pages', scope), range, frow('Prepare the image', prepSel), frow('Text layout', psmSel), tidyBox.row, verBox.row, noiseBox2.row, engBox.row, frow('Text output', modeSel),
-    h('div', { className: 'tool-hint', textContent: 'Bengali tip: if the result is poor, try “Bengali only”, “High accuracy” and “Black & white”, and scan at a straight angle.' }), start, cancel, bar, status, check, outBox);
+    ...lang.rows, frow('Accuracy', qual), frow('Pages', scope), range, frow('Prepare the image', prepSel), frow('Text layout', psmSel), rulesBox.row, tidyBox.row, verBox.row, noiseBox2.row, engBox.row, frow('Text output', modeSel),
+    h('div', { className: 'tool-hint', textContent: 'For the best result: choose only the languages that are really on the page, keep “High accuracy”, and use a sharp, straight, evenly lit scan. Handwriting is not read reliably.' }), start, cancel, bar, status, check, outBox);
   showOutputs();
 }
 
@@ -4225,14 +5045,126 @@ function loadGsi() {
     document.head.append(s);
   });
 }
+/* ---------- line icons (toolbar and tool tiles) ---------- */
+const ICONS = {std: '<path d="M14 3H6v18h12V7zM14 3v4h4"/><path d="M9 14l2 2 4-4"/>',
+  spell: '<path d="M3 16l4.5-12L12 16M4.6 12h5.8"/><path d="M12.5 18l3 3 5.5-7"/>',
+  resize: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 16l8-8M11 8h5v5M8 11v5h5"/>',
+  install: '<path d="M12 15V3m-5 5 5-5 5 5M4 13v7h16v-7"/><path d="M12 16v.01"/>',
+  refresh: '<path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 18 6l2 2M4 16l2 2a7 7 0 0 0 12.5-3"/>',
+  note: '<path d="M5 3h14v14l-4 4H5zM15 21v-5h5M8 8h8M8 12h8"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  rotate: '<path d="M20 7v5h-5M4 17v-5h5M5.5 9A7 7 0 0 1 18 6l2 2M4 16l2 2a7 7 0 0 0 12.5-3"/>',
+  prev: '<path d="m15 18-6-6 6-6"/>',
+  print: '<path d="M7 8V3h10v5M6 17H4V9h16v8h-2M7 14h10v7H7zM17 11h.01"/>',
+  form: '<path d="M6 3h12v18H6zM9 7h6M9 11h2M14 11h2M9 15h2M14 15h2"/>',
+  menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+  open: '<path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9H3zM3 9h18"/>',
+  moon: '<path d="M20 15.5A8 8 0 0 1 8.5 4 8 8 0 1 0 20 15.5z"/>',
+  volume: '<path d="M4 10v4h4l5 4V6l-5 4zM17 9a5 5 0 0 1 0 6M19 6a9 9 0 0 1 0 12"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  pen: '<path d="m4 20 4.5-1 11-11a2.1 2.1 0 0 0-3-3l-11 11zM14.5 6.5l3 3"/>',
+  full: '<path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/>',
+  number: '<path d="M8 4 6 20M16 4l-2 16M4 9h16M3 15h16"/>',
+  download: '<path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/>',
+  bookmark: '<path d="M6 4h12v17l-6-4-6 4z"/>',
+  next: '<path d="m9 18 6-6-6-6"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  tools: '<path d="m14 7 3-3 4 4-3 3M4 20l9-9M5 5l14 14M4 4l4 1 1 4-4 1-2-3z"/>',
+  book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22zM4 5.5v14A2.5 2.5 0 0 1 6.5 17H20"/>',
+  help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4.6 1.7c-1.4 1.3-2.1 1.6-2.1 3.3M12 17.5v.1"/>',
+  stamp: '<path d="M9 14a3 3 0 0 1 0-6c0-2 1-4 3-4s3 2 3 4a3 3 0 0 1 0 6l2 3H7zM5 20h14"/>',
+  minus: '<path d="M5 12h14"/>',
+  edit: '<path d="M4 20h5L20 9a2.1 2.1 0 0 0-3-3L6 17zM15.5 7.5l3 3"/>',
+  search: '<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/>',
+  share: '<path d="M12 15V3m-4 4 4-4 4 4M5 12v8h14v-8"/>',
+  t_help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4.6 1.7c-1.4 1.3-2.1 1.6-2.1 3.3M12 17.5v.1"/>',
+  t_refresh: '<path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 18 6l2 2M4 16l2 2a7 7 0 0 0 12.5-3"/>',
+  t_pages: '<rect x="4" y="4" width="13" height="16" rx="1"/><path d="M8 8h5M8 12h5M8 16h3M17 8h3v13H8v-1"/>',
+  t_image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/>',
+  t_merge: '<path d="M4 4h7v7H4zM13 13h7v7h-7zM11 7h3a3 3 0 0 1 3 3v3"/>',
+  t_organize: '<path d="M8 5h12M8 12h12M8 19h12"/><circle cx="4" cy="5" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="19" r="1"/>',
+  t_cut: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8 8 12 12M8 16 20 4"/>',
+  t_ocr: '<path d="M4 5V3h4M16 3h4v4M20 16v5h-4M8 21H4v-4"/><path d="M7 16 12 7l5 9M9 13h6"/>',
+  t_text: '<path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/>',
+  t_globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  t_table: '<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M3 14h18M9 4v16M15 4v16"/>',
+  t_word: '<path d="M5 3h10l4 4v14H5z"/><path d="M15 3v5h4M8 12l1.5 5L12 12l2.5 5 1.5-5"/>',
+  t_ppt: '<path d="M5 3h10l4 4v14H5z"/><path d="M15 3v5h4M8 16V11h3a2 2 0 0 1 0 4H8"/>',
+  t_convert: '<path d="M4 7h11m-3-3 3 3-3 3M20 17H9m3-3-3 3 3 3"/>',
+  t_shield: '<path d="M12 3 20 6v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="m8 12 2.5 2.5L16 9"/>',
+  t_html: '<path d="m8 5-5 7 5 7M16 5l5 7-5 7M14 4l-4 16"/>',
+  t_scan: '<path d="M5 3h14v18H5zM3 8V5a2 2 0 0 1 2-2M21 8V5a2 2 0 0 0-2-2M3 16v3a2 2 0 0 0 2 2M21 16v3a2 2 0 0 1-2 2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+  t_straighten: '<path d="m4 18 12-12 4 4L8 20z"/><path d="m13 9 2 2M10 12l2 2M7 15l2 2"/>',
+  t_compress: '<path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/><path d="m8 8 4 4m4-4-4 4m-4 4 4-4m4 4-4-4"/>',
+  t_lock: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>',
+  t_unlock: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 7-2M12 14v3"/>',
+  t_form: '<path d="M6 3h12v18H6zM9 7h6M9 11h2M14 11h2M9 15h2M14 15h2"/>',
+  t_invoice: '<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+  t_truck: '<path d="M3 6h11v11H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="19" r="2"/><circle cx="18" cy="19" r="2"/>',
+  t_create: '<path d="M5 3h10l4 4v8"/><path d="M15 3v5h4M5 21h7"/><path d="m15 19 5-5 2 2-5 5-3 1z"/>',
+  t_edit: '<path d="M4 20h5l11-11a2.1 2.1 0 0 0-3-3L6 17z"/><path d="m15.5 7.5 3 3"/>',
+  t_number: '<path d="M8 4 6 20M16 4l-2 16M4 9h16M3 15h16"/>',
+  t_stamp: '<path d="M9 14a3 3 0 0 1 0-6c0-2 1-4 3-4s3 2 3 4a3 3 0 0 1 0 6l2 3H7zM5 20h14"/>',
+  t_water: '<path d="M12 3s7 8 7 13a7 7 0 0 1-14 0c0-5 7-13 7-13z"/><path d="M9 17a3 3 0 0 0 3 2"/>',
+  t_crop: '<path d="M6 3v13a2 2 0 0 0 2 2h13M3 6h13a2 2 0 0 1 2 2v13"/>',
+  t_redact: '<path d="M4 6h16M4 10h16M4 14h16M4 18h16"/><path d="M3 4h18v16H3z"/>',
+  t_extract: '<rect x="3" y="4" width="12" height="16" rx="1"/><path d="M11 12h10m-4-4 4 4-4 4"/>'};
+function icon(name) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('class', 'ico'); svg.setAttribute('aria-hidden', 'true');
+  svg.innerHTML = ICONS[name];
+  return svg;
+}
+const TOOL_ICONS = {'PDF/A, PDF/X, PDF/E': 'std', 'Spelling check': 'spell', 'Resize image': 'resize',
+  'Help / manual': 't_help',
+  'Check for update': 't_refresh',
+  'Recent files': 't_pages',
+  'Images → PDF': 't_image',
+  'Combine files': 't_merge',
+  'Organize pages': 't_organize',
+  'Extract / split pages': 't_cut',
+  'OCR (scanned PDF)': 't_ocr',
+  'PDF → Images': 't_image',
+  'PDF → Text (.txt)': 't_text',
+  Translate: 't_globe',
+  'PDF → Excel (.xlsx)': 't_table',
+  'PDF → Word (.docx)': 't_word',
+  'PDF → PowerPoint (.pptx)': 't_ppt',
+  'PowerPoint (.pptx) → PDF': 't_convert',
+  'PDF/A check & clean-up': 't_shield',
+  'Word (.docx) → PDF': 't_word',
+  'HTML → PDF': 't_html',
+  'Excel / CSV → PDF': 't_table',
+  'Text file (.txt) → PDF': 't_text',
+  Scanner: 't_scan',
+  'Scan clean-up & straighten': 't_straighten',
+  'Compress PDF': 't_compress',
+  'Protect with password': 't_lock',
+  'Unlock (remove password)': 't_unlock',
+  'Form builder': 't_form',
+  'Invoice maker': 't_invoice',
+  'Invoice – Step by step': 't_form',
+  'Invoice – Form': 't_invoice',
+  'Delivery Challan': 't_truck',
+  'Create PDF': 't_create',
+  'Edit PDF': 't_edit',
+  'Page numbers': 't_number',
+  Stamps: 't_stamp',
+  'Watermark & page numbers': 't_water',
+  'Crop pages': 't_crop',
+  'Redact (black out)': 't_redact',
+  'Extract images': 't_extract'};
+function setBtn(id, name, label) { $(id).replaceChildren(icon(name), h('span', { className: 'tlb', textContent: label })); }
+const TOOLBAR = [['btnSidebar', 'menu', 'Menu'], ['btnOpen', 'open', 'Open PDF'], ['btnPrev', 'prev', 'Previous page'], ['btnNext', 'next', 'Next page'], ['btnView', 'book', 'View mode'], ['btnZoomOut', 'minus', 'Zoom out'], ['btnZoomIn', 'plus', 'Zoom in'], ['btnRotate', 'rotate', 'Rotate'], ['btnSearch', 'search', 'Search'], ['btnBookmark', 'bookmark', 'Bookmark'], ['btnNoteTool', 'note', 'Note'], ['btnStamp', 'stamp', 'Stamps'], ['btnMark', 'pen', 'Draw / annotate'], ['btnSpeak', 'volume', 'Read aloud'], ['btnEdit', 'edit', 'Edit PDF'], ['btnResize', 'resize', 'Resize image'], ['btnSpell', 'spell', 'Spell check'], ['btnPageNum', 'number', 'Page numbers'], ['btnTranslate', 'globe', 'Translate'], ['btnShare', 'share', 'Share / export'], ['btnForm', 'form', 'Form'], ['btnTools', 'tools', 'Tools'], ['btnHelp', 'help', 'Help'], ['btnUpdate', 'refresh', 'Check for update'], ['btnInstall', 'install', 'Install app'], ['btnAcct', 'user', 'Profile'], ['btnTheme', 'moon', 'Dark mode'], ['btnFull', 'full', 'Fullscreen'], ['btnPrint', 'print', 'Print'], ['btnDownload', 'download', 'Download']];
 const curUser = () => { const u = Store.get('user', null); return u && typeof u.name === 'string' && u.name ? u : null; };
 
 function renderAcctBtn() {
   const u = curUser(), b = $('btnAcct');
   b.replaceChildren();
   b.setAttribute('aria-label', u ? 'Account: ' + (u.email || u.name) : 'Sign in');
-  if (u) { b.append(h('span', { className: 'avatar', textContent: Array.from(u.name.trim())[0].toUpperCase() })); b.title = 'Signed in as ' + (u.email || u.name); }
-  else { b.textContent = '👤'; b.title = 'Sign in'; }
+  b.append(u ? h('span', { className: 'avatar', textContent: Array.from(u.name.trim())[0].toUpperCase() }) : icon('user'), h('span', { className: 'tlb', textContent: 'Profile' }));
+  b.title = u ? 'Signed in as ' + (u.email || u.name) : 'Sign in';
   $('emptyHello').textContent = u ? 'Hello, ' + u.name.split(' ')[0] + ' 👋' : '';
 }
 function lockBackground(on) {                    // while the welcome box is open, keyboard and screen readers stay inside it
@@ -8939,12 +9871,12 @@ const HELP_DOC = [
     bn: ['ফর্ম পূরণ', ['PDF-এ ঘর থাকলে 📋 Form বোতাম আসে। ঘরে লিখে পূরণ করা কপি সেভ করো, flatten করো (লেখা স্থায়ী করা) বা সব মুছে দাও।', 'ফর্মের লেখা ফাইল খোলা থাকা পর্যন্তই মেমরিতে থাকে, ব্রাউজারে জমা হয় না।', 'Form builder (🧰 Tools): যেকোনো PDF-কে পূরণযোগ্য ফর্ম বানাও। Text box, Big text box, Checkbox, Radio button বা Dropdown বেছে পেজে টেনে আঁকো। একই group name-এর radio button একটি প্রশ্নের অংশ। PDF-এ আগে থেকে থাকা ঘর rename, লক বা মুছতেও পারো।']] },
   { ic: '🧰', en: ['Tools menu and search', ['Open 🧰 Tools. Type in the search box at the top to find a tool quickly (for example “invoice”, “merge”, “ocr”).', 'Greyed-out tools need an open PDF first.', 'Most tool windows can be moved: drag the title, or use the ◀ ▲ ▼ ▶ buttons to dock it to a side, 👁 to see through it, and double-click the title to put it back in the middle.']],
     bn: ['Tools মেনু ও সার্চ', ['🧰 Tools খোলো। উপরের সার্চ বক্সে লিখলে টুল দ্রুত পাবে (যেমন “invoice”, “merge”, “ocr”)।', 'ধূসর টুলের জন্য আগে একটা PDF খুলতে হয়।', 'বেশির ভাগ টুল-উইন্ডো সরানো যায়: নামের জায়গা ধরে টানো, বা ◀ ▲ ▼ ▶ দিয়ে পাশে লাগাও, 👁 দিয়ে স্বচ্ছ করো, আর নামে ডবল-ট্যাপ করলে মাঝখানে ফেরে।']] },
-  { ic: '🔀', en: ['Pages: merge, organize, split, crop', ['Merge PDFs: add files, order them, join.', 'Organize pages: reorder, rotate, delete or duplicate pages. You can also move a page from the page list.', 'Extract / split: save chosen pages as a new PDF, or split into parts (ZIP).', 'Crop pages: cut white borders automatically, by margins or by dragging a box.', 'Page numbers: 1 2 3, a b c, I II III or ১ ২ ৩. Choose a place, press “Preview and adjust” to see the number on a real page, drag it (or use the arrows) to move it, then save.', 'Watermark and Stamps: put text on pages.']],
-    bn: ['পেজ: জোড়া, সাজানো, ভাগ, ছাঁটা', ['Merge PDFs: ফাইল যোগ করো, ক্রম ঠিক করো, জোড়া লাগাও।', 'Organize pages: পেজ সাজানো, ঘোরানো, মোছা বা কপি করা। পেজ-তালিকা থেকে একটা পেজ অন্য জায়গায়ও সরানো যায়।', 'Extract / split: বাছাই করা পেজ নতুন PDF হিসেবে রাখো, বা ভাগ করে ZIP নাও।', 'Crop pages: সাদা কিনারা নিজে নিজে, মার্জিন দিয়ে বা বক্স টেনে কাটো।', 'Page numbers: 1 2 3, a b c, I II III বা ১ ২ ৩। জায়গা বেছে “Preview and adjust” চাপলে আসল পেজে নম্বর দেখা যায়; টেনে (বা তীর বোতামে) সরিয়ে তারপর সেভ করো।', 'Watermark ও Stamps: পেজের উপর লেখা বসাও।']] },
+  { ic: '🔀', en: ['Pages: merge, organize, split, crop', ['Combine files: add PDFs, pictures and text files, arrange them, join into one PDF.', 'Organize pages: reorder, rotate, delete or duplicate pages. You can also move a page from the page list.', 'Extract / split: save chosen pages as a new PDF, or split into parts (ZIP).', 'Crop pages: cut white borders automatically, by margins or by dragging a box.', 'Page numbers: 1 2 3, a b c, I II III or ১ ২ ৩. Choose a place, press “Preview and adjust” to see the number on a real page, drag it (or use the arrows) to move it, then save.', 'Watermark and Stamps: put text on pages.']],
+    bn: ['পেজ: জোড়া, সাজানো, ভাগ, ছাঁটা', ['Combine files: ফাইল যোগ করো, ক্রম ঠিক করো, জোড়া লাগাও।', 'Organize pages: পেজ সাজানো, ঘোরানো, মোছা বা কপি করা। পেজ-তালিকা থেকে একটা পেজ অন্য জায়গায়ও সরানো যায়।', 'Extract / split: বাছাই করা পেজ নতুন PDF হিসেবে রাখো, বা ভাগ করে ZIP নাও।', 'Crop pages: সাদা কিনারা নিজে নিজে, মার্জিন দিয়ে বা বক্স টেনে কাটো।', 'Page numbers: 1 2 3, a b c, I II III বা ১ ২ ৩। জায়গা বেছে “Preview and adjust” চাপলে আসল পেজে নম্বর দেখা যায়; টেনে (বা তীর বোতামে) সরিয়ে তারপর সেভ করো।', 'Watermark ও Stamps: পেজের উপর লেখা বসাও।']] },
   { ic: '✏️', en: ['Edit PDF and Create PDF', ['Edit PDF: change existing text, add text or pictures. Edited pages become pictures, so old words cannot be found or copied.', 'Create PDF: a blank, lined or grid page, or type your own text (Bengali works).', 'Redact: black out names or numbers for good. Redacted pages become pictures and the hidden text is really gone.']],
     bn: ['PDF সম্পাদনা ও নতুন PDF', ['Edit PDF: আগের লেখা বদলাও, লেখা বা ছবি বসাও। বদলানো পেজ ছবি হয়ে যায়, তাই পুরোনো শব্দ আর খুঁজে বা কপি করা যায় না।', 'Create PDF: সাদা, লাইনটানা বা গ্রিদের পেজ, অথবা নিজের লেখা (বাংলা চলে)।', 'Redact: নাম বা নম্বর চিরতরে কালো করে দাও। এই পেজ ছবি হয়ে যায়, ঢাকা লেখা সত্যিই থাকে না।']] },
-  { ic: '🔄', en: ['Converting files', ['PDF → Word: keeps the fonts (Times, Arial, Calibri, bold, italic…), tables as real Word tables, and one Word page for each PDF page. Pages that are only pictures (scans, photos, a PDF made from an image) are read automatically with OCR. Check the words in Word afterwards.', 'Images → PDF: add pictures from your files (no camera is used). “Create PDF and convert to Word” goes straight to the Word step.', 'PDF → Excel, PDF → Text, PDF → Images, Extract images.', 'Word → PDF, Excel / CSV → PDF, Text → PDF: the file is converted, then press the print button and choose “Save as PDF”. Turn OFF “Headers and footers”. Word tables, borders, colours and pictures are kept.', 'OCR: reads Bengali/English text from scanned pages so you can search and copy. The first time it needs internet for the free language data.', 'Scan clean-up & straighten: turns a photo of a receipt or page into a flat, cropped, white page with clear text (like a scanner app), or just fixes tilt and wavy lines.']],
-    bn: ['ফাইল রূপান্তর', ['PDF → Word: ফন্ট (Times, Arial, Calibri, বোল্ড, ইটালিক…) থাকে, টেবিল আসল Word-টেবিল হয়, আর প্রতি PDF পেজ = এক Word পেজ। যে পেজ শুধু ছবি (স্ক্যান, ফোনের ছবি, ছবি থেকে বানানো PDF) সেটার লেখা নিজে নিজে OCR দিয়ে পড়া হয়। পরে Word-এ শব্দগুলো মিলিয়ে নিও।', 'Images → PDF: নিজের ফাইল থেকে ছবি যোগ করো (ক্যামেরা ব্যবহার হয় না)। “Create PDF and convert to Word” সরাসরি Word ধাপে নিয়ে যায়।', 'PDF → Excel, PDF → Text, PDF → Images, Extract images।', 'Word → PDF, Excel / CSV → PDF, Text → PDF: ফাইল রূপান্তরের পর print বোতাম চেপে “Save as PDF” বেছে নাও। “Headers and footers” বন্ধ রাখো। Word-এর টেবিল, border, রং ও ছবি থাকে।', 'OCR: স্ক্যান পেজ থেকে বাংলা/ইংরেজি লেখা পড়ে, যাতে খোঁজা ও কপি করা যায়। প্রথমবার ফ্রি ভাষা-ডেটার জন্য ইন্টারনেট লাগে।', 'Scan clean-up & straighten: রসিদ বা পাতার ছবি থেকে কাগজ কেটে সোজা, সাদা ও পরিষ্কার পেজ বানায় (স্ক্যানার অ্যাপের মতো); অথবা শুধু বাঁকা লাইন সোজা করে।']] },
+  { ic: '🔄', en: ['Converting files', ['PDF → Word: keeps the fonts (Times, Arial, Calibri, bold, italic…), tables as real Word tables, and one Word page for each PDF page. Pages that are only pictures (scans, photos, a PDF made from an image) are read automatically with OCR. Check the words in Word afterwards.', 'Images → PDF: add pictures from your files (no camera is used). “Create PDF and convert to Word” goes straight to the Word step.', 'Combine files: add PDFs, pictures and .txt files, arrange them (drag, ▲ ▼, turn, page ranges), then combine into one PDF. “Combine, then arrange single pages” lets you move or delete single pages. Make Word / Excel files into PDF first.', 'PDF/A, PDF/X, PDF/E: makes an ISO standard copy of the open PDF or a chosen file (PDF/A-2b for archives, PDF/X-1a for a printing press, PDF/E-1 for engineering). Pages are stored as pictures with searchable text; links, form fields and signatures are not kept.', 'Spelling check: type or paste Bangla / English text (or choose a .txt / Word file, or the open PDF) and press Check spelling. Tap a suggestion to correct a word; “+ My dictionary” stops a right word (a name, a medical term) from being marked. Then copy or save the text. The PDF itself is not changed.', 'Resize image: choose pictures, pick a ready size (job application photo and signature, passport, WhatsApp) or type width, height, percent or a KB limit, then press Resize and Download. Check the size your application form asks for.', 'PDF → Excel, PDF → Text, PDF → Images, Extract images.', 'Word → PDF, Excel / CSV → PDF, Text → PDF: the file is converted, then press the print button and choose “Save as PDF”. Turn OFF “Headers and footers”. Word tables, borders, colours and pictures are kept.', 'OCR: reads text from scanned pages in Bengali, English and many other languages (choose up to three) so you can search and copy. The first time it needs internet for the free language data.', 'Scan clean-up & straighten: turns a photo of a receipt or page into a flat, cropped, white page with clear text (like a scanner app), or just fixes tilt and wavy lines.']],
+    bn: ['ফাইল রূপান্তর', ['PDF → Word: ফন্ট (Times, Arial, Calibri, বোল্ড, ইটালিক…) থাকে, টেবিল আসল Word-টেবিল হয়, আর প্রতি PDF পেজ = এক Word পেজ। যে পেজ শুধু ছবি (স্ক্যান, ফোনের ছবি, ছবি থেকে বানানো PDF) সেটার লেখা নিজে নিজে OCR দিয়ে পড়া হয়। পরে Word-এ শব্দগুলো মিলিয়ে নিও।', 'Images → PDF: নিজের ফাইল থেকে ছবি যোগ করো (ক্যামেরা ব্যবহার হয় না)। “Create PDF and convert to Word” সরাসরি Word ধাপে নিয়ে যায়।', 'Combine files: PDF, ছবি ও .txt ফাইল যোগ করে ইচ্ছামতো সাজাও (টেনে, ▲ ▼, ঘোরানো, পেজ নম্বর), তারপর এক PDF বানাও। “Combine, then arrange single pages” দিয়ে আলাদা আলাদা পেজ সরানো বা মোছা যায়। Word / Excel আগে PDF করে নিও।', 'PDF/A, PDF/X, PDF/E: খোলা PDF বা বেছে নেওয়া ফাইলের ISO standard কপি বানায় (আর্কাইভের জন্য PDF/A-2b, প্রেসে ছাপার জন্য PDF/X-1a, ইঞ্জিনিয়ারিং-এর জন্য PDF/E-1)। পেজ ছবি হিসেবে থাকে, তার ওপর খোঁজার মতো লেখা থাকে; link, form field ও signature থাকে না।', 'Spelling check (বানান যাচাই): বাংলা বা ইংরেজি লেখা টাইপ/পেস্ট করো (অথবা .txt / Word ফাইল, কিংবা খোলা PDF বেছে নাও), তারপর Check spelling চাপো। সঠিক বানানে ট্যাপ করলে শব্দটা ঠিক হয়ে যায়; নাম বা মেডিকেল শব্দ ঠিক থাকলে “+ My dictionary” চাপো। শেষে লেখা কপি বা সেভ করো। PDF ফাইল নিজে বদলায় না।', 'Resize image: ছবি বেছে নাও, তৈরি সাইজ (চাকরির আবেদনের ছবি ও স্বাক্ষর, পাসপোর্ট, WhatsApp) নাও অথবা width, height, percent বা KB সীমা লেখো, তারপর Resize ও Download চাপো। আবেদন ফর্মে কোন সাইজ চেয়েছে মিলিয়ে নিও।', 'PDF → Excel, PDF → Text, PDF → Images, Extract images।', 'Word → PDF, Excel / CSV → PDF, Text → PDF: ফাইল রূপান্তরের পর print বোতাম চেপে “Save as PDF” বেছে নাও। “Headers and footers” বন্ধ রাখো। Word-এর টেবিল, border, রং ও ছবি থাকে।', 'OCR: স্ক্যান পেজ থেকে বাংলা, ইংরেজি ও আরও অনেক ভাষার (একসাথে তিনটি পর্যন্ত) লেখা পড়ে, যাতে খোঁজা ও কপি করা যায়। প্রথমবার ফ্রি ভাষা-ডেটার জন্য ইন্টারনেট লাগে।', 'Scan clean-up & straighten: রসিদ বা পাতার ছবি থেকে কাগজ কেটে সোজা, সাদা ও পরিষ্কার পেজ বানায় (স্ক্যানার অ্যাপের মতো); অথবা শুধু বাঁকা লাইন সোজা করে।']] },
   { ic: '🧾', en: ['Invoice maker', ['Three ways to fill it: 🪜 Step by step (simple questions), 🖼 Visual (type on the invoice itself) and 📋 Form (all fields). Open them from the Tools tiles or switch with the tabs.', 'Buttons: Load, Save (in this browser or as a file), 🖍 Highlight, 🖨 Print, 📄 Create PDF, ⚙ Settings (paper, margins, language, currency, colours).', 'Your own details, logo and the customers you used are remembered. Invoice numbers go up by themselves.']],
     bn: ['Invoice maker', ['তিনভাবে ভরা যায়: 🪜 Step by step (সহজ প্রশ্ন), 🖼 Visual (ইনভয়েসের উপরেই লেখা), 📋 Form (সব ঘর)। Tools-এর আলাদা টাইল থেকে বা ট্যাব দিয়ে বদলানো যায়।', 'বোতাম: Load, Save (এই ব্রাউজারে বা ফাইল হিসেবে), 🖍 Highlight, 🖨 Print, 📄 Create PDF, ⚙ Settings (কাগজ, margin, ভাষা, মুদ্রা, রং)।', 'তোমার নিজের তথ্য, লোগো আর আগের গ্রাহকদের নাম মনে থাকে। ইনভয়েস নম্বর নিজে নিজে বাড়ে।']] },
   { ic: '🚚', en: ['Delivery Challan', ['Choose Format 1 (goods list: Sl. No., Description, QTY), Format 2 (packing list: Marks, Kinds, Description, Weight, with an automatic total) or Format 3 (standard grid).', 'Fill the customer, ref. no., date, reference lines (add rows with ＋), items (empty rows are not printed) and the signer.', '⚙ Settings: paper, margins (top space is 1.7 inch for a printed letterhead), font, text size, heading size, bold, row spacing. “Heading style” changes the box at the top right.', 'Save keeps it in this browser or as a file. Create PDF can be opened in the reader to check, sign or share.']],
@@ -9566,7 +10498,7 @@ $('searchClose').onclick = () => toggleSearch(false);
    ===================================================================== */
 function setTheme(dark) {
   document.body.classList.toggle('dark', dark);
-  $('btnTheme').textContent = dark ? '☀️' : '🌙';
+  setBtn('btnTheme', dark ? 'sun' : 'moon', dark ? 'Light mode' : 'Dark mode');
   Store.set('theme', dark ? 'dark' : 'light');
 }
 function toggleFullscreen() {
@@ -9705,7 +10637,12 @@ $('fileInput').onchange = e => { openFile(e.target.files[0]); e.target.value = '
 $('btnSidebar').onclick = () => toggleSidebar();
 $('btnPrev').onclick = () => turnPage(-1);
 $('btnNext').onclick = () => turnPage(1);
+TOOLBAR.forEach(([id, name, label]) => { if (id !== 'btnAcct' && id !== 'btnTheme') setBtn(id, name, label); });
+setBtn('btnTheme', document.body.classList.contains('dark') ? 'sun' : 'moon', document.body.classList.contains('dark') ? 'Light mode' : 'Dark mode');
+renderAcctBtn();
 $('btnView').onclick = () => { openViewMenu(); };
+$('btnResize').onclick = () => { openTools(); toolResize(); };
+$('btnSpell').onclick = () => { openTools(); toolSpell(); };
 $('pageInput').onchange = e => goToPage(e.target.value);
 $('pageInput').addEventListener('keydown', e => { if (e.key === 'Enter') { goToPage(e.target.value); container.focus(); } });
 $('btnZoomIn').onclick = zoomIn; $('btnZoomOut').onclick = zoomOut;
@@ -9819,6 +10756,5 @@ if ('launchQueue' in window) {                  // installed desktop app: double
   });
 }
 </script>
-<script src="js-tool-icons.js"></script>
 </body>
 </html>

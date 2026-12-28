@@ -1,12 +1,11 @@
-PDF Reader — ফোনে ইনস্টল করার নিয়ম (সম্পূর্ণ ফ্রি)
+JS PDF Reader (v81) — ফোনে ইনস্টল করার নিয়ম (সম্পূর্ণ ফ্রি)
 =====================================================
 
 এই প্যাকেজে কী আছে
-- index.html           : অ্যাপের মূল ফাইল
-- js-tool-icons.js     : toolbar ও PDF tool-এর SVG আইকন
+- index.html           : পুরো অ্যাপ
 - sw.js                : অফলাইনে চালানোর জন্য (সার্ভিস ওয়ার্কার)
 - manifest.webmanifest : ফোনে "ইনস্টল" করার তথ্য
-- icons/               : অ্যাপের আইকন
+- icons/               : অ্যাপের আইকন (সব PNG আর app.ico এই ফোল্ডারের ভেতরে থাকতে হবে)
 - _headers             : বাড়তি সিকিউরিটি হেডার (Netlify / Cloudflare Pages-এ কাজ করে)
 
 কেন হোস্টিং লাগে
@@ -43,20 +42,20 @@ PDF Reader — ফোনে ইনস্টল করার নিয়ম (স
 ১. ফোনের Chrome-এ আপনার https লিংকটা খুলুন।
 ২. টুলবারে "📲 Install" বাটন এলে সেটা চাপুন। না এলে Chrome-এর তিন ডট মেনু →
    "Install app" বা "Add to Home screen"।
-৩. হোম স্ক্রিনে "PDF Reader" আইকন বসবে। এটা এখন অ্যাপের মতো আলাদা উইন্ডোতে খুলবে।
+৩. হোম স্ক্রিনে "JS PDF Reader" আইকন বসবে। এটা এখন অ্যাপের মতো আলাদা উইন্ডোতে খুলবে।
 
-অফলাইনে ব্যবহার (OCR বাদে)
-- OCR-এর ভাষার ডেটা (বাংলা/ইংরেজি) প্রথমবার OCR চালানোর সময় ইন্টারনেট থেকে নামে। সেটা ব্রাউজার
-  নিজে জমিয়ে রাখে, তাই পরেরবার থেকে আবার নামানো লাগার কথা নয়।
-- প্রথমবার ইন্টারনেট চালু রেখে অ্যাপ খুলুন এবং কয়েক সেকেন্ড অপেক্ষা করুন। এ সময় অ্যাপ ও
-  দরকারি লাইব্রেরি ফোনে জমা হয়।
+অফলাইনে ব্যবহার
+- প্রথমবার ইন্টারনেট চালু রেখে অ্যাপ খুলুন এবং কিছুক্ষণ অপেক্ষা করুন। এ সময় অ্যাপ ও মূল লাইব্রেরি ফোনে জমা হয়।
 - তারপর ইন্টারনেট ছাড়া অ্যাপ খুলে PDF পড়া যাবে।
-- পরীক্ষা করে নিন: প্রথমবার ইনস্টলের পর ফ্লাইট মোড চালু করে অ্যাপ খুলে একটা PDF খুলে দেখুন।
-  কোনো সমস্যা হলে আমাকে জানান।
+- OCR অফলাইনে চাইলে: ইন্টারনেট চালু রেখে, অ্যাপ একবার বন্ধ করে খোলার পর, যে ভাষায় দরকার সেই ভাষায় একবার
+  OCR চালান। তখন OCR ইঞ্জিন ও ভাষার ডেটা ফোনে জমা হয়।
+- কিছু বাংলা/বিশেষ ফন্টের PDF-এর বাড়তি ফাইল প্রথমবার দেখার সময় নামে।
+- অনুবাদ, Google সাইন-ইন ও Google Drive-এ ইন্টারনেট লাগে।
 
 নতুন ভার্সন আপডেট করা
-- নতুন index.html পেলে পুরনোটার জায়গায় আপলোড করুন, আর sw.js ফাইলে VERSION = 'v1' বদলে
-  'v2' করুন। ফোনে অ্যাপ বন্ধ করে আবার খুললে নতুন ভার্সন আসবে।
+- নতুন ফাইলগুলো হোস্টে পুরনোগুলোর জায়গায় আপলোড করুন (index.html আর sw.js একসাথে)।
+- ডেভেলপারের জন্য: index.html-এর APP_VERSION আর sw.js-এর VERSION একই রাখতে হবে।
+- ফোনে অ্যাপ বন্ধ করে আবার খুললে, বা "Check for update" চাপলে নতুন ভার্সন আসবে।
 
 নিরাপত্তা
 - PDF আপনার ডিভাইসেই প্রসেস হয়। কোনো সার্ভারে যায় না।
@@ -64,6 +63,7 @@ PDF Reader — ফোনে ইনস্টল করার নিয়ম (স
   ব্রাউজার স্তরেও বন্ধ করে রাখে।
 - ব্রাউজারে সেভ করা ডেটা (শেষ পেজ, বুকমার্ক, নোট) মুছতে সাইডবারের নিচে
   "Clear saved data" চাপুন।
+  সাবধান: এতে সেভ করা invoice, challan, customer list, signature, recent files-ও মুছে যায়।
 
 --- নতুন (v4) ---
 • Excel / CSV → PDF, Text (.txt) → PDF, এবং বাঁকা স্ক্যান সোজা করার টুল যোগ হয়েছে (Tools মেনুতে)।
@@ -105,7 +105,7 @@ PDF Reader — ফোনে ইনস্টল করার নিয়ম (স
 --- v12 ---
 📗 PDF → Excel (.xlsx / CSV): টেবিল ও লেখা কলাম-সারিতে ভাগ হয়; ০ দিয়ে শুরু ফোন নম্বর টেক্সটই থাকে। স্ক্যান করা পাতায় আগে OCR চালান।
 📐 Straighten crooked / bent scans: এখন "Tilt + bent/wavy lines" মেথড আছে (রসিদের ছবি, কুঁচকানো পাতা)। PDF বা ছবির ফাইল দুটোতেই চলে; Images → PDF-এও অপশন আছে।
-📲 অন্য অ্যাপ থেকে PDF পাঠানো: অ্যাপ ইনস্টল করার পর (https হোস্টিং লাগবে) ফোনে ফাইল ম্যানেজার/WhatsApp-এ PDF-এর "Share/শেয়ার" চাপলে তালিকায় "PDF Reader" আসবে। কম্পিউটারে (Chrome/Edge) ইনস্টল করলে PDF-এ ডান-ক্লিক → Open with → PDF Reader।
+📲 অন্য অ্যাপ থেকে PDF পাঠানো: অ্যাপ ইনস্টল করার পর (https হোস্টিং লাগবে) ফোনে ফাইল ম্যানেজার/WhatsApp-এ PDF-এর "Share/শেয়ার" চাপলে তালিকায় "JS PDF Reader" আসবে। কম্পিউটারে (Chrome/Edge) ইনস্টল করলে PDF-এ ডান-ক্লিক → Open with → JS PDF Reader।
 সতর্কতা: অ্যান্ড্রয়েডে Chrome PWA-কে "Open with" তালিকায় PDF-হ্যান্ডলার হিসেবে যোগ করতে দেয় না; তাই ফোনে "Share" পদ্ধতিই কাজ করবে। শেয়ার ফিচার চালু হতে অ্যাপ একবার আনইনস্টল করে নতুন করে ইনস্টল করতে হতে পারে।
 
 --- v13 ---
@@ -130,7 +130,7 @@ Install na ashle: Chrome-e site-ti kholar por 1-2 bar page reload korun; theek n
 
 --- v18 ---
 1) OCR kora (chobi/scan) page PDF->Word: ekhon protita line alada line, 11pt, A4 page-e jay (agey line gola mishe jeto, size ulta-palta hoto). Table shudhu 3+ row hole.
-2) Mobile "Open with": Android Chrome-e web app/PWA "Open with" list-e ashte pare na (shudhu laptop-e pare). Mobile-e: file manager/Drive/WhatsApp-e PDF-te "Share" chapun -> "PDF Reader" select korun (app install kora thakte hobe; manifest bodlale app abar install/update lage).
+2) Mobile "Open with": Android Chrome-e web app/PWA "Open with" list-e ashte pare na (shudhu laptop-e pare). Mobile-e: file manager/Drive/WhatsApp-e PDF-te "Share" chapun -> "JS PDF Reader" select korun (app install kora thakte hobe; manifest bodlale app abar install/update lage).
 
 --- v19 ---
 Design: toolbar button o Tools menu ekhon Android app-icon-er moto - sada rounded box, bhitore rongin icon, niche naam (Tools menu 3/4 column grid). Description hover/long-press-e ar screen reader-e thake.
@@ -286,20 +286,50 @@ PDF -> Word table ekhon "floating" na, sadharon (inline) Word table.
 v69: PDF->Word: puro transparent chobi (kichu dekha jay na) ar loss-hoye-jawa-transparency er kalo box ar Word e ashe na; chhoto ruled table (6+ cell) ekhon asol Word table hoy. Note: 3 line ek-sathe move korte hole Word e Home > Select > Select Objects diye lasso korun, othoba 'Free text flow' layout bebohar korun.
 v69 extra: PDF-er table-er line (border) gulo ekhon Word er header-e boshe, tai body edit korar somoy line dhore tene kalo box banano jay na. Line gulo Word e halka dim dekhate pare, kintu print e thik thake.
 
-v70: PDF->Word: choto choto table (1 row, 1 cell box shoho) ekhon sobi asol Word table hoy, tai table-er kone-r handle diye select kore move kora jay. Ekta bor jora-lagano table-ke row-er column onujayi bhag kore alada table kora hoy. Table-er line (border) Word-er header-e thake, tai line tene kalo box hoy na. Notun: ekhon prottek table-er majhe line gap choto.
+--- v70 ---
+• অ্যাপ ও sw.js-এর ভার্সন মেলানো হয়েছে।
+• একবার OCR চালানোর পর OCR ইঞ্জিন অফলাইন ক্যাশে থাকে; আপডেটে নামানো লাইব্রেরি আর মুছে যায় না।
+• "Clear saved data" এখন কী কী মুছবে সব বলে দেয়।
+• ফোনে টুলবার দুই সারি: নিচের সারি আঙুল দিয়ে পাশে সরানো যায়। লম্বা checkbox-এর লেখা ঠিক করা হয়েছে।
+• নিরাপত্তা: mammoth 1.13.1, লাইব্রেরি ফাইলের integrity যাচাই, অন্য সাইটের frame-এ অ্যাপ চলবে না।
 
-v71: PDF->Word: table-er bhetore '1. ... 2. ... 3. ...' ba 'a) b)' list-er proti line ekhon alada paragraph (age ek line-e jure jeto).
-v71 extra: PDF-er ছোট tick box (Yes/No, Excellent/Good...) ekhon Word e ☐ box hishebe ashe, label-er pashe ek line-e.
+--- v71 ---
+• PDF → Word: টেবিলের সাথে checkbox আর ফাঁকা লাইন (____) টেবিলের ভেতরেই থাকে।
+• একটা ঘরের বাক্স আর ছোট টেবিলও এখন আসল Word টেবিল, আলাদা আঁকা লাইন না। তাই টেবিল সরালে লাইন পড়ে থাকে না।
 
-v72: PDF->Word: table-er khali (empty) pătla row ar Word-e 12pt hoye table lomba kortona; table-er niche-ghesha lekha table-er bhitor jay; text-er condense 6% (Word-e line bhenge extra line na hoy). Page 2 'To be filled by...' overlap kombe.
-v72 extra: table-er line-spacing Word-er natural line-er cheye boro chilo (proti row-e ~0.5pt beshi), tai Word-e 30 row-e ~15pt lomba hoye page bhenge jacchilo; ekhon natural.
+--- v72 ---
+PDF → Word ঠিক করা হয়েছে (চেক বক্সওয়ালা ফর্ম):
+- চেক বক্স এখন পাশের লেখার সাথে একই লাইনে থাকে (আগে নিচের লাইনে নেমে যেত)।
+- বক্সের লাইনে লেখার আকার আর বড় হয়ে যায় না।
+- একই লাইনের লেখাগুলো PDF-এর জায়গাতেই থাকে (tab stop দিয়ে)।
+- সারির উচ্চতা ঠিক রাখা হয়েছে, তাই পৃষ্ঠা সংখ্যা বেড়ে যায় না (পরীক্ষার ফর্ম: ১৩ থেকে ৯ পৃষ্ঠা)।
+- লেখার আকার আধা পয়েন্ট ছোট করা হয়েছে, যাতে Word-এ লাইনগুলো জায়গামতো ধরে।
+- Word ফাইলের একটা ভুল সেটিং (ভাসমান টেবিল) ঠিক করা হয়েছে।
 
-v73: PDF->Word: table-er row-er unchai 4% kom (Word-e row ektu boro hoye page-er shesh row porer page-e porto), 1-line row fixed height, Word-er line-spacing natural.
+--- v73 ---
+- PDF → Word: টেবিলের খাড়া দাগ আর লেখার মাঝে ফাঁকা জায়গা রাখা হয়েছে (লেখা দাগের সাথে লেগে যেত)।
 
-v74: PDF->Word: table-er cell-er daan-dik-e text border-e lege jeto (right margin barano), table-er opore-r lekha ar table-er majhe ektu jayga.
+--- v81 ---
+* OCR উন্নত: ৫০+ ভাষা (একসাথে তিনটি); টেবিল/ফর্মের লাইন মুছে পড়া; অস্পষ্ট পেজ পরিষ্কার করে আবার পড়ে ভালো ফলটা রাখা; 'High accuracy' বেছে নিলেও আগের ছোট ভাষা-ফাইল ব্যবহার হওয়ার ভুল ঠিক করা।
 
-v75: PDF->Word: table-er bam-dik-e cell-padding barano (lekha border-e lege jeto, jemon 10.13 'Has'). Notun bug (poro-por 3 version-e hoyechilo) nai.
+--- v80 ---
+* Combine files (আগের Merge PDFs): এখন PDF-এর সাথে ছবি ও .txt ফাইলও যোগ করা যায়; ছোট প্রিভিউ, টেনে সাজানো, ঘোরানো, নাম অনুযায়ী সাজানো, আর জোড়া দিয়ে আলাদা পেজ সাজানো।
 
-v76: Word->PDF: je Word file-e text box, line, ar vasha-jayga-r table ache (ei app-er PDF->Word file) shegulo ekhon PDF-e thik jayga-y boshe; table ar border ar gayeb hoy na. Sadharon Word file age-er moto.
+--- v79 ---
+* নতুন: PDF/A-2b, PDF/X-1a:2003, PDF/E-1 (ISO standard) কপি বানানো। পেজ ছবি হিসেবে থাকে ও লেখা খোঁজা যায়; সব কাজ ডিভাইসেই হয়। অফিস বা প্রেস সার্টিফিকেট চাইলে তাদের validator-এ ফাইল মিলিয়ে নিন।
 
-v77: Word->PDF: browser-er print-e 'Background graphics' off thakleo table-er line/border/rong ekhon print hoy (age line gulo gayeb hoye jeto).
+--- v78 ---
+* নতুন: Spelling check (বানান যাচাই) — বাংলা ও ইংরেজি। টাইপ/পেস্ট করা লেখা, .txt / Word ফাইল বা খোলা PDF যাচাই করা যায়; পরামর্শে ট্যাপ করলে বানান ঠিক হয়; নিজের অভিধানে শব্দ যোগ করা যায়। লেখা কোথাও পাঠানো হয় না; অভিধান শুধু প্রথমবার ইন্টারনেট থেকে নামে।
+* অভিধান: English — typo-js (en_US) ও dictionary-en-gb; বাংলা — bengali-spell-checker (Jacob Thomas-এর শব্দতালিকা, GPLv2)।
+
+--- v77 ---
+- নতুন: Resize image (টুলবার ও Tools): pixel / mm / percent / KB সীমা, পাসপোর্ট ও চাকরির আবেদনের সাইজ।
+
+--- v76 ---
+- টুলবারে ছোট আইকন আর নাম; Tools তালিকায় নতুন আইকন। ফোনে উপরের সারিতে শুধু আইকন থাকে।
+
+--- v75 ---
+- Word → PDF: লেখা টেবিল বা পৃষ্ঠার বাইরে গেলে সামান্য ছোট করে ভেতরে রাখে; লেখার ওপর পড়া চেক বক্স পাশে সরিয়ে দেয়।
+
+--- v74 ---
+- Word → PDF ঠিক করা হয়েছে: PDF → Word দিয়ে বানানো ফাইলে টেবিলের দাগ, চেক বক্স ও লেখার জায়গা এখন থাকে (আগে সব এক ধারায় সাজিয়ে যেত)।

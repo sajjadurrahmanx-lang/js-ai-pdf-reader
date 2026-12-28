@@ -3,10 +3,11 @@
    - Libraries from cdn.jsdelivr.net (pinned versions, so they never change): cache first.
    KEEP the CDN list below in sync with the library URLs used in index.html.
    To publish an update, change VERSION so old caches are replaced. */
-const VERSION = 'v78-icons';
+const VERSION = 'v81';                                  // keep equal to APP_VERSION in index.html
 const SHELL_CACHE = 'pdfr-shell-' + VERSION;
-const CDN_CACHE = 'pdfr-cdn-' + VERSION;
-const SHELL = ['./', 'index.html', 'js-tool-icons.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-48.png', 'icons/icon-256.png'];
+const CDN_CACHE = 'pdfr-cdn';   // not versioned: library URLs are pinned, so an app update keeps them
+const SHELL = ['./', 'index.html', 'manifest.webmanifest'];
+const ICONS = ['icons/app.ico', 'icons/icon-48.png', 'icons/icon-192.png', 'icons/icon-256.png', 'icons/icon-512.png'];
 const CDN = 'https://cdn.jsdelivr.net/npm/';
 const PRECACHE_CDN = [
   CDN + 'pdfjs-dist@3.11.174/build/pdf.min.js',
@@ -14,16 +15,20 @@ const PRECACHE_CDN = [
   CDN + 'pdf-lib@1.17.1/dist/pdf-lib.min.js',
   CDN + 'jszip@3.10.1/dist/jszip.min.js',
   CDN + 'docx@7.5.0/build/index.js',
-  CDN + 'mammoth@1.8.0/mammoth.browser.min.js',
+  CDN + 'mammoth@1.13.1/mammoth.browser.min.js',
   CDN + 'tesseract.js@5.1.1/dist/tesseract.min.js'
 ];
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
-    await (await caches.open(SHELL_CACHE)).addAll(SHELL);
+    const shell = await caches.open(SHELL_CACHE);
+    await shell.addAll(SHELL);
+    await Promise.allSettled(ICONS.map(u => shell.add(u)));   // a missing icon must not block installation
     const cdn = await caches.open(CDN_CACHE);
     // best effort: a failed library download must not block installation
     await Promise.allSettled(PRECACHE_CDN.map(async url => {
+      const old = await caches.match(url, { ignoreVary: true });   // already downloaded by an earlier version
+      if (old) return cdn.put(url, old);
       const res = await fetch(url);                       // normal (CORS) request: jsDelivr allows it
       if (!res.ok) throw new Error('not cached: ' + url);   // never keep an error page as a library
       await cdn.put(url, res);
@@ -35,7 +40,17 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const keep = [SHELL_CACHE, CDN_CACHE, 'pdfr-share'];
-    for (const k of await caches.keys()) if (k.startsWith('pdfr-') && !keep.includes(k)) await caches.delete(k);
+    const cdn = await caches.open(CDN_CACHE);
+    for (const k of await caches.keys()) {
+      if (!k.startsWith('pdfr-') || keep.includes(k)) continue;
+      if (k.startsWith('pdfr-cdn-')) {                    // v68 and older: keep what was already downloaded
+        const old = await caches.open(k);
+        for (const req of await old.keys()) {
+          try { if (!await cdn.match(req.url, { ignoreVary: true })) await cdn.put(req.url, await old.match(req)); } catch (e) {}
+        }
+      }
+      await caches.delete(k);
+    }
     await self.clients.claim();
   })());
 });
@@ -66,11 +81,13 @@ async function networkFirst(req) {
 
 async function cacheFirst(req) {
   const cache = await caches.open(CDN_CACHE);
-  const hit = await cache.match(req);
+  const hit = await cache.match(req.url, { ignoreVary: true });
   if (hit) return hit;
   try {
-    const res = await fetch(req, { cache: 'no-cache' });
-    if (res.ok) cache.put(req, res.clone());            // opaque (unknown status) responses are not kept
+    // Ask in CORS mode even for <script> and importScripts(): an "opaque" answer cannot be checked or cached,
+    // which left the OCR engine missing when offline.
+    const res = await fetch(req.url, { mode: 'cors', credentials: 'omit', cache: 'no-cache' });
+    if (res.ok) await cache.put(req.url, res.clone()).catch(() => {});   // storage full: still use the answer
     return res;
   } catch (e) { return Response.error(); }
 }
