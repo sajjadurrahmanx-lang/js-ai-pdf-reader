@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- SECURITY: only this file's own script (by hash) and the jsDelivr CDN may run code. No inline
      handlers, no eval, no frames, no plugins, no form posts. Nothing is ever uploaded. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://accounts.google.com/gsi/client 'sha256-AKf0nuB21WB+EgUctLPtBL34ough+j0SRhnGWPOmmYc=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/typo-js@2.0.0/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; manifest-src 'self'; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; font-src data: blob: https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://accounts.google.com/gsi/ https://www.googleapis.com https://api.mymemory.translated.net blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://accounts.google.com/gsi/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://accounts.google.com/gsi/client 'sha256-XbUnK6xhZUAbLtTcY2kAJy5l01XZQfvofP/xz6BtLWo=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/typo-js@2.0.0/ https://cdn.jsdelivr.net/npm/node-forge@1.5.0/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; manifest-src 'self'; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; font-src data: blob: https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://accounts.google.com/gsi/ https://www.googleapis.com https://api.mymemory.translated.net blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://accounts.google.com/gsi/">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f8aa99">
 <link rel="manifest" href="manifest.webmanifest">
@@ -715,6 +715,23 @@ body.dark{
 .spl-chips,.spl-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
 .spl-chip{border-color:#2e7d32;font-size:16px}
 .spl-sm{font-size:12px;padding:4px 8px}
+/* v85: digital signature */
+.sig-card{border:1px solid var(--border);border-radius:10px;padding:2px 10px;margin:8px 0;overflow-wrap:anywhere}
+/* v84: compare + accessibility */
+.cmp-sum{white-space:pre-line;overflow-wrap:anywhere}
+.cmp-list{max-height:40vh;overflow:auto;border:1px solid var(--border);border-radius:10px;padding:0 10px}
+.cmp-item{padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;overflow-wrap:anywhere}
+.cmp-where{font-weight:700;font-size:11.5px}
+.cmp-item del{background:#fde2e2;color:#8a1111}
+.cmp-item ins{background:#d9f6df;color:#0d5a22}
+.cmp-view canvas{width:100%;height:auto;border:1px solid var(--border);background:#fff}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:fixed;left:-9999px;top:0;z-index:300;background:#fff;color:#1d3fae;padding:10px 14px;border-radius:0 0 8px 0;font-weight:700}
+.skip:focus{left:0}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+#viewerContainer:focus-visible{outline-offset:-3px}
+body:not(.dark) #toolbar .btn:not(.active):not(.btn-primary) .tlb{color:var(--text)}
+body.dark #toolbar #btnZoomOut .tlb{color:#b91c1c}
 /* v83: links, document properties, attachments */
 .linkLayer{position:absolute;inset:0;z-index:3;pointer-events:none}
 .linkLayer a{position:absolute;pointer-events:auto;border-radius:2px}
@@ -1760,10 +1777,12 @@ const LIBS = {
   mammoth: ['https://cdn.jsdelivr.net/npm/mammoth@1.13.1/mammoth.browser.min.js', 'mammoth'],
   tesseract: ['https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js', 'Tesseract'],
   pdfjs:   [CDN + '/build/pdf.min.js', 'pdfjsLib'],
-  typo:    ['https://cdn.jsdelivr.net/npm/typo-js@2.0.0/typo.js', 'Typo']
+  typo:    ['https://cdn.jsdelivr.net/npm/typo-js@2.0.0/typo.js', 'Typo'],
+  forge:   ['https://cdn.jsdelivr.net/npm/node-forge@1.5.0/dist/forge.min.js', 'forge']
 };
 // SECURITY: each library file must match its fingerprint. When you change a library version, change its line too.
 const SRI = {
+  'https://cdn.jsdelivr.net/npm/node-forge@1.5.0/dist/forge.min.js': 'sha384-eRvYutSuYzPN9VUz7T5nwUoOR/61PyS4Qe/4USXwurqXrbd9sDLE128hVCwRc4F3',
   'https://cdn.jsdelivr.net/npm/typo-js@2.0.0/typo.js': 'sha384-oei3ZvBu6biZOwRSr0GDP0T14e1YvuDcBDxOtoQYLcXeZY5t+aVBhBPTkZALk16s',
   'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js': 'sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e',
   'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js': 'sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI',
@@ -1793,7 +1812,12 @@ const toolModal = $('toolModal'), toolBody = $('toolBody'), toolTitle = $('toolT
 let imgItems = [];
 const baseName = () => safeFileName((S.fileName || 'document').replace(/\.pdf$/i, ''));
 const opt = (v, t) => h('option', { value: v, textContent: t });
-const frow = (label, ctl) => h('div', { className: 'frow' }, h('label', { textContent: label }), ctl);
+let frowId = 0;
+const frow = (label, ctl) => {                       // the label is tied to its field, so screen readers say it
+  const l = h('label', { textContent: label });
+  if (/^(INPUT|SELECT|TEXTAREA)$/.test(ctl.tagName)) { if (!ctl.id) ctl.id = 'fr' + (++frowId); l.htmlFor = ctl.id; }
+  return h('div', { className: 'frow' }, l, ctl);
+};
 
 function releaseImgs() { imgItems.forEach(i => URL.revokeObjectURL(i.url)); imgItems = []; mergeItems = []; orgToken++; ocrRun++; }
 function openTools() { toolModal.hidden = false; toolHome(); }
@@ -1804,7 +1828,7 @@ function backBtn() {
   return b;
 }
 
-const APP_VERSION = 'v83 · 28 Dec 2026';
+const APP_VERSION = 'v86 · 28 Dec 2026';
 function toolHome() {
   releaseImgs();
   toolTitle.textContent = 'Tools & converters';
@@ -1820,6 +1844,8 @@ function toolHome() {
     ['➕', 'Combine files', 'Put PDFs, pictures and text files into one PDF, in the order you want', toolMerge, false, 'merge join combine arrange pdf image text জোড়া একসাথে সাজানো'],
     ['ℹ', 'Document properties', 'Title, author, dates, page size and permissions of the open PDF', toolDocInfo, true, 'properties info metadata details author title size তথ্য বৈশিষ্ট্য'],
     ['📎', 'Attachments', 'Files carried inside the open PDF: see, save or open them', toolAttachments, true, 'attachment attached file embedded সংযুক্ত ফাইল'],
+    ['⚖', 'Compare PDF', 'See what changed between an old and a new PDF: words and how the pages look', toolCompare, false, 'compare difference diff changes version তুলনা পার্থক্য'],
+    ['🔏', 'Digital signature', 'Sign a PDF with a certificate, check signatures, or make your own certificate', toolSignature, false, 'sign signature certificate digital p12 pfx verify validate ডিজিটাল স্বাক্ষর সিগনেচার সই সার্টিফিকেট'],
     ['🔀', 'Organize pages', 'Reorder, rotate, delete or duplicate pages of the open PDF', toolOrganize, true],
     ['✂', 'Extract / split pages', 'Save some pages as a new PDF, or split into parts (ZIP)', toolExtract, true],
     ['🔎', 'OCR (scanned PDF)', 'Read Bengali/English text from scanned pages; makes them searchable', toolOcr, true],
@@ -2874,9 +2900,9 @@ function toolSmart() {
       h('p', { className: 'tool-hint', textContent: 'Check the rows against your original. Tap any box to correct it, then save.' }),
       make('📄 Save as PDF', 'btn-primary btn-block', async d => saveBytes(await soPdf(d), name + '.pdf')),
       make('📖 Open the PDF in the reader', 'btn-block', async d => { const bytes = await soPdf(d); closeTools(); await openData(bytes, name + '.pdf'); }),
-      make('📊 Save as Excel', 'btn-block', async d => saveBlob(await gridsToXlsx([{ name: 'Organized', rows: [d.header, ...d.rows] }], false), name + '.xlsx')),
+      make('📊 Save as Excel', 'btn-block', async d => saveBlob(await soXlsx(d), name + '.xlsx')),
       make('📝 Save as Word', 'btn-block', async d => saveBlob(await soDocx(d), name + '.docx')),
-      make('🧾 Save as CSV', 'btn-block', async d => saveBlob(new Blob(['\ufeff' + [d.header, ...d.rows].map(r => r.map(csvCell).join(',')).join('\r\n')], { type: 'text/csv' }), name + '.csv')));
+      make('🧾 Save as CSV', 'btn-block', async d => saveBlob(new Blob([soCsvText(d)], { type: 'text/csv' }), name + '.csv')));
   };
 
   go.onclick = async () => {
@@ -2988,7 +3014,7 @@ async function docProperties() {
     ['Password / encryption', i.EncryptFilterName ? 'Encrypted' : 'Not encrypted'],
     ['Printing allowed', yn(may('PRINT'))], ['Copying allowed', yn(may('COPY'))], ['Editing allowed', yn(may('MODIFY_CONTENTS'))],
     ['Fillable form', yn(i.IsAcroFormPresent || i.IsXFAPresent)],
-    ['Signature field filled', i.IsSignaturesPresent ? 'Yes (this app does not check whether it is valid)' : 'No'],
+    ['Signature field filled', i.IsSignaturesPresent ? 'Yes (check it in Tools → Digital signature)' : 'No'],
     ['Tagged (for screen readers)', yn(mark && mark.Marked)],
     ['Fast web view', yn(i.IsLinearized)]
   ].map(([k, v]) => [k, v || '—']);
@@ -3049,6 +3075,572 @@ async function toolAttachments() {
     }
     box.after(row);
   });
+}
+
+/* ---------- v84: compare two PDFs ---------- */
+function diffWords(a, b, eq) {                            // a, b: word lists -> [[op, indexInA, indexInB]] with op '=', '-' or '+'
+  const out = [], ka = a.map(eq), kb = b.map(eq);
+  const same = (i, j) => out.push(['=', i, j]), del = i => out.push(['-', i, -1]), ins = j => out.push(['+', -1, j]);
+  (function walk(a0, a1, b0, b1, depth) {
+    while (a0 < a1 && b0 < b1 && ka[a0] === kb[b0]) same(a0++, b0++);
+    let tail = 0; while (a0 < a1 - tail && b0 < b1 - tail && ka[a1 - 1 - tail] === kb[b1 - 1 - tail]) tail++;
+    const ae = a1 - tail, be = b1 - tail, n = ae - a0, m = be - b0;
+    const plain = () => { for (let i = a0; i < ae; i++) del(i); for (let j = b0; j < be; j++) ins(j); };
+    if (!n || !m) plain();
+    else if (n * m <= 4e6) {                              // small block: longest common subsequence
+      const W = m + 1, t = new Uint32Array((n + 1) * W);
+      for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) t[i * W + j] = ka[a0 + i] === kb[b0 + j] ? t[(i + 1) * W + j + 1] + 1 : Math.max(t[(i + 1) * W + j], t[i * W + j + 1]);
+      let i = 0, j = 0;
+      while (i < n && j < m) {
+        if (ka[a0 + i] === kb[b0 + j]) same(a0 + i++, b0 + j++);
+        else if (t[(i + 1) * W + j] >= t[i * W + j + 1]) del(a0 + i++); else ins(b0 + j++);
+      }
+      while (i < n) del(a0 + i++);
+      while (j < m) ins(b0 + j++);
+    } else {                                              // big block: split at words that appear exactly once on both sides
+      const once = (k, s, e) => { const c = new Map(); for (let i = s; i < e; i++) c.set(k[i], c.has(k[i]) ? -1 : i); return c; };
+      const ua = once(ka, a0, ae), ub = once(kb, b0, be), pairs = [];
+      for (let i = a0; i < ae; i++) if (ua.get(ka[i]) === i && ub.get(ka[i]) >= 0) pairs.push([i, ub.get(ka[i])]);
+      const tails = [], prev = [];                        // longest run of pairs that is in order in both files
+      pairs.forEach((p, x) => { let lo = 0, hi = tails.length; while (lo < hi) { const md = (lo + hi) >> 1; if (pairs[tails[md]][1] < p[1]) lo = md + 1; else hi = md; } prev[x] = lo ? tails[lo - 1] : -1; tails[lo] = x; });
+      const chain = []; for (let x = tails.length ? tails[tails.length - 1] : -1; x >= 0; x = prev[x]) chain.push(pairs[x]);
+      chain.reverse();
+      if (!chain.length || depth > 40) plain();
+      else {
+        let pa = a0, pb = b0;
+        chain.forEach(([i, j]) => { walk(pa, i, pb, j, depth + 1); same(i, j); pa = i + 1; pb = j + 1; });
+        walk(pa, ae, pb, be, depth + 1);
+      }
+    }
+    for (let k = 0; k < tail; k++) same(ae + k, be + k);
+  })(0, a.length, 0, b.length, 0);
+  return out;
+}
+function diffHunks(ops, a, b) {                           // group neighbouring changes, with a few words around them
+  const hunks = [];
+  for (let k = 0; k < ops.length; k++) {
+    if (ops[k][0] === '=') continue;
+    let end = k; const removed = [], added = [];
+    while (end < ops.length && (ops[end][0] !== '=' || (end + 1 < ops.length && ops[end + 1][0] !== '='))) {
+      const [op, i, j] = ops[end++];
+      if (op !== '+') removed.push(a[i]);
+      if (op !== '-') added.push(b[j]);
+    }
+    const around = (from, to) => ops.slice(Math.max(0, from), Math.max(0, to)).filter(o => o[2] >= 0).map(o => b[o[2]].w).join(' ');
+    hunks.push({ removed: removed.map(x => x.w).join(' '), added: added.map(x => x.w).join(' '), before: around(k - 6, k), after: around(end, end + 6),
+      pageA: removed.length ? removed[0].page : 0, pageB: added.length ? added[0].page : 0 });
+    k = end - 1;
+  }
+  return hunks;
+}
+async function cmpPicture(doc, n, width) {                // page n drawn on a white canvas of the given width
+  const page = await doc.getPage(n), vp = page.getViewport({ scale: width / page.getViewport({ scale: 1 }).width });
+  const c = h('canvas'); c.width = width; c.height = Math.max(1, Math.round(vp.height));
+  const g = c.getContext('2d', { willReadFrequently: true }); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+  await page.render({ canvasContext: g, viewport: vp }).promise;
+  return c;
+}
+async function cmpPage(docA, docB, n, width) {            // picture of B, faded, with every differing spot in magenta
+  const a = await cmpPicture(docA, n, width), b = await cmpPicture(docB, n, width);
+  const hh = Math.max(a.height, b.height), read = c => { const x = h('canvas'); x.width = width; x.height = hh; const g = x.getContext('2d', { willReadFrequently: true }); g.fillStyle = '#fff'; g.fillRect(0, 0, width, hh); g.drawImage(c, 0, 0); return g.getImageData(0, 0, width, hh); };
+  const da = read(a).data, img = read(b), db = img.data;
+  let count = 0;
+  for (let i = 0; i < db.length; i += 4) {
+    if (Math.abs(da[i] - db[i]) + Math.abs(da[i + 1] - db[i + 1]) + Math.abs(da[i + 2] - db[i + 2]) > 90) { db[i] = 220; db[i + 1] = 0; db[i + 2] = 150; count++; }
+    else { db[i] = 180 + db[i] * 0.29; db[i + 1] = 180 + db[i + 1] * 0.29; db[i + 2] = 180 + db[i + 2] * 0.29; }
+  }
+  const out = h('canvas'); out.width = width; out.height = hh; out.getContext('2d').putImageData(img, 0, 0);
+  return { canvas: out, count, sizeDiffers: Math.abs(a.height - b.height) > 2 };
+}
+let cmpDocs = [];
+function cmpRelease() { cmpDocs.forEach(closePj); cmpDocs = []; }
+async function toolCompare() {
+  toolTitle.textContent = 'Compare PDF';
+  cmpRelease();
+  const input = label => { const i = h('input', { type: 'file', accept: 'application/pdf,.pdf' }); i.setAttribute('aria-label', label); return i; };
+  const fileA = input('Old PDF file'), fileB = input('New PDF file');
+  const src = h('select', {}, ...(S.pdf ? [opt('open', 'The open PDF: ' + (S.fileName || 'document.pdf'))] : []), opt('file', 'A file from this device'));
+  const rowA = frow('Old file', fileA);
+  const sync = () => { rowA.hidden = src.value === 'open'; }; src.onchange = sync;
+  const cs = chk('Ignore capital / small letter differences', false);
+  const go = h('button', { className: 'btn-primary', textContent: '🔍 Compare' }), out = h('div');
+  go.onclick = async () => {
+    const fa = fileA.files[0], fb = fileB.files[0], own = src.value === 'open';
+    if ((!own && !fa) || !fb) { toast('Choose both files first'); return; }
+    if ([fa, fb].some(f => f && f.size > 50 * 1024 * 1024)) { toast('File is too large (max 50 MB)'); return; }
+    out.replaceChildren(); go.disabled = true; showLoading(true, 'Reading…');
+    cmpRelease();
+    try {
+      const open = async bytes => { const d = await openPdfjsBytes(bytes); cmpDocs.push(d); return d; };
+      const A = await open(own ? new Uint8Array(S.rawData.slice(0)) : new Uint8Array(await fa.arrayBuffer()));
+      const B = await open(new Uint8Array(await fb.arrayBuffer()));
+      if (Math.max(A.numPages, B.numPages) > MAX_EXPORT_PAGES) throw new Error('Too many pages (limit ' + MAX_EXPORT_PAGES + ')');
+      const words = async doc => (await soReadLines(doc)).flatMap(l => l.text.split(/\s+/).filter(Boolean).map(w => ({ w, page: l.page })));
+      const a = await words(A), b = await words(B);
+      showLoading(true, 'Comparing the text…');
+      const ops = diffWords(a, b, x => cs.input.checked ? x.w.toLowerCase() : x.w), hunks = diffHunks(ops, a, b);
+      const looks = [], both = Math.min(A.numPages, B.numPages);
+      for (let n = 1; n <= both; n++) {
+        showLoading(true, 'Comparing how page ' + n + ' / ' + both + ' looks…');
+        const r = await cmpPage(A, B, n, 420); if (r.count > 12 || r.sizeDiffers) looks.push(n);
+        r.canvas.width = r.canvas.height = 0;
+      }
+      if (!out.isConnected) return;
+      showResult({ A, B, a, b, ops, hunks, looks, nameA: own ? (S.fileName || 'document.pdf') : fa.name, nameB: fb.name });
+    } catch (e) { console.error(e); toast(isEncryptedError(e) || e.name === 'PasswordException' ? 'A file is password-protected. Unlock it first.' : e.message || 'Could not compare these files'); }
+    finally { showLoading(false); go.disabled = false; }
+  };
+  function showResult(r) {
+    const removed = r.ops.filter(o => o[0] === '-').length, added = r.ops.filter(o => o[0] === '+').length;
+    const lines = ['Old: ' + r.nameA + ' (' + r.A.numPages + ' pages)', 'New: ' + r.nameB + ' (' + r.B.numPages + ' pages)',
+      'Words removed: ' + removed + ', words added: ' + added,
+      'Pages that look different: ' + (r.looks.length ? r.looks.join(', ') : 'none')];
+    if (r.A.numPages !== r.B.numPages) lines.push('The page count is different. Pictures are compared page number by page number.');
+    if (!r.a.length || !r.b.length) lines.push('⚠ One file has no readable text (a scan?), so only the pictures were compared reliably.');
+    const same = !removed && !added && !r.looks.length && r.A.numPages === r.B.numPages;
+    const where = x => (x.pageA ? 'old page ' + x.pageA : '') + (x.pageA && x.pageB ? ' → ' : '') + (x.pageB ? 'new page ' + x.pageB : '');
+    const list = r.hunks.slice(0, 300).map(x => h('div', { className: 'cmp-item' }, h('div', { className: 'cmp-where', textContent: where(x) }),
+      h('div', {}, x.before + ' ', x.removed ? h('del', { textContent: x.removed }) : null, ' ', x.added ? h('ins', { textContent: x.added }) : null, ' ' + x.after)));
+    const save = h('button', { className: 'btn-block', textContent: '🧾 Save the report (.txt)' });
+    save.onclick = () => saveBlob(new Blob(['\ufeff' + [...lines, '', ...r.hunks.map((x, i) => (i + 1) + '. ' + where(x) + (x.removed ? '\r\n   Removed: ' + x.removed : '') + (x.added ? '\r\n   Added: ' + x.added : ''))].join('\r\n')], { type: 'text/plain' }), 'comparison-report.txt');
+    const both = Math.min(r.A.numPages, r.B.numPages), pick = h('select', {}, ...Array.from({ length: both }, (_, i) => opt(String(i + 1), 'Page ' + (i + 1) + (r.looks.includes(i + 1) ? ' — different' : ' — same'))));
+    const view = h('div', { className: 'cmp-view' });
+    let turn = 0;
+    const draw = async () => {
+      const mine = ++turn;
+      try {
+        const res = await cmpPage(r.A, r.B, +pick.value, 900);
+        if (mine !== turn || !view.isConnected) return;
+        res.canvas.setAttribute('role', 'img'); res.canvas.setAttribute('aria-label', 'Page ' + pick.value + ' with the differences marked in pink');
+        view.replaceChildren(res.canvas);
+      } catch (e) { console.warn(e); }
+    };
+    pick.onchange = draw;
+    if (r.looks.length) pick.value = String(r.looks[0]);
+    out.replaceChildren(
+      h('p', { className: 'so-kind', textContent: same ? '✅ No difference found' : '⚠️ The files are different' }),
+      h('p', { className: 'tool-hint cmp-sum', textContent: lines.join('\n') }),
+      ...(r.hunks.length ? [h('p', { className: 'tool-hint', textContent: 'Text changes (struck through = removed, underlined = added):' }), h('div', { className: 'cmp-list' }, ...list)] : []),
+      ...(r.hunks.length > 300 ? [h('p', { className: 'tool-hint', textContent: 'Only the first 300 changes are shown; the saved report has all of them.' })] : []),
+      save, frow('See a page (changes in pink)', pick), view);
+    draw();
+  }
+  toolBody.replaceChildren(backBtn(),
+    h('p', { className: 'tool-hint', textContent: 'Finds what changed between an old and a new PDF: words removed and added, and spots that look different. Everything stays on this device.' }),
+    frow('Old source', src), rowA, frow('New file', fileB), cs.row, go, out);
+  sync();
+}
+
+/* ---------- v85: digital certificate signature (sign and check) ---------- */
+const SIG_ROOM = 16384;                                   // bytes kept free inside the file for the signature
+const latin1 = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return s; };
+const fromLatin1 = s => { const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i) & 255; return u; };
+const joinBytes = parts => { const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0)); let at = 0; for (const p of parts) { out.set(p, at); at += p.length; } return out; };
+
+function findSignatures(u8) {                             // every signature written in the file, read from the raw bytes
+  const s = latin1(u8), found = [], re = /\/ByteRange\s*\[\s*(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s*\]/g;
+  let m;
+  while ((m = re.exec(s))) {
+    const [a, b, c, d] = m.slice(1).map(Number);
+    const sig = { range: [a, b, c, d], ok: a === 0 && b > 0 && c > b && c + d <= u8.length && s[b] === '<' && s[c - 1] === '>' };
+    if (sig.ok) {
+      const hex = s.slice(b + 1, c - 1).replace(/\s+/g, '');
+      if (!/^[0-9a-fA-F]*$/.test(hex) || /^0*$/.test(hex)) sig.ok = false;
+      else sig.der = Uint8Array.from(hex.match(/../g) || [], x => parseInt(x, 16));
+    }
+    const near = s.slice(Math.max(0, m.index - 1500), m.index + 200);
+    sig.sub = ((s.slice(Math.max(0, b - 1500), Math.min(s.length, c + 1500)).match(/\/SubFilter\s*\/([A-Za-z0-9.]+)/) || near.match(/\/SubFilter\s*\/([A-Za-z0-9.]+)/)) || [])[1] || '';
+    found.push(sig);
+  }
+  return found;
+}
+
+/* a very small DER reader: enough for a CMS signature and an X.509 certificate */
+function derRead(u8, at = 0) {
+  const tag = u8[at]; let p = at + 1, len = u8[p++];
+  if (len & 0x80) { let n = len & 0x7f; if (!n || n > 4) throw new Error('unsupported signature encoding'); len = 0; while (n--) len = len * 256 + u8[p++]; }
+  if (p + len > u8.length) throw new Error('signature data is cut off');
+  return { tag, start: at, body: p, end: p + len, u8 };
+}
+const derKids = n => { const list = []; for (let p = n.body; p < n.end;) { const k = derRead(n.u8, p); list.push(k); p = k.end; } return list; };
+const derBytes = n => n.u8.subarray(n.body, n.end);
+const derAll = n => n.u8.subarray(n.start, n.end);
+function derOid(n) {
+  const b = derBytes(n), out = [Math.min(2, Math.floor(b[0] / 40))]; out.push(b[0] - out[0] * 40);
+  let v = 0; for (let i = 1; i < b.length; i++) { v = v * 128 + (b[i] & 127); if (!(b[i] & 128)) { out.push(v); v = 0; } }
+  return out.join('.');
+}
+function derText(n) {
+  const b = derBytes(n);
+  if (n.tag === 0x1e) { let s = ''; for (let i = 0; i + 1 < b.length; i += 2) s += String.fromCharCode(b[i] * 256 + b[i + 1]); return s; }
+  try { return new TextDecoder('utf-8', { fatal: true }).decode(b); } catch { return latin1(b); }
+}
+function derTime(n) {
+  const s = latin1(derBytes(n)), full = n.tag === 0x17 ? (+s.slice(0, 2) < 50 ? '20' : '19') + s : s;
+  return new Date(Date.UTC(+full.slice(0, 4), +full.slice(4, 6) - 1, +full.slice(6, 8), +full.slice(8, 10), +full.slice(10, 12), +full.slice(12, 14) || 0));
+}
+function certInfo(node) {
+  const tbs = derKids(derKids(node)[0]), o = tbs[0].tag === 0xa0 ? 1 : 0;
+  const name = dn => { const out = {}; derKids(dn).forEach(set => derKids(set).forEach(pair => { const [k, v] = derKids(pair); out[derOid(k)] = derText(v); })); return out; };
+  const [from, to] = derKids(tbs[o + 3]).map(derTime), issuer = name(tbs[o + 2]), subject = name(tbs[o + 4]);
+  const who = d => d['2.5.4.3'] || d['2.5.4.10'] || d['1.2.840.113549.1.9.1'] || 'unknown';
+  return { serial: latin1(derBytes(tbs[o])), issuerRaw: latin1(derAll(tbs[o + 2])), name: who(subject), org: subject['2.5.4.10'] || '', email: subject['1.2.840.113549.1.9.1'] || '', issuer: who(issuer),
+    selfSigned: latin1(derAll(tbs[o + 2])) === latin1(derAll(tbs[o + 4])), from, to, spki: derAll(tbs[o + 5]) };
+}
+const SIG_HASH = { '1.3.14.3.2.26': 'SHA-1', '2.16.840.1.101.3.4.2.1': 'SHA-256', '2.16.840.1.101.3.4.2.2': 'SHA-384', '2.16.840.1.101.3.4.2.3': 'SHA-512' };
+async function checkOne(u8, sig) {
+  const r = { state: 'unknown', note: '', covers: false };
+  try {
+    if (!sig.ok) throw new Error('The signature entry is incomplete or damaged');
+    const [, b, c, d] = sig.range;
+    r.covers = c + d === u8.length || /^\s*$/.test(latin1(u8.subarray(c + d)));
+    if (sig.sub && !/^(adbe\.pkcs7\.detached|ETSI\.CAdES\.detached)$/.test(sig.sub)) throw new Error('This kind of signature (' + sig.sub + ') cannot be checked here');
+    const top = derKids(derRead(sig.der)), signed = derKids(derKids(top[1])[0]);
+    const certs = (signed.find(n => n.tag === 0xa0) ? derKids(signed.find(n => n.tag === 0xa0)) : []).filter(n => n.tag === 0x30).map(certInfo);
+    const info = derKids(derKids(signed[signed.length - 1])[0]);
+    const sid = info[1], hash = SIG_HASH[derOid(derKids(info[2])[0])];
+    const cert = sid.tag === 0x30 ? certs.find(x => x.issuerRaw === latin1(derAll(derKids(sid)[0])) && x.serial === latin1(derBytes(derKids(sid)[1]))) : certs[0];
+    if (!cert || !hash) throw new Error('The signer certificate or hash type is missing');
+    r.cert = cert;
+    let i = 3; const attrs = info[i].tag === 0xa0 ? info[i++] : null;
+    const algNode = derKids(info[i++]), alg = derOid(algNode[0]), value = derBytes(info[i]);
+    const data = joinBytes([u8.subarray(0, b), u8.subarray(c, c + d)]);
+    let message = data;
+    if (attrs) {
+      const map = {}; derKids(attrs).forEach(a => { const [k, v] = derKids(a); map[derOid(k)] = derKids(v)[0]; });
+      if (map['1.2.840.113549.1.9.5']) r.when = derTime(map['1.2.840.113549.1.9.5']);
+      const want = map['1.2.840.113549.1.9.4'], got = new Uint8Array(await crypto.subtle.digest(hash, data));
+      if (!want || latin1(derBytes(want)) !== latin1(got)) { r.state = 'changed'; return r; }
+      message = derAll(attrs).slice(); message[0] = 0x31;              // the signature is made over the attributes as a SET
+    }
+    let params, verify, sigBytes = value;
+    if (alg === '1.2.840.113549.1.1.10') { params = { name: 'RSA-PSS', hash }; const extra = algNode[1] ? derKids(algNode[1]).find(n => n.tag === 0xa2) : null;   // the salt length is written in the signature
+      verify = { name: 'RSA-PSS', saltLength: extra ? derBytes(derKids(extra)[0]).reduce((x, v) => x * 256 + v, 0) : 20 }; }
+    else if (alg.startsWith('1.2.840.113549.1.1.')) { params = { name: 'RSASSA-PKCS1-v1_5', hash }; verify = params; }
+    else if (alg.startsWith('1.2.840.10045.')) {
+      const curve = derOid(derKids(derKids(derRead(cert.spki))[0])[1]);
+      const [named, size] = { '1.2.840.10045.3.1.7': ['P-256', 32], '1.3.132.0.34': ['P-384', 48], '1.3.132.0.35': ['P-521', 66] }[curve] || [];
+      if (!named) throw new Error('This elliptic curve cannot be checked here');
+      params = { name: 'ECDSA', namedCurve: named }; verify = { name: 'ECDSA', hash };
+      const fix = n => { let x = derBytes(n); while (x.length > size && x[0] === 0) x = x.subarray(1); const out = new Uint8Array(size); out.set(x, size - x.length); return out; };
+      sigBytes = joinBytes(derKids(derRead(value)).map(fix));
+    } else throw new Error('This signature method cannot be checked here');
+    const key = await crypto.subtle.importKey('spki', cert.spki.slice(), params, false, ['verify']);
+    r.state = await crypto.subtle.verify(verify, key, sigBytes, message) ? 'intact' : 'changed';
+  } catch (e) { r.note = e.message || 'Could not read this signature'; }
+  return r;
+}
+
+/* signing: the new parts are added after the end of the file, so earlier signatures stay as they were */
+async function signPdfBytes(original, key, certs, o) {
+  const P = PDFLib, { PDFName, PDFDict, PDFArray, PDFRef, PDFNumber, PDFHexString } = P;
+  const load = async bytes => {
+    try { return await P.PDFDocument.load(bytes, { updateMetadata: false }); }
+    catch (e) { if (/encrypted/i.test(e.message)) throw new Error('This PDF is protected. Unlock it first (Tools → Unlock).'); throw e; }
+  };
+  const startOf = bytes => {
+    const tail = latin1(bytes.subarray(Math.max(0, bytes.length - 4096))), m = [...tail.matchAll(/startxref\s+(\d+)/g)].pop();
+    if (!m) return null;
+    const at = +m[1], head = latin1(bytes.subarray(at, at + 40));
+    return /^\s*xref/.test(head) ? { at, stream: false } : /^\s*\d+\s+\d+\s+obj/.test(head) ? { at, stream: true } : null;
+  };
+  let base = original, xref = startOf(base);
+  if (!xref) {                                            // a damaged index: tidy the file first (only safe when nothing is signed yet)
+    if (findSignatures(base).length) throw new Error('This signed PDF has a damaged index, so another signature cannot be added safely.');
+    base = await (await load(base)).save({ useObjectStreams: false }); xref = startOf(base);
+  }
+  const doc = await load(base), ctx = doc.context;
+  const tailText = latin1(base.subarray(xref.at)), size = +((tailText.match(/\/Size\s+(\d+)/) || [])[1] || 0);
+  ctx.largestObjectNumber = Math.max(ctx.largestObjectNumber, size - 1);
+  const first = ctx.largestObjectNumber + 1, changed = new Map();
+  const touch = (ref, obj) => changed.set(ref, obj);
+  const root = ctx.trailerInfo.Root, catalog = ctx.lookup(root);
+  const page = doc.getPages()[o.page - 1], pageRef = page.ref;
+  const sigRef = ctx.nextRef(), widgetRef = ctx.nextRef();
+
+  let rect = [0, 0, 0, 0], ap = null;
+  if (o.visible) {
+    const box = page.getCropBox(), rot = ((page.getRotation().angle % 360) + 360) % 360;
+    const vw = rot % 180 ? box.height : box.width, vh = rot % 180 ? box.width : box.height;
+    const w = Math.min(220, vw - 20), hh = Math.min(70, vh - 20), m = 24;
+    const vx = /left/.test(o.corner) ? m : vw - w - m, vy = /top/.test(o.corner) ? m : vh - hh - m;   // as seen on screen, from the top left
+    const toPdf = (x, y) => rot === 90 ? [box.x + y, box.y + x] : rot === 180 ? [box.x + box.width - x, box.y + y] : rot === 270 ? [box.x + box.width - y, box.y + box.height - x] : [box.x + x, box.y + box.height - y];
+    const p1 = toPdf(vx, vy), p2 = toPdf(vx + w, vy + hh);
+    rect = [Math.min(p1[0], p2[0]), Math.min(p1[1], p2[1]), Math.max(p1[0], p2[0]), Math.max(p1[1], p2[1])];
+    const c = h('canvas'); c.width = w * 3; c.height = hh * 3;
+    const g = c.getContext('2d'); g.scale(3, 3); g.fillStyle = '#fff'; g.fillRect(0, 0, w, hh); g.strokeStyle = '#1d3fae'; g.lineWidth = 1.2; g.strokeRect(1, 1, w - 2, hh - 2);
+    g.fillStyle = '#111';
+    const line = (t, y, font) => { g.font = font; g.fillText(t, 8, y, w - 16); };
+    line('Digitally signed by', 15, '9px sans-serif'); line(o.name, 31, 'bold 13px sans-serif'); line(o.date.toLocaleString(), 44, '9px sans-serif');
+    if (o.reason) line('Reason: ' + o.reason, 56, '9px sans-serif');
+    if (o.location) line('Place: ' + o.location, 66, '9px sans-serif');
+    const img = await doc.embedPng(c.toDataURL('image/png')); await img.embed();
+    const W = rect[2] - rect[0], H = rect[3] - rect[1];
+    const matrix = rot === 90 ? [0, H / w, -W / hh, 0, W, 0] : rot === 180 ? [-W / w, 0, 0, -H / hh, W, H] : rot === 270 ? [0, -H / w, W / hh, 0, 0, H] : [W / w, 0, 0, H / hh, 0, 0];
+    const content = 'q ' + matrix.map(n => +n.toFixed(5)).join(' ') + ' cm q ' + w + ' 0 0 ' + hh + ' 0 0 cm /Im Do Q Q';
+    ap = ctx.register(ctx.stream(content, { Type: 'XObject', Subtype: 'Form', BBox: [0, 0, W, H], Resources: { XObject: { Im: img.ref } } }));
+  }
+
+  // the form: add our field to what is there
+  let form = catalog.get(PDFName.of('AcroForm')), formRef = form instanceof PDFRef ? form : null;
+  form = form ? ctx.lookup(form, PDFDict) : ctx.obj({});
+  if (!formRef) { catalog.set(PDFName.of('AcroForm'), form); touch(root, catalog); }
+  let fields = form.get(PDFName.of('Fields')), fieldsRef = fields instanceof PDFRef ? fields : null;
+  fields = fields ? ctx.lookup(fields, PDFArray) : ctx.obj([]);
+  if (!fieldsRef) form.set(PDFName.of('Fields'), fields);
+  const names = new Set(); for (let i = 0; i < fields.size(); i++) { const f = fields.lookup(i); const t = f && f.get && f.lookup(PDFName.of('T')); if (t && t.decodeText) names.add(t.decodeText()); }
+  let n = 1; while (names.has('Signature' + n)) n++;
+  fields.push(widgetRef); form.set(PDFName.of('SigFlags'), PDFNumber.of(3));
+  if (fieldsRef) touch(fieldsRef, fields);
+  if (formRef) touch(formRef, form); else touch(root, catalog);
+
+  const node = page.node;
+  let annots = node.get(PDFName.of('Annots')), annotsRef = annots instanceof PDFRef ? annots : null;
+  annots = annots ? ctx.lookup(annots, PDFArray) : ctx.obj([]);
+  annots.push(widgetRef);
+  if (annotsRef) touch(annotsRef, annots); else { node.set(PDFName.of('Annots'), annots); touch(pageRef, node); }
+  const widget = ctx.obj({ Type: 'Annot', Subtype: 'Widget', FT: 'Sig', Rect: rect, F: 132, V: sigRef, P: pageRef });
+  widget.set(PDFName.of('T'), P.PDFString.of('Signature' + n));
+  if (ap) widget.set(PDFName.of('AP'), ctx.obj({ N: ap }));
+  ctx.assign(widgetRef, widget);
+  for (const [ref, obj] of ctx.enumerateIndirectObjects()) if (ref.objectNumber >= first && ref !== sigRef) touch(ref, obj);
+
+  // write the added part
+  const enc = t => fromLatin1(t), hex = t => PDFHexString.fromText(t).toString();
+  const d = o.date, two = x => String(x).padStart(2, '0');
+  const stamp = 'D:' + d.getUTCFullYear() + two(d.getUTCMonth() + 1) + two(d.getUTCDate()) + two(d.getUTCHours()) + two(d.getUTCMinutes()) + two(d.getUTCSeconds()) + 'Z';
+  const blank = '********** ********** **********';
+  const sigText = '<< /Type /Sig /Filter /Adobe.PPKLite /SubFilter /adbe.pkcs7.detached /ByteRange [0 ' + blank + '] /Contents <' + '0'.repeat(SIG_ROOM * 2) + '> /M (' + stamp + ') /Name ' + hex(o.name) +
+    (o.reason ? ' /Reason ' + hex(o.reason) : '') + (o.location ? ' /Location ' + hex(o.location) : '') + ' >>';
+  const parts = [base, enc('\n')]; let at = base.length + 1;
+  const offsets = [];
+  const put = (ref, body) => {
+    offsets.push([ref.objectNumber, ref.generationNumber, at]);
+    for (const p of [enc(ref.objectNumber + ' ' + ref.generationNumber + ' obj\n'), body, enc('\nendobj\n')]) { parts.push(p); at += p.length; }
+  };
+  put(sigRef, enc(sigText));
+  const sigIndex = 3;                                     // where the signature body sits in parts
+  for (const [ref, obj] of changed) { const b = new Uint8Array(obj.sizeInBytes()); obj.copyBytesInto(b, 0); put(ref, b); }
+  const info = ctx.trailerInfo.Info, id = ctx.trailerInfo.ID, xrefAt = at;
+  let total = Math.max(size, ctx.largestObjectNumber + 1);
+  let xrefRef = null;
+  if (xref.stream) { xrefRef = ctx.nextRef(); total = xrefRef.objectNumber + 1; offsets.push([xrefRef.objectNumber, 0, xrefAt]); }
+  offsets.sort((a, b) => a[0] - b[0]);
+  const runs = []; offsets.forEach(e => { const r = runs[runs.length - 1]; if (r && r[r.length - 1][0] === e[0] - 1) r.push(e); else runs.push([e]); });
+  const trailer = '/Size ' + total + ' /Root ' + root.toString() + (info ? ' /Info ' + info.toString() : '') + (id ? ' /ID ' + id.toString() : '') + ' /Prev ' + xref.at;
+  if (xref.stream) {
+    const rows = new Uint8Array(offsets.length * 7); let p = 0;
+    offsets.forEach(([, gen, off]) => { rows[p++] = 1; for (let s = 24; s >= 0; s -= 8) rows[p++] = (off / 2 ** s) & 255; rows[p++] = gen >> 8; rows[p++] = gen & 255; });
+    parts.push(enc(xrefRef.objectNumber + ' 0 obj\n<< /Type /XRef /W [1 4 2] /Index [' + runs.map(r => r[0][0] + ' ' + r.length).join(' ') + '] ' + trailer + ' /Length ' + rows.length + ' >>\nstream\n'), rows, enc('\nendstream\nendobj\n'));
+  } else {
+    parts.push(enc('xref\n' + runs.map(r => r[0][0] + ' ' + r.length + '\n' + r.map(([, gen, off]) => String(off).padStart(10, '0') + ' ' + String(gen).padStart(5, '0') + ' n \n').join('')).join('') + 'trailer\n<< ' + trailer + ' >>\n'));
+  }
+  parts.push(enc('startxref\n' + xrefAt + '\n%%EOF\n'));
+  const out = joinBytes(parts);
+
+  // fill in the byte range, then sign everything except the gap
+  const sigStart = parts.slice(0, sigIndex).reduce((x, p) => x + p.length, 0);
+  const b = sigStart + sigText.indexOf('/Contents <') + '/Contents '.length, c = b + SIG_ROOM * 2 + 2;
+  const range = [b, c, out.length - c].map(v => String(v).padEnd(10, ' ')).join(' ');
+  out.set(enc(range), sigStart + sigText.indexOf(blank));
+  const f = window.forge, p7 = f.pkcs7.createSignedData();
+  p7.content = f.util.createBuffer(latin1(joinBytes([out.subarray(0, b), out.subarray(c)])));
+  certs.forEach(x => p7.addCertificate(x));
+  p7.addSigner({ key, certificate: certs[0], digestAlgorithm: f.pki.oids.sha256, authenticatedAttributes: [
+    { type: f.pki.oids.contentType, value: f.pki.oids.data }, { type: f.pki.oids.messageDigest }, { type: f.pki.oids.signingTime, value: o.date }] });
+  p7.sign({ detached: true });
+  const der = f.asn1.toDer(p7.toAsn1()).getBytes();
+  if (der.length > SIG_ROOM) throw new Error('This certificate chain is too large to put in the file');
+  let h16 = ''; for (let i = 0; i < der.length; i++) h16 += der.charCodeAt(i).toString(16).padStart(2, '0');
+  out.set(enc(h16), b + 1);
+  return out;
+}
+
+function readP12(bytes, password) {                       // -> { key, certs (signer first), name }
+  const f = window.forge;
+  let p12;
+  try { p12 = f.pkcs12.pkcs12FromAsn1(f.asn1.fromDer(f.util.createBuffer(latin1(bytes))), false, password); }
+  catch (e) { throw new Error(/mac|password|decrypt/i.test(e.message) ? 'Wrong certificate password' : 'This is not a readable .p12 / .pfx certificate file'); }
+  const bags = type => p12.getBags({ bagType: type })[type] || [];
+  const keys = [...bags(f.pki.oids.pkcs8ShroudedKeyBag), ...bags(f.pki.oids.keyBag)];
+  const key = keys.length && keys[0].key;
+  if (!key) throw new Error('No usable private key in this file (only RSA keys are supported for signing)');
+  const certs = bags(f.pki.oids.certBag).map(x => x.cert).filter(Boolean);
+  const mine = certs.find(x => x.publicKey && x.publicKey.n && x.publicKey.n.equals(key.n));
+  if (!mine) throw new Error('The certificate for this key is missing (only RSA is supported for signing)');
+  certs.forEach(x => [x.subject, x.issuer].forEach(dn => dn.attributes.forEach(at => {   // forge hands back raw UTF-8 bytes: decode, or names get encoded twice
+    if (at.valueTagClass === f.asn1.Type.UTF8) { try { at.value = f.util.decodeUtf8(at.value); } catch { /* already text */ } }
+  })));
+  const cn = mine.subject.getField('CN'), name = cn ? cn.value : 'Signer';
+  return { key, certs: [mine, ...certs.filter(x => x !== mine)], name, expires: mine.validity.notAfter, starts: mine.validity.notBefore };
+}
+async function makeSelfSigned(name, org, email, password, years) {
+  const f = window.forge;
+  const pair = await crypto.subtle.generateKey({ name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['sign', 'verify']);
+  const key = f.pki.privateKeyFromAsn1(f.asn1.fromDer(latin1(new Uint8Array(await crypto.subtle.exportKey('pkcs8', pair.privateKey)))));
+  const cert = f.pki.createCertificate();
+  cert.publicKey = f.pki.setRsaPublicKey(key.n, key.e);
+  const serial = crypto.getRandomValues(new Uint8Array(12)); serial[0] &= 0x7f; serial[0] |= 1;
+  cert.serialNumber = Array.from(serial, x => x.toString(16).padStart(2, '0')).join('');
+  cert.validity.notBefore = new Date(Date.now() - 3600e3);
+  cert.validity.notAfter = new Date(); cert.validity.notAfter.setFullYear(cert.validity.notAfter.getFullYear() + years);
+  const utf = (oid, value) => ({ type: oid, value, valueTagClass: f.asn1.Type.UTF8 });
+  const attrs = [utf(f.pki.oids.commonName, name), ...(org ? [utf(f.pki.oids.organizationName, org)] : []), ...(email ? [{ type: f.pki.oids.emailAddress, value: email, valueTagClass: f.asn1.Type.IA5STRING }] : [])];
+  cert.setSubject(attrs); cert.setIssuer(attrs);
+  cert.setExtensions([{ name: 'basicConstraints', cA: false }, { name: 'keyUsage', digitalSignature: true, nonRepudiation: true, critical: true }]);
+  cert.sign(key, f.md.sha256.create());
+  const der = f.asn1.toDer(f.pkcs12.toPkcs12Asn1(key, [cert], password, { algorithm: 'aes256', friendlyName: 'signature' })).getBytes();
+  return fromLatin1(der);
+}
+
+async function toolSignature() {
+  toolTitle.textContent = 'Digital signature';
+  const pane = h('div');
+  const tab = (label, fn) => { const b = h('button', { className: 'btn', textContent: label }); b.onclick = () => { [...tabsRow.children].forEach(x => x.setAttribute('aria-pressed', String(x === b))); tabsRow.querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b)); pane.replaceChildren(); fn(); }; return b; };
+  const hint = t => h('p', { className: 'tool-hint', textContent: t });
+  const field = (label, type, extra) => { const i = h('input', Object.assign({ type: type || 'text', autocomplete: type === 'password' ? 'new-password' : 'off' }, extra)); return { i, row: frow(label, i) }; };
+
+  const signPane = () => {
+    if (!S.pdf) { pane.append(hint('Open the PDF you want to sign first.')); return; }
+    const file = h('input', { type: 'file', accept: '.p12,.pfx,application/x-pkcs12' });
+    const pass = field('Certificate password', 'password'), reason = field('Reason (optional)'), place = field('Place (optional)');
+    const vis = chk('Show a signature box on the page', true);
+    const page = field('Page', 'number', { min: 1, max: S.numPages, value: S.current });
+    const corner = h('select', {}, opt('bottom-right', 'Bottom right'), opt('bottom-left', 'Bottom left'), opt('top-right', 'Top right'), opt('top-left', 'Top left'));
+    const cornerRow = frow('Position', corner);
+    vis.input.onchange = () => { page.row.hidden = cornerRow.hidden = !vis.input.checked; };
+    const go = h('button', { className: 'btn-primary', textContent: '🔏 Sign and save' });
+    go.onclick = async () => {
+      const f = file.files[0];
+      if (!f) { toast('Choose your certificate file'); return; }
+      if (f.size > 1024 * 1024) { toast('That certificate file is too large'); return; }
+      if (S.rawData.byteLength > 30 * 1024 * 1024) { toast('PDF is too large to sign here (max 30 MB)'); return; }
+      go.disabled = true; showLoading(true, 'Signing…');
+      try {
+        await loadLib('pdflib'); await loadLib('forge');
+        const id = readP12(new Uint8Array(await f.arrayBuffer()), pass.i.value), now = new Date();
+        if ((now > id.expires || now < id.starts) && !confirm('This certificate is not valid today (' + id.expires.toLocaleDateString() + '). Sign anyway?')) return;
+        const out = await signPdfBytes(new Uint8Array(S.rawData.slice(0)), id.key, id.certs, { page: clamp(Math.round(+page.i.value) || 1, 1, S.numPages), corner: corner.value, visible: vis.input.checked, name: id.name, reason: reason.i.value.trim().slice(0, 80), location: place.i.value.trim().slice(0, 80), date: now });
+        const check = await checkOne(out, findSignatures(out).pop());
+        if (check.state !== 'intact') throw new Error('The new signature did not pass its own check, so nothing was saved');
+        pass.i.value = '';
+        saveBytes(out, baseName() + '-signed.pdf');
+      } catch (e) { console.error(e); toast(e.message || 'Could not sign this PDF'); }
+      finally { go.disabled = false; showLoading(false); }
+    };
+    pane.append(hint('Signs the open PDF file as it was opened. Highlights, drawings and form entries you have not saved into the file are not included: save them first, open that copy, then sign.'),
+      frow('Certificate (.p12 / .pfx)', file), pass.row, reason.row, place.row, vis.row, page.row, cornerRow, go);
+  };
+
+  const checkPane = () => {
+    const out = h('div');
+    const run = async (bytes, label) => {
+      out.replaceChildren(hint('Checking…'));
+      const sigs = findSignatures(bytes);
+      if (!sigs.length) { out.replaceChildren(h('p', { className: 'so-kind', textContent: 'No digital signature found in ' + label })); return; }
+      const cards = [];
+      for (let i = 0; i < sigs.length; i++) {
+        const r = await checkOne(bytes, sigs[i]), c = r.cert;
+        const title = r.state === 'intact' ? (r.covers ? '✅ Not changed since this signature' : '⚠️ The signed part is unchanged, but something was added after signing' + (i < sigs.length - 1 ? ' (a later signature is one of those additions)' : '')) : r.state === 'changed' ? '❌ The signed content does not match: changed or damaged' : '⚠️ Could not check: ' + r.note;
+        const lines = c ? ['Signer (as written in the certificate): ' + c.name + (c.org ? ', ' + c.org : '') + (c.email ? ' <' + c.email + '>' : ''),
+          'Certificate issued by: ' + c.issuer + (c.selfSigned ? ' (self-signed: made by the signer, nobody else vouches for it)' : ''),
+          'Signed on (signer’s own clock): ' + (r.when ? r.when.toLocaleString() : 'not stated'),
+          'Certificate valid: ' + c.from.toLocaleDateString() + ' to ' + c.to.toLocaleDateString() + (r.when && (r.when < c.from || r.when > c.to) ? ' ⚠ NOT valid at the signing time' : '')] : [];
+        cards.push(h('div', { className: 'sig-card' }, h('p', { className: 'so-kind', textContent: 'Signature ' + (i + 1) + ': ' + title }), h('p', { className: 'tool-hint cmp-sum', textContent: lines.join('\n') })));
+      }
+      out.replaceChildren(...cards, hint('This checks only whether the content changed. It does NOT check that the signer is really who the certificate says, or whether the certificate was cancelled. For an official decision use Adobe Acrobat or the issuing authority.'));
+    };
+    const file = h('input', { type: 'file', accept: 'application/pdf,.pdf' });
+    file.onchange = async () => { const f = file.files[0]; if (!f) return; if (f.size > 50 * 1024 * 1024) { toast('File is too large (max 50 MB)'); return; } run(new Uint8Array(await f.arrayBuffer()), 'this file'); };
+    if (S.pdf) { const b = h('button', { className: 'btn-primary', textContent: '🔍 Check the open PDF' }); b.onclick = () => run(new Uint8Array(S.rawData.slice(0)), 'the open PDF'); pane.append(b); }
+    pane.append(frow(S.pdf ? 'Or check a file' : 'PDF file', file), out);
+  };
+
+  const makePane = () => {
+    const name = field('Your full name'), org = field('Organization (optional)'), mail = field('Email (optional)', 'email'), p1 = field('New password (8+ characters)', 'password'), p2 = field('Password again', 'password');
+    const go = h('button', { className: 'btn-primary', textContent: '🪪 Make my certificate' });
+    go.onclick = async () => {
+      const n = name.i.value.trim().slice(0, 64), m = mail.i.value.trim();
+      if (!n) { toast('Write your name'); return; }
+      if (m && !/^[\x21-\x7e]+@[\x21-\x7e]+$/.test(m)) { toast('Check the email address'); return; }
+      if (p1.i.value.length < 8) { toast('Password needs at least 8 characters'); return; }
+      if (p1.i.value !== p2.i.value) { toast('The two passwords are different'); return; }
+      go.disabled = true; showLoading(true, 'Making your key…');
+      try {
+        await loadLib('forge');
+        const bytes = await makeSelfSigned(n, org.i.value.trim().slice(0, 64), m.slice(0, 120), p1.i.value, 3);
+        p1.i.value = p2.i.value = '';
+        saveBlob(new Blob([bytes], { type: 'application/x-pkcs12' }), safeFileName(n.replace(/\s+/g, '-') + '-signature.p12'));
+      } catch (e) { console.error(e); toast(e.message || 'Could not make the certificate'); }
+      finally { go.disabled = false; showLoading(false); }
+    };
+    pane.append(hint('Makes a self-signed certificate on this device, valid 3 years. It shows that a file was not changed, but others cannot confirm who you are. For official or legal signing, get a certificate from a licensed certifying authority and use that file instead. Keep the file and its password private: nobody can recover the password.'),
+      name.row, org.row, mail.row, p1.row, p2.row, go);
+  };
+
+  const tabsRow = h('div', { className: 'chipRow' }, tab('🔏 Sign', signPane), tab('🔍 Check', checkPane), tab('🪪 Make certificate', makePane));
+  toolBody.replaceChildren(backBtn(), tabsRow, pane);
+  tabsRow.children[S.pdf && findSignatures(new Uint8Array(S.rawData.slice(0))).length ? 1 : 0].click();
+}
+
+/* ---------- v86: Smart Organize to Excel and CSV ---------- */
+async function soXlsx(d) {                                // a finished-looking sheet: title, coloured header, borders, wrapped cells
+  await loadLib('jszip');
+  const x = s => String(s).replace(/[^\t\n\r\u0020-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/gu, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const cols = d.header.length, last = colName(cols - 1);
+  const widths = d.header.map((t, i) => {                  // as wide as the longest line, within sensible limits
+    const longest = Math.max(String(t).length + 4, ...d.rows.map(r => Math.max(...String(r[i] || '').split('\n').map(l => l.length))));
+    return Math.min(46, Math.max(10, Math.ceil(longest * 1.1) + 2));
+  });
+  const cell = (c, r, v, s) => '<c r="' + colName(c) + r + '" s="' + s + '" t="inlineStr"><is><t xml:space="preserve">' + x(v) + '</t></is></c>';
+  const row = (r, ht, inner) => '<row r="' + r + '" ht="' + ht + '" customHeight="1">' + inner + '</row>';
+  const blank = (r, s) => Array.from({ length: cols - 1 }, (_, i) => '<c r="' + colName(i + 1) + r + '" s="' + s + '"/>').join('');
+  let body = row(1, 26, cell(0, 1, String(d.title || '').toUpperCase(), 1) + blank(1, 1)) + row(2, 18, cell(0, 2, d.sub || '', 2) + blank(2, 2));
+  body += row(3, 22, d.header.map((t, i) => cell(i, 3, t, 3)).join(''));
+  d.rows.forEach((values, k) => {
+    const r = k + 4, lines = Math.max(1, ...widths.map((w, i) => String(values[i] || '').split('\n').reduce((n, l) => n + Math.max(1, Math.ceil(l.length * 1.1 / (w - 1))), 0)));
+    body += row(r, Math.min(400, lines * 15 + 5), widths.map((_, i) => cell(i, r, values[i] || '—', k % 2 ? 5 : 4)).join(''));
+  });
+  const end = d.rows.length + 3, sheetName = 'Organized';
+  const head = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', ns = 'http://schemas.openxmlformats.org/', main = ns + 'spreadsheetml/2006/main', rel = ns + 'officeDocument/2006/relationships';
+  const fill = rgb => '<fill><patternFill patternType="solid"><fgColor rgb="' + rgb + '"/><bgColor indexed="64"/></patternFill></fill>';
+  const edge = n => '<' + n + ' style="thin"><color rgb="FFB8C4D6"/></' + n + '>';
+  const font = (size, rgb, bold) => '<font>' + (bold ? '<b/>' : '') + '<sz val="' + size + '"/><color rgb="' + rgb + '"/><name val="Calibri"/><family val="2"/></font>';
+  const xf = (f, fl, b, al) => '<xf numFmtId="49" fontId="' + f + '" fillId="' + fl + '" borderId="' + b + '" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment ' + al + '/></xf>';
+  const styles = head + '<styleSheet xmlns="' + main + '">' +
+    '<fonts count="5">' + font(11, 'FF1A1A1E') + font(16, 'FF17334F', true) + font(10, 'FF6B7280') + font(11, 'FFFFFFFF', true) + font(11, 'FF1A1A1E') + '</fonts>' +
+    '<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>' + fill('FF17334F') + fill('FFF1F5FA') + '</fills>' +
+    '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border>' + edge('left') + edge('right') + edge('top') + edge('bottom') + '<diagonal/></border></borders>' +
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="6">' +
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+    xf(1, 0, 0, 'horizontal="center" vertical="center"') + xf(2, 0, 0, 'horizontal="center" vertical="center"') +
+    xf(3, 2, 1, 'vertical="center" wrapText="1"') + xf(4, 0, 1, 'vertical="top" wrapText="1"') + xf(4, 3, 1, 'vertical="top" wrapText="1"') +
+    '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  const sheet = head + '<worksheet xmlns="' + main + '"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:' + last + end + '"/>' +
+    '<sheetViews><sheetView workbookViewId="0"><pane ySplit="3" topLeftCell="A4" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A4" sqref="A4"/></sheetView></sheetViews>' +
+    '<sheetFormatPr defaultRowHeight="15"/><cols>' + widths.map((w, i) => '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>').join('') + '</cols>' +
+    '<sheetData>' + body + '</sheetData><autoFilter ref="A3:' + last + end + '"/>' +
+    (cols > 1 ? '<mergeCells count="2"><mergeCell ref="A1:' + last + '1"/><mergeCell ref="A2:' + last + '2"/></mergeCells>' : '') +
+    '<pageMargins left="0.3" right="0.3" top="0.4" bottom="0.4" header="0.2" footer="0.2"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>';
+  const zip = new JSZip();
+  zip.file('[Content_Types].xml', head + '<Types xmlns="' + ns + 'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>');
+  zip.file('_rels/.rels', head + '<Relationships xmlns="' + ns + 'package/2006/relationships"><Relationship Id="rId1" Type="' + rel + '/officeDocument" Target="xl/workbook.xml"/></Relationships>');
+  zip.file('xl/workbook.xml', head + '<workbook xmlns="' + main + '" xmlns:r="' + rel + '"><sheets><sheet name="' + sheetName + '" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">' + sheetName + '!$A$3:$' + last + '$' + end + '</definedName><definedName name="_xlnm.Print_Titles" localSheetId="0">' + sheetName + '!$3:$3</definedName></definedNames></workbook>');
+  zip.file('xl/_rels/workbook.xml.rels', head + '<Relationships xmlns="' + ns + 'package/2006/relationships"><Relationship Id="rId1" Type="' + rel + '/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="' + rel + '/styles" Target="styles.xml"/></Relationships>');
+  zip.file('xl/styles.xml', styles);
+  zip.file('xl/worksheets/sheet1.xml', sheet);
+  return zip.generateAsync({ type: 'blob', compression: 'DEFLATE', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+}
+function soCsvText(d) {                                   // one line for each row; several numbers or addresses are joined with " / "
+  const value = v => {
+    const items = String(v || '').split('\n').map(s => s.trim()).filter(Boolean).map(s => {
+      const intl = /^\+(880|88|\d{1,3}?)[\s-]*(\d[\d\s-]{5,})$/.exec(s);
+      if (intl) return '(+' + intl[1] + ') ' + intl[2];    // a leading + would be run as a formula by Excel
+      return /^0\d{10}$/.test(s) ? s.slice(0, 5) + '-' + s.slice(5) : s;   // or Excel drops the first 0
+    });
+    return items.join(' / ');
+  };
+  return '\ufeff' + [d.header, ...d.rows].map(r => d.header.map((_, i) => csvCell(value(r[i]))).join(',')).join('\r\n') + '\r\n';
 }
 
 /* ---------- Images -> PDF ---------- */
@@ -5623,7 +6215,9 @@ function loadGsi() {
   });
 }
 /* ---------- line icons (toolbar and tool tiles) ---------- */
-const ICONS = {info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>',
+const ICONS = {cert: '<path d="M12 3l8 3v5c0 5-3.400 8.400-8 10-4.600-1.600-8-5-8-10V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/>',
+  compare: '<rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/><path d="M5 9h3M5 13h3M16 9h3M16 15h3"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>',
   clip: '<path d="M20 11l-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.700 4.700L9.800 16.600a1.700 1.700 0 0 1-2.400-2.400L15 6.600"/>',
   smart: '<rect x="3" y="5" width="14" height="15" rx="2"/><path d="M3 10h14M3 15h14M9 10v10M19 2v5M16.5 4.5h5"/>',
   std: '<path d="M14 3H6v18h12V7zM14 3v4h4"/><path d="M9 14l2 2 4-4"/>',
@@ -5696,7 +6290,7 @@ function icon(name) {
   svg.innerHTML = ICONS[name];
   return svg;
 }
-const TOOL_ICONS = {'Document properties': 'info', 'Attachments': 'clip', 'Smart Organize': 'smart', 'PDF/A, PDF/X, PDF/E': 'std', 'Spelling check': 'spell', 'Resize image': 'resize',
+const TOOL_ICONS = {'Digital signature': 'cert', 'Compare PDF': 'compare', 'Document properties': 'info', 'Attachments': 'clip', 'Smart Organize': 'smart', 'PDF/A, PDF/X, PDF/E': 'std', 'Spelling check': 'spell', 'Resize image': 'resize',
   'Help / manual': 't_help',
   'Check for update': 't_refresh',
   'Recent files': 't_pages',
@@ -10455,8 +11049,8 @@ const HELP_DOC = [
     bn: ['পেজ: জোড়া, সাজানো, ভাগ, ছাঁটা', ['Combine files: ফাইল যোগ করো, ক্রম ঠিক করো, জোড়া লাগাও।', 'Organize pages: পেজ সাজানো, ঘোরানো, মোছা বা কপি করা। পেজ-তালিকা থেকে একটা পেজ অন্য জায়গায়ও সরানো যায়।', 'Extract / split: বাছাই করা পেজ নতুন PDF হিসেবে রাখো, বা ভাগ করে ZIP নাও।', 'Crop pages: সাদা কিনারা নিজে নিজে, মার্জিন দিয়ে বা বক্স টেনে কাটো।', 'Page numbers: 1 2 3, a b c, I II III বা ১ ২ ৩। জায়গা বেছে “Preview and adjust” চাপলে আসল পেজে নম্বর দেখা যায়; টেনে (বা তীর বোতামে) সরিয়ে তারপর সেভ করো।', 'Watermark ও Stamps: পেজের উপর লেখা বসাও।']] },
   { ic: '✏️', en: ['Edit PDF and Create PDF', ['Edit PDF: change existing text, add text or pictures. Edited pages become pictures, so old words cannot be found or copied.', 'Create PDF: a blank, lined or grid page, or type your own text (Bengali works).', 'Redact: black out names or numbers for good. Redacted pages become pictures and the hidden text is really gone.']],
     bn: ['PDF সম্পাদনা ও নতুন PDF', ['Edit PDF: আগের লেখা বদলাও, লেখা বা ছবি বসাও। বদলানো পেজ ছবি হয়ে যায়, তাই পুরোনো শব্দ আর খুঁজে বা কপি করা যায় না।', 'Create PDF: সাদা, লাইনটানা বা গ্রিদের পেজ, অথবা নিজের লেখা (বাংলা চলে)।', 'Redact: নাম বা নম্বর চিরতরে কালো করে দাও। এই পেজ ছবি হয়ে যায়, ঢাকা লেখা সত্যিই থাকে না।']] },
-  { ic: '🔄', en: ['Converting files', ['PDF → Word: keeps the fonts (Times, Arial, Calibri, bold, italic…), tables as real Word tables, and one Word page for each PDF page. Pages that are only pictures (scans, photos, a PDF made from an image) are read automatically with OCR. Check the words in Word afterwards.', 'Images → PDF: add pictures from your files (no camera is used). “Create PDF and convert to Word” goes straight to the Word step.', 'Links inside a PDF page can be tapped: web, e-mail, phone, and jumps to another page. Web links ask before opening.', 'Tools → Document properties shows title, author, dates, page size and permissions. Tools → Attachments lists files carried inside the PDF to save or open.', 'Smart Organize: reads a PDF, Excel or Word file and lays it out as a neat table with the columns it finds (serial no., date, name, phone, email, amount, or the columns of an existing table). Add or remove rows and columns, then save as PDF, Excel, Word or CSV.', 'Combine files: add PDFs, pictures and .txt files, arrange them (drag, ▲ ▼, turn, page ranges), then combine into one PDF. “Combine, then arrange single pages” lets you move or delete single pages. Make Word / Excel files into PDF first.', 'PDF/A, PDF/X, PDF/E: makes an ISO standard copy of the open PDF or a chosen file (PDF/A-2b for archives, PDF/X-1a for a printing press, PDF/E-1 for engineering). Pages are stored as pictures with searchable text; links, form fields and signatures are not kept.', 'Spelling check: type or paste Bangla / English text (or choose a .txt / Word file, or the open PDF) and press Check spelling. Tap a suggestion to correct a word; “+ My dictionary” stops a right word (a name, a medical term) from being marked. Then copy or save the text. The PDF itself is not changed.', 'Resize image: choose pictures, pick a ready size (job application photo and signature, passport, WhatsApp) or type width, height, percent or a KB limit, then press Resize and Download. Check the size your application form asks for.', 'PDF → Excel, PDF → Text, PDF → Images, Extract images.', 'Word → PDF, Excel / CSV → PDF, Text → PDF: the file is converted, then press the print button and choose “Save as PDF”. Turn OFF “Headers and footers”. Word tables, borders, colours and pictures are kept.', 'OCR: reads text from scanned pages in Bengali, English and many other languages (choose up to three) so you can search and copy. The first time it needs internet for the free language data.', 'Scan clean-up & straighten: turns a photo of a receipt or page into a flat, cropped, white page with clear text (like a scanner app), or just fixes tilt and wavy lines.']],
-    bn: ['ফাইল রূপান্তর', ['PDF → Word: ফন্ট (Times, Arial, Calibri, বোল্ড, ইটালিক…) থাকে, টেবিল আসল Word-টেবিল হয়, আর প্রতি PDF পেজ = এক Word পেজ। যে পেজ শুধু ছবি (স্ক্যান, ফোনের ছবি, ছবি থেকে বানানো PDF) সেটার লেখা নিজে নিজে OCR দিয়ে পড়া হয়। পরে Word-এ শব্দগুলো মিলিয়ে নিও।', 'Images → PDF: নিজের ফাইল থেকে ছবি যোগ করো (ক্যামেরা ব্যবহার হয় না)। “Create PDF and convert to Word” সরাসরি Word ধাপে নিয়ে যায়।', 'PDF পেজের ভেতরের লিংকে ট্যাপ করা যায়: ওয়েব, ইমেইল, ফোন, আর অন্য পেজে যাওয়া। ওয়েব লিংক খোলার আগে জিজ্ঞেস করে।', 'Tools → Document properties-এ শিরোনাম, লেখক, তারিখ, পেজ সাইজ ও অনুমতি দেখা যায়। Tools → Attachments-এ PDF-এর ভেতরের ফাইল সেভ বা খোলা যায়।', 'Smart Organize: PDF, Excel বা Word ফাইল পড়ে যা আছে (ক্রমিক, তারিখ, নাম, ফোন, ইমেইল, টাকা, বা আগের টেবিলের কলাম) সেই অনুযায়ী টেবিল বানায়। সারি-কলাম যোগ-বাদ দিয়ে মিলিয়ে PDF, Excel, Word বা CSV হিসেবে সেভ করো।', 'Combine files: PDF, ছবি ও .txt ফাইল যোগ করে ইচ্ছামতো সাজাও (টেনে, ▲ ▼, ঘোরানো, পেজ নম্বর), তারপর এক PDF বানাও। “Combine, then arrange single pages” দিয়ে আলাদা আলাদা পেজ সরানো বা মোছা যায়। Word / Excel আগে PDF করে নিও।', 'PDF/A, PDF/X, PDF/E: খোলা PDF বা বেছে নেওয়া ফাইলের ISO standard কপি বানায় (আর্কাইভের জন্য PDF/A-2b, প্রেসে ছাপার জন্য PDF/X-1a, ইঞ্জিনিয়ারিং-এর জন্য PDF/E-1)। পেজ ছবি হিসেবে থাকে, তার ওপর খোঁজার মতো লেখা থাকে; link, form field ও signature থাকে না।', 'Spelling check (বানান যাচাই): বাংলা বা ইংরেজি লেখা টাইপ/পেস্ট করো (অথবা .txt / Word ফাইল, কিংবা খোলা PDF বেছে নাও), তারপর Check spelling চাপো। সঠিক বানানে ট্যাপ করলে শব্দটা ঠিক হয়ে যায়; নাম বা মেডিকেল শব্দ ঠিক থাকলে “+ My dictionary” চাপো। শেষে লেখা কপি বা সেভ করো। PDF ফাইল নিজে বদলায় না।', 'Resize image: ছবি বেছে নাও, তৈরি সাইজ (চাকরির আবেদনের ছবি ও স্বাক্ষর, পাসপোর্ট, WhatsApp) নাও অথবা width, height, percent বা KB সীমা লেখো, তারপর Resize ও Download চাপো। আবেদন ফর্মে কোন সাইজ চেয়েছে মিলিয়ে নিও।', 'PDF → Excel, PDF → Text, PDF → Images, Extract images।', 'Word → PDF, Excel / CSV → PDF, Text → PDF: ফাইল রূপান্তরের পর print বোতাম চেপে “Save as PDF” বেছে নাও। “Headers and footers” বন্ধ রাখো। Word-এর টেবিল, border, রং ও ছবি থাকে।', 'OCR: স্ক্যান পেজ থেকে বাংলা, ইংরেজি ও আরও অনেক ভাষার (একসাথে তিনটি পর্যন্ত) লেখা পড়ে, যাতে খোঁজা ও কপি করা যায়। প্রথমবার ফ্রি ভাষা-ডেটার জন্য ইন্টারনেট লাগে।', 'Scan clean-up & straighten: রসিদ বা পাতার ছবি থেকে কাগজ কেটে সোজা, সাদা ও পরিষ্কার পেজ বানায় (স্ক্যানার অ্যাপের মতো); অথবা শুধু বাঁকা লাইন সোজা করে।']] },
+  { ic: '🔄', en: ['Converting files', ['PDF → Word: keeps the fonts (Times, Arial, Calibri, bold, italic…), tables as real Word tables, and one Word page for each PDF page. Pages that are only pictures (scans, photos, a PDF made from an image) are read automatically with OCR. Check the words in Word afterwards.', 'Images → PDF: add pictures from your files (no camera is used). “Create PDF and convert to Word” goes straight to the Word step.', 'Tools → Digital signature: Sign the open PDF with your .p12 / .pfx certificate, Check whether a signed PDF was changed, or make a self-signed certificate. Editing a signed PDF with other tools breaks its signature.', 'Tools → Compare PDF: choose an old and a new PDF to see removed and added words and the spots that look different (in pink).', 'Keyboard and screen readers: Tab moves between controls, Enter or Space presses them, Esc closes a window. Keys: arrows turn pages, S sidebar, B bookmark, D dark mode, Ctrl+F search.', 'Links inside a PDF page can be tapped: web, e-mail, phone, and jumps to another page. Web links ask before opening.', 'Tools → Document properties shows title, author, dates, page size and permissions. Tools → Attachments lists files carried inside the PDF to save or open.', 'Smart Organize: reads a PDF, Excel or Word file and lays it out as a neat table with the columns it finds (serial no., date, name, phone, email, amount, or the columns of an existing table). Add or remove rows and columns, then save as PDF, Excel, Word or CSV.', 'Combine files: add PDFs, pictures and .txt files, arrange them (drag, ▲ ▼, turn, page ranges), then combine into one PDF. “Combine, then arrange single pages” lets you move or delete single pages. Make Word / Excel files into PDF first.', 'PDF/A, PDF/X, PDF/E: makes an ISO standard copy of the open PDF or a chosen file (PDF/A-2b for archives, PDF/X-1a for a printing press, PDF/E-1 for engineering). Pages are stored as pictures with searchable text; links, form fields and signatures are not kept.', 'Spelling check: type or paste Bangla / English text (or choose a .txt / Word file, or the open PDF) and press Check spelling. Tap a suggestion to correct a word; “+ My dictionary” stops a right word (a name, a medical term) from being marked. Then copy or save the text. The PDF itself is not changed.', 'Resize image: choose pictures, pick a ready size (job application photo and signature, passport, WhatsApp) or type width, height, percent or a KB limit, then press Resize and Download. Check the size your application form asks for.', 'PDF → Excel, PDF → Text, PDF → Images, Extract images.', 'Word → PDF, Excel / CSV → PDF, Text → PDF: the file is converted, then press the print button and choose “Save as PDF”. Turn OFF “Headers and footers”. Word tables, borders, colours and pictures are kept.', 'OCR: reads text from scanned pages in Bengali, English and many other languages (choose up to three) so you can search and copy. The first time it needs internet for the free language data.', 'Scan clean-up & straighten: turns a photo of a receipt or page into a flat, cropped, white page with clear text (like a scanner app), or just fixes tilt and wavy lines.']],
+    bn: ['ফাইল রূপান্তর', ['PDF → Word: ফন্ট (Times, Arial, Calibri, বোল্ড, ইটালিক…) থাকে, টেবিল আসল Word-টেবিল হয়, আর প্রতি PDF পেজ = এক Word পেজ। যে পেজ শুধু ছবি (স্ক্যান, ফোনের ছবি, ছবি থেকে বানানো PDF) সেটার লেখা নিজে নিজে OCR দিয়ে পড়া হয়। পরে Word-এ শব্দগুলো মিলিয়ে নিও।', 'Images → PDF: নিজের ফাইল থেকে ছবি যোগ করো (ক্যামেরা ব্যবহার হয় না)। “Create PDF and convert to Word” সরাসরি Word ধাপে নিয়ে যায়।', 'Tools → Digital signature: নিজের .p12 / .pfx সার্টিফিকেট দিয়ে খোলা PDF-এ সই, সই করা PDF বদলেছে কিনা যাচাই, বা নিজের সার্টিফিকেট তৈরি। সই করার পর অন্য টুল দিয়ে এডিট করলে সই ভেঙে যায়।', 'Tools → Compare PDF: পুরনো আর নতুন PDF দিলে কোন শব্দ বাদ গেছে, কোনটা যোগ হয়েছে আর পেজের কোথায় দেখতে আলাদা (গোলাপি রঙে) দেখায়।', 'কিবোর্ড ও স্ক্রিন রিডার: Tab দিয়ে এক বোতাম থেকে আরেকটায়, Enter বা Space দিয়ে চাপা, Esc দিয়ে জানালা বন্ধ। তীর চিহ্নে পেজ উল্টানো, S সাইডবার, B বুকমার্ক, D ডার্ক মোড, Ctrl+F খোঁজা।', 'PDF পেজের ভেতরের লিংকে ট্যাপ করা যায়: ওয়েব, ইমেইল, ফোন, আর অন্য পেজে যাওয়া। ওয়েব লিংক খোলার আগে জিজ্ঞেস করে।', 'Tools → Document properties-এ শিরোনাম, লেখক, তারিখ, পেজ সাইজ ও অনুমতি দেখা যায়। Tools → Attachments-এ PDF-এর ভেতরের ফাইল সেভ বা খোলা যায়।', 'Smart Organize: PDF, Excel বা Word ফাইল পড়ে যা আছে (ক্রমিক, তারিখ, নাম, ফোন, ইমেইল, টাকা, বা আগের টেবিলের কলাম) সেই অনুযায়ী টেবিল বানায়। সারি-কলাম যোগ-বাদ দিয়ে মিলিয়ে PDF, Excel, Word বা CSV হিসেবে সেভ করো।', 'Combine files: PDF, ছবি ও .txt ফাইল যোগ করে ইচ্ছামতো সাজাও (টেনে, ▲ ▼, ঘোরানো, পেজ নম্বর), তারপর এক PDF বানাও। “Combine, then arrange single pages” দিয়ে আলাদা আলাদা পেজ সরানো বা মোছা যায়। Word / Excel আগে PDF করে নিও।', 'PDF/A, PDF/X, PDF/E: খোলা PDF বা বেছে নেওয়া ফাইলের ISO standard কপি বানায় (আর্কাইভের জন্য PDF/A-2b, প্রেসে ছাপার জন্য PDF/X-1a, ইঞ্জিনিয়ারিং-এর জন্য PDF/E-1)। পেজ ছবি হিসেবে থাকে, তার ওপর খোঁজার মতো লেখা থাকে; link, form field ও signature থাকে না।', 'Spelling check (বানান যাচাই): বাংলা বা ইংরেজি লেখা টাইপ/পেস্ট করো (অথবা .txt / Word ফাইল, কিংবা খোলা PDF বেছে নাও), তারপর Check spelling চাপো। সঠিক বানানে ট্যাপ করলে শব্দটা ঠিক হয়ে যায়; নাম বা মেডিকেল শব্দ ঠিক থাকলে “+ My dictionary” চাপো। শেষে লেখা কপি বা সেভ করো। PDF ফাইল নিজে বদলায় না।', 'Resize image: ছবি বেছে নাও, তৈরি সাইজ (চাকরির আবেদনের ছবি ও স্বাক্ষর, পাসপোর্ট, WhatsApp) নাও অথবা width, height, percent বা KB সীমা লেখো, তারপর Resize ও Download চাপো। আবেদন ফর্মে কোন সাইজ চেয়েছে মিলিয়ে নিও।', 'PDF → Excel, PDF → Text, PDF → Images, Extract images।', 'Word → PDF, Excel / CSV → PDF, Text → PDF: ফাইল রূপান্তরের পর print বোতাম চেপে “Save as PDF” বেছে নাও। “Headers and footers” বন্ধ রাখো। Word-এর টেবিল, border, রং ও ছবি থাকে।', 'OCR: স্ক্যান পেজ থেকে বাংলা, ইংরেজি ও আরও অনেক ভাষার (একসাথে তিনটি পর্যন্ত) লেখা পড়ে, যাতে খোঁজা ও কপি করা যায়। প্রথমবার ফ্রি ভাষা-ডেটার জন্য ইন্টারনেট লাগে।', 'Scan clean-up & straighten: রসিদ বা পাতার ছবি থেকে কাগজ কেটে সোজা, সাদা ও পরিষ্কার পেজ বানায় (স্ক্যানার অ্যাপের মতো); অথবা শুধু বাঁকা লাইন সোজা করে।']] },
   { ic: '🧾', en: ['Invoice maker', ['Three ways to fill it: 🪜 Step by step (simple questions), 🖼 Visual (type on the invoice itself) and 📋 Form (all fields). Open them from the Tools tiles or switch with the tabs.', 'Buttons: Load, Save (in this browser or as a file), 🖍 Highlight, 🖨 Print, 📄 Create PDF, ⚙ Settings (paper, margins, language, currency, colours).', 'Your own details, logo and the customers you used are remembered. Invoice numbers go up by themselves.']],
     bn: ['Invoice maker', ['তিনভাবে ভরা যায়: 🪜 Step by step (সহজ প্রশ্ন), 🖼 Visual (ইনভয়েসের উপরেই লেখা), 📋 Form (সব ঘর)। Tools-এর আলাদা টাইল থেকে বা ট্যাব দিয়ে বদলানো যায়।', 'বোতাম: Load, Save (এই ব্রাউজারে বা ফাইল হিসেবে), 🖍 Highlight, 🖨 Print, 📄 Create PDF, ⚙ Settings (কাগজ, margin, ভাষা, মুদ্রা, রং)।', 'তোমার নিজের তথ্য, লোগো আর আগের গ্রাহকদের নাম মনে থাকে। ইনভয়েস নম্বর নিজে নিজে বাড়ে।']] },
   { ic: '🚚', en: ['Delivery Challan', ['Choose Format 1 (goods list: Sl. No., Description, QTY), Format 2 (packing list: Marks, Kinds, Description, Weight, with an automatic total) or Format 3 (standard grid).', 'Fill the customer, ref. no., date, reference lines (add rows with ＋), items (empty rows are not printed) and the signer.', '⚙ Settings: paper, margins (top space is 1.7 inch for a printed letterhead), font, text size, heading size, bold, row spacing. “Heading style” changes the box at the top right.', 'Save keeps it in this browser or as a file. Create PDF can be opened in the reader to check, sign or share.']],
@@ -11331,6 +11925,91 @@ if (/[?&]shared=1\b/.test(location.search) && 'caches' in window) {   // a PDF s
     } catch {}
   })();
 }
+/* ---------- v84: accessibility (keyboard and screen readers) ---------- */
+(function a11y() {
+  const live = h('div', { className: 'sr-only', id: 'srLive' }); live.setAttribute('role', 'status'); live.setAttribute('aria-live', 'polite');
+  const head = h('h1', { className: 'sr-only', textContent: 'JS PDF Reader' });
+  const skip = h('a', { className: 'skip', href: '#viewerContainer', textContent: 'Skip to the document' });
+  skip.onclick = e => { e.preventDefault(); $('viewerContainer').focus(); };
+  const bar = $('toolbar'); bar.setAttribute('role', 'banner'); bar.prepend(skip, head, live);
+  $('toast').setAttribute('role', 'status'); $('toast').setAttribute('aria-live', 'polite');
+  $('viewerContainer').setAttribute('aria-label', 'Document');
+  $('zoomSelect').setAttribute('aria-label', 'Zoom');
+  $('sidebar').setAttribute('aria-label', 'Sidebar');
+
+  // every toolbar button's spoken name starts with the words written on it
+  const nameButtons = () => bar.querySelectorAll('button').forEach(b => {
+    const seen = ((b.querySelector('.tlb') || {}).textContent || '').trim(), now = b.getAttribute('aria-label') || b.title || '';
+    if (seen && !now.toLowerCase().startsWith(seen.toLowerCase())) b.setAttribute('aria-label', now && now !== seen ? seen + ' — ' + now : seen);
+  });
+
+  // sidebar tabs
+  const tabs = [...document.querySelectorAll('.tab')];
+  if (tabs.length) tabs[0].parentElement.setAttribute('role', 'tablist');
+  const markTabs = () => tabs.forEach(t => t.setAttribute('aria-selected', String(t.classList.contains('active'))));
+  tabs.forEach(t => { t.setAttribute('role', 'tab'); t.setAttribute('aria-controls', 'panel-' + t.dataset.tab); t.addEventListener('click', markTabs); });
+  markTabs();
+
+  // on/off buttons say whether they are on
+  ['btnSidebar', 'btnBookmark', 'btnNoteTool'].forEach(id => {
+    const b = $(id), set = () => b.setAttribute('aria-pressed', String(b.classList.contains('active')));
+    new MutationObserver(set).observe(b, { attributes: true, attributeFilter: ['class'] }); set();
+  });
+
+  // anything added later: name unnamed fields, make clickable boxes reachable with the keyboard
+  const nameField = el => {
+    if (el.type === 'hidden' || el.hidden || (el.labels && el.labels.length) || el.getAttribute('aria-label') || el.getAttribute('aria-labelledby')) return;
+    const row = el.closest('.frow'), lab = row && row.querySelector('label'), prev = el.previousElementSibling;
+    const name = (lab && lab.textContent) || el.title || el.placeholder || (prev && /^(LABEL|SPAN|B)$/.test(prev.tagName) && prev.textContent) || el.dataset.fname || (el.type === 'file' ? 'Choose a file' : el.type === 'range' ? 'Adjust value' : el.tagName === 'SELECT' && el.options[0] ? 'Choice: ' + el.options[0].text : 'Text field');
+    el.setAttribute('aria-label', String(name).trim().slice(0, 120));
+  };
+  const clickable = el => {
+    if (el.tabIndex >= 0 && el.tagName !== 'A') return;
+    el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button');
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); el.click(); } });
+  };
+  const tidy = root => {
+    const each = (sel, fn) => { if (root.matches(sel)) fn(root); root.querySelectorAll(sel).forEach(fn); };
+    each('input,select,textarea', nameField);
+    each('.thumb .box', b => { if (!b.dataset.kb) { b.dataset.kb = 1; clickable(b); b.setAttribute('aria-label', 'Go to page ' + b.parentElement.dataset.n); } });
+    each('.panel a:not([href]), .panel div, .panel span', el => { if (el.onclick && !el.dataset.kb) { el.dataset.kb = 1; clickable(el); } });
+    each('.page', p => { p.setAttribute('role', 'group'); p.setAttribute('aria-label', 'Page ' + p.dataset.n + ' of ' + S.numPages); });
+    each('.page canvas', c => c.setAttribute('aria-hidden', 'true'));
+  };
+  new MutationObserver(list => list.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) tidy(n); }))).observe(document.body, { childList: true, subtree: true });
+  tidy(document.body);
+  setTimeout(nameButtons, 0);
+  new MutationObserver(nameButtons).observe(bar, { childList: true, subtree: true });
+
+  // say the page number and the file name when they change
+  let pageTimer = 0, said = '';
+  const sayPage = () => { clearTimeout(pageTimer); pageTimer = setTimeout(() => { const t = S.pdf ? 'Page ' + S.current + ' of ' + S.numPages : ''; if (t !== said) live.textContent = said = t; }, 600); };
+  container.addEventListener('scroll', sayPage, { passive: true });
+  new MutationObserver(sayPage).observe($('pageTotal'), { childList: true });
+  ['btnPrev', 'btnNext'].forEach(id => $(id).addEventListener('click', sayPage));
+  document.addEventListener('keyup', sayPage);
+  new MutationObserver(() => { head.textContent = document.title; }).observe(document.querySelector('title'), { childList: true });
+
+  // dialogs: Tab stays inside the one on top; closing it gives the focus back
+  const openDialogs = () => [...document.querySelectorAll('[role=dialog]')].filter(d => d.id !== 'welcome' && d.getClientRects().length);
+  let outside = null;
+  document.addEventListener('focusin', e => { if (!e.target.closest('[role=dialog]')) outside = e.target; });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    const d = openDialogs().pop(); if (!d) return;
+    const items = [...d.querySelectorAll('button,a[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(x => !x.disabled && x.getClientRects().length);
+    if (!items.length) return;
+    const first = items[0], last = items[items.length - 1], at = document.activeElement;
+    if (!d.contains(at)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && at === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && at === last) { e.preventDefault(); first.focus(); }
+  }, true);
+  const closed = () => { if (!openDialogs().length && (document.activeElement === document.body || !document.activeElement.getClientRects().length) && outside && outside.isConnected) outside.focus({ preventScroll: true }); };
+  const tm = $('toolModal'), nm = $('noteModal');
+  new MutationObserver(() => { if (tm.hidden) closed(); else if (!tm.contains(document.activeElement)) $('toolClose').focus(); }).observe(tm, { attributes: true, attributeFilter: ['hidden'] });
+  new MutationObserver(() => { if (nm.hidden) closed(); }).observe(nm, { attributes: true, attributeFilter: ['hidden'] });
+})();
+
 if ('launchQueue' in window) {                  // installed desktop app: double-click a PDF to open it here
   launchQueue.setConsumer(async params => {
     try { if (params.files && params.files.length) openFile(await params.files[0].getFile()); } catch {}
