@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- SECURITY: only this file's own script (by hash) and the jsDelivr CDN may run code. No inline
      handlers, no eval, no frames, no plugins, no form posts. Nothing is ever uploaded. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://accounts.google.com/gsi/client 'sha256-ANrMosJuB5I8b0d8BYnHbNc6rrrnizfqIP1YTOYFIvg=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/typo-js@2.0.0/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; manifest-src 'self'; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; font-src data: blob: https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://accounts.google.com/gsi/ https://www.googleapis.com https://api.mymemory.translated.net blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://accounts.google.com/gsi/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://accounts.google.com/gsi/client 'sha256-AKf0nuB21WB+EgUctLPtBL34ough+j0SRhnGWPOmmYc=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/typo-js@2.0.0/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; manifest-src 'self'; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; font-src data: blob: https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://accounts.google.com/gsi/ https://www.googleapis.com https://api.mymemory.translated.net blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://accounts.google.com/gsi/">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f8aa99">
 <link rel="manifest" href="manifest.webmanifest">
@@ -715,6 +715,26 @@ body.dark{
 .spl-chips,.spl-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
 .spl-chip{border-color:#2e7d32;font-size:16px}
 .spl-sm{font-size:12px;padding:4px 8px}
+/* v83: links, document properties, attachments */
+.linkLayer{position:absolute;inset:0;z-index:3;pointer-events:none}
+.linkLayer a{position:absolute;pointer-events:auto;border-radius:2px}
+.linkLayer a:hover,.linkLayer a:focus-visible{background:rgba(59,130,246,.18);outline:1px solid rgba(59,130,246,.7)}
+body.mk-draw .linkLayer a,body.mk-erase .linkLayer a,body.editing .linkLayer a,body.cropping .linkLayer a{pointer-events:none}
+.di-tb{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+.di-tb th,.di-tb td{border:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:top;white-space:pre-line;overflow-wrap:anywhere}
+.di-tb th{width:38%}
+.at-row{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}
+.at-name{flex:1;white-space:pre-line;overflow-wrap:anywhere;font-size:13px}
+/* v82: smart organize */
+.so-kind{font-weight:700}
+.so-wrap{overflow:auto;max-height:55vh;border:1px solid var(--border);border-radius:10px}
+.so-tb{border-collapse:collapse;min-width:760px;width:100%;font-size:12px}
+.so-tb th{background:#17334f;color:#fff;padding:4px;text-align:left;position:sticky;top:0;z-index:1;white-space:nowrap}
+#toolBody .so-tb th input{width:calc(100% - 26px);min-width:60px;margin:0;border:0;background:transparent;color:#fff;font-weight:700;font-size:12px;padding:2px}
+.so-tb th button{border:0;background:transparent;color:#fff;cursor:pointer;padding:2px 4px;opacity:.8}
+.so-tb td{border:1px solid var(--border);vertical-align:top;padding:2px}
+#toolBody .so-tb textarea{height:auto;min-height:0;margin:0;border:0;border-radius:0;padding:4px;min-width:90px;font-size:12px}
+.so-tb td button{border:0;background:transparent;color:inherit;cursor:pointer;padding:6px}
 /* v80: combine files */
 .comb-item{display:flex;gap:10px;border:1px solid var(--border);border-radius:10px;padding:8px;margin:8px 0;cursor:grab}
 .comb-th{width:56px;flex:none;display:flex;align-items:center;justify-content:center}
@@ -780,6 +800,7 @@ label.frow>input[type=checkbox]+span{flex:1;min-width:0}
   <button class="btn" id="btnMark" title="Draw, type text and sign">✍</button>
   <button class="btn" id="btnSpeak" title="Read aloud">🔊</button>
   <button class="btn" id="btnEdit" title="Edit PDF: change text, add pictures">✏️</button>
+  <button class="btn" id="btnSmart" title="Smart Organize: make a neat table from a list">✨</button>
   <button class="btn" id="btnResize" title="Resize pictures">📐</button>
   <button class="btn" id="btnSpell" title="Check spelling (Bangla and English)">🔤</button>
   <button class="btn" id="btnPageNum" title="Page numbers">🔢</button>
@@ -1064,6 +1085,7 @@ async function renderPage(p) {
     p.rendered = true;
     p.rendering = false;
     renderFormLayer(p);
+    renderLinkLayer(p);
     applyHighlights(p);
     if (S.pendingScroll >= 0 && S.matches[S.pendingScroll] && S.matches[S.pendingScroll].page === p.num) {
       const i = S.pendingScroll; S.pendingScroll = -1; showMatch(i, false);
@@ -1260,6 +1282,7 @@ async function openData(data, name) {
     goToPage(clamp(saved.page || 1, 1, S.numPages));
     buildThumbs(); buildOutline(); renderBookmarks(); renderNotes();
     loadForms();
+    announceAttachments(pdf);
     $('searchInput').value = ''; updateCount();
     if (!isMobile() && $('sidebar').hidden) toggleSidebar(true);
     container.focus();
@@ -1781,7 +1804,7 @@ function backBtn() {
   return b;
 }
 
-const APP_VERSION = 'v81 · 28 Dec 2026';
+const APP_VERSION = 'v83 · 28 Dec 2026';
 function toolHome() {
   releaseImgs();
   toolTitle.textContent = 'Tools & converters';
@@ -1793,7 +1816,10 @@ function toolHome() {
     ['🏛', 'PDF/A, PDF/X, PDF/E', 'Make an ISO standard copy: PDF/A for archives, PDF/X for printing, PDF/E for engineering', toolStandard, false, 'pdfa pdfx pdfe iso standard archive print press engineering convert আর্কাইভ প্রিন্ট স্ট্যান্ডার্ড'],
     ['🔤', 'Spelling check', 'Find wrong Bangla and English spellings in typed text, a Word or text file, or the open PDF', toolSpell, false, 'spell spelling check grammar dictionary proofread বানান যাচাই পরীক্ষা ভুল শুদ্ধ'],
     ['📐', 'Resize image', 'Change the size of pictures: pixels, mm, percent or a KB limit; passport and job application photo sizes', toolResize, false, 'image photo picture resize compress kb signature passport ছবি সাইজ ছোট বড় রিসাইজ স্বাক্ষর পাসপোর্ট'],
+    ['✨', 'Smart Organize', 'Makes a neat table from a PDF, Excel or Word file: finds serial, date, name, phone, email, amount columns', toolSmart, false, 'organize organise table contact hospital email phone list directory সাজানো টেবিল যোগাযোগ হাসপাতাল'],
     ['➕', 'Combine files', 'Put PDFs, pictures and text files into one PDF, in the order you want', toolMerge, false, 'merge join combine arrange pdf image text জোড়া একসাথে সাজানো'],
+    ['ℹ', 'Document properties', 'Title, author, dates, page size and permissions of the open PDF', toolDocInfo, true, 'properties info metadata details author title size তথ্য বৈশিষ্ট্য'],
+    ['📎', 'Attachments', 'Files carried inside the open PDF: see, save or open them', toolAttachments, true, 'attachment attached file embedded সংযুক্ত ফাইল'],
     ['🔀', 'Organize pages', 'Reorder, rotate, delete or duplicate pages of the open PDF', toolOrganize, true],
     ['✂', 'Extract / split pages', 'Save some pages as a new PDF, or split into parts (ZIP)', toolExtract, true],
     ['🔎', 'OCR (scanned PDF)', 'Read Bengali/English text from scanned pages; makes them searchable', toolOcr, true],
@@ -2472,6 +2498,557 @@ function toolStandard() {
     frow('Source', src), fileRow, frow('Standard', type), about, frow('Quality', dpi), go, out,
     h('p', { className: 'tool-hint', textContent: 'Each page is stored as a sharp picture with invisible searchable text over it. Links, bookmarks, form fields and digital signatures are not carried over. PDF/X colours are converted by a simple formula, so ask the press for a proof if exact colour matters. If an office or press requires a certificate, check the file with their validator or Adobe Acrobat Preflight.' }));
   sync();
+}
+
+/* ---------- Smart Organize: understand the kind of list and lay it out as a neat table (on this device) ---------- */
+const SO_EMAIL = /[A-Za-z0-9._%+-]+\s?@\s?[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
+const SO_PHONE = /(?:\+\s?)?[0-9০-৯](?:[0-9০-৯()\- ]{5,}[0-9০-৯])/g;
+const SO_NONE = /\b(?:not\s+(?:publicly\s+)?(?:listed|verified|available|found)|n\/a)\b/gi;
+const SO_SERIAL = /^\s*([0-9০-৯]{1,4}(?:\s?[–—-]\s?[0-9০-৯]{1,4})?(?:\s?,\s?[0-9০-৯]{1,4}(?:\s?[–—-]\s?[0-9০-৯]{1,4})?)*)\s?[.)।]?\s+(?![+,–—-]|[0-9০-৯]{5,})/;
+const soDigits = s => (s.match(/[0-9০-৯]/g) || []).length;
+
+async function soReadLines(doc) {                        // every text line of the PDF, with its cells (parts separated by a wide gap)
+  const lines = [];
+  let bad = 0;                                            // signs that the PDF's font gives back broken letters
+  for (let n = 1; n <= doc.numPages; n++) {
+    showLoading(true, 'Reading page ' + n + ' / ' + doc.numPages + '…');
+    const tc = await (await doc.getPage(n)).getTextContent();
+    const raw = tc.items.map(i => i.str || '').join(' ');
+    bad += (raw.match(/[\u0000\uFFFD]|(?:^|\s)[\u09BF\u09C7\u09C8]/g) || []).length;
+    const items = tc.items.filter(i => typeof i.str === 'string' && i.str.trim()).map(i => ({ s: i.str, x: i.transform[4], y: i.transform[5], w: i.width, h: Math.hypot(i.transform[2], i.transform[3]) || 10 }));
+    items.sort((a, b) => b.y - a.y || a.x - b.x);
+    const rows = [];
+    for (const it of items) { const r = rows[rows.length - 1]; if (r && Math.abs(r.y - it.y) < it.h * 0.5) r.items.push(it); else rows.push({ y: it.y, items: [it] }); }
+    for (const r of rows) {
+      r.items.sort((a, b) => a.x - b.x);
+      const cells = []; let cur = null;
+      for (const it of r.items) {
+        const gap = cur ? it.x - cur.end : 0;
+        if (!cur || gap > it.h * 1.3) { cur = { x: it.x, t: it.s, end: it.x + it.w, h: it.h }; cells.push(cur); }
+        else { cur.t += (gap > it.h * 0.15 && !/\s$/.test(cur.t) ? ' ' : '') + it.s; cur.end = it.x + it.w; }
+      }
+      cells.forEach(c => { c.t = c.t.replace(/\u0000/g, '').replace(/\s+/g, ' ').trim(); });
+      lines.push({ page: n, cells, text: cells.map(c => c.t).join(' ') });
+    }
+  }
+  lines.broken = bad > 2;
+  return lines;
+}
+
+function soTable(lines) {                                // the page already has columns: keep them, join wrapped lines
+  const multi = lines.filter(l => l.cells.length >= 2);
+  if (multi.length < 3 || multi.length < lines.length * 0.4) return null;
+  const count = {}; multi.forEach(l => { count[l.cells.length] = (count[l.cells.length] || 0) + 1; });
+  const width = +Object.keys(count).sort((a, b) => count[b] - count[a] || b - a)[0];
+  const head = multi.find(l => l.cells.length === width);
+  const xs = head.cells.map(c => c.x), rows = [];
+  const sig = head.text;
+  let started = false;
+  for (const l of lines) {
+    if (!started) { started = l === head; if (!started) continue; rows.push(head.cells.map(c => c.t)); continue; }
+    if (l.text === sig || (l.cells.length === 1 && /page\s*\d+/i.test(l.text))) continue;   // repeated header or footer
+    if (l.cells.length === 1 && l.cells[0].t.length > 90) break;                          // a paragraph below the table
+    if (/\bpage\s*\d+\b/i.test(l.text) && l.cells.length <= 2) continue;                    // page header or footer
+    const row = xs.map(() => '');
+    for (const c of l.cells) { let k = 0; for (let i = 0; i < xs.length; i++) if (c.x >= xs[i] - c.h * 1.5) k = i; row[k] += (row[k] ? ' ' : '') + c.t; }
+    if (!row[0] && rows.length > 1) row.forEach((v, i) => { if (v) rows[rows.length - 1][i] += (rows[rows.length - 1][i] ? '\n' : '') + v; });
+    else rows.push(row);
+  }
+  return rows.length > 1 ? rows : null;
+}
+
+const SO_D = '[0-9০-৯]';
+const SO_MONTH = '(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?|জানুয়ারি|ফেব্রুয়ারি|মার্চ|এপ্রিল|মে|জুন|জুলাই|আগস্ট|সেপ্টেম্বর|অক্টোবর|নভেম্বর|ডিসেম্বর)';
+const SO_DATE_SRC = '(?<![\\d০-৯\\-/.])(?:' + SO_D + '{1,2}([\\-/.])' + SO_D + '{1,2}\\1(?:' + SO_D + '{4}|' + SO_D + '{2})|' + SO_D + '{4}-' + SO_D + '{2}-' + SO_D + '{2}|' +
+  SO_D + '{1,2}(?:st|nd|rd|th)?[ \\-]' + SO_MONTH + '\\.?,?[ \\-]' + SO_D + '{2,4}|' + SO_MONTH + '\\.? ' + SO_D + '{1,2},? ' + SO_D + '{4})(?![\\d০-৯\\-/])';
+const SO_DATE = new RegExp(SO_DATE_SRC, 'gi'), SO_DATE_START = new RegExp('^\\s*' + SO_DATE_SRC, 'i');
+const SO_URL = /\b(?:https?:\/\/|www\.)[^\s,;()]+[^\s,;().]/gi;
+const SO_AMOUNT = /(?:(?:(?<![A-Za-z])(?:BDT|Tk\.?|USD|Rs\.?)|৳|\$)\s?[0-9০-৯][0-9০-৯,]*(?:\.[0-9০-৯]{1,2})?(?:\/-)?|(?<![0-9০-৯.\-])(?:[0-9০-৯]{1,3}(?:,[0-9০-৯]{2,3})+(?:\.[0-9০-৯]{1,2})?|[0-9০-৯]+\.[0-9০-৯]{2})(?![0-9০-৯.\-])(?:\s?(?:BDT|Tk\b\.?|টাকা|\/-))?|(?<![0-9০-৯\-])[0-9০-৯]+\s?(?:BDT\b|Tk\b\.?|টাকা|\/-))/gi;
+const soHas = (re, t) => { re.lastIndex = 0; const r = re.test(t); re.lastIndex = 0; return r; };
+const soPhones = t => (t.replace(SO_EMAIL, ' ').replace(SO_DATE, ' ').match(SO_PHONE) || []).filter(m => soDigits(m) >= 7);
+const soCap = t => t.charAt(0).toUpperCase() + t.slice(1);
+
+function soParseRecord(raw) {
+  const rec = { row: raw.row, date: [], name: '', phones: [], emails: [], web: [], amount: [], notes: [] };
+  let text = ' ' + raw.text.replace(/\s+/g, ' ') + ' ', first = Infinity;      // first: where the contact details begin
+  const blank = m => '\u0001'.repeat(m.length);
+  const take = (re, list, contact) => { text = text.replace(re, (...a) => { const m = a[0], i = a[a.length - 2]; if (contact) first = Math.min(first, i); list.push(m.trim()); return blank(m); }); };
+  text = text.replace(/\(([^()]*\b(?:row|listed|also|see|verif\w*)\b[^()]*)\)/gi, (m, inner) => { rec.notes.push(soCap(inner.trim())); return ' '.repeat(m.length); });
+  take(SO_EMAIL, rec.emails, true); rec.emails = rec.emails.map(e => e.replace(/\s/g, ''));
+  take(SO_URL, rec.web, true);
+  const none = []; take(SO_NONE, none, true);
+  take(SO_DATE, rec.date, false);
+  take(SO_AMOUNT, rec.amount, false);
+  text = text.replace(SO_PHONE, (m, i) => {
+    if (soDigits(m) < 7) return m;
+    first = Math.min(first, i);
+    const parts = soDigits(m) > 15 ? m.split(/\s+(?=\+|0)/) : [m];      // two numbers that only a space separates
+    rec.phones.push(...parts.map(p => p.trim()));
+    return blank(m);
+  });
+  text = text.replace(/\(([^()]*)\)/g, (m, inner, i) => { if (i > first) { const t = inner.replace(/\u0001/g, '').trim(); if (t) rec.notes.push(soCap(t)); return blank(m); } return m; });
+  const tidy = t => t.replace(/\u0001+/g, ' ').replace(/\b(?:e-?mail|phone|mobile|contact(?: number| no\.?)?|tel|cell|hotline|website|web|date|amount|total)\s*(?:address)?\s*[:：-]/gi, ' ').replace(/(?:ফোন|মোবাইল|ইমেইল|ই-মেইল|তারিখ|নাম)\s*[:：]/g, ' ').replace(/\bname\s*[:：]/gi, ' ').replace(/\s+/g, ' ').replace(/^[\s,;:|•·–—-]+|[\s,;:|•·–—-]+$/g, '').trim();
+  rec.name = tidy(text.slice(0, first === Infinity ? text.length : first));
+  if (first !== Infinity) for (const p of text.slice(first).split(/\u0001+/)) { const t = tidy(p); if (t.length > 2 && /[\p{L}]{3}/u.test(t)) { if (!rec.name) rec.name = t; else rec.notes.push(t); } }
+  for (const m of none) (rec.phones.length ? rec.emails : rec.phones).push(soCap(m));
+  return rec;
+}
+
+function soRecords(body) {                               // one entry per numbered / dated / named line, with its continuation lines
+  const serialOf = t => !SO_DATE_START.test(t) && SO_SERIAL.exec(t);
+  const numbered = body.filter(serialOf).length >= 3;
+  const dated = !numbered && body.filter(t => SO_DATE_START.test(t)).length >= 3;
+  const recs = []; let cur = null;
+  const hasDetails = t => soHas(SO_EMAIL, t) || soPhones(t).length > 0;
+  for (const t of body) {
+    const m = numbered && serialOf(t);
+    let start = !!m;
+    if (dated) start = SO_DATE_START.test(t);
+    else if (!numbered) {                                // a new name after an entry that already has its details
+      const rest = t.replace(SO_EMAIL, '').replace(SO_PHONE, '').replace(SO_NONE, '').replace(/\b(?:e-?mail|phone|mobile|contact|tel|hotline|address)\b/gi, '');
+      start = !cur || (hasDetails(cur.text) && /^[^\p{L}]*(?:\p{Lu}|[\u0980-\u09FF])/u.test(rest) && (rest.match(/\p{L}/gu) || []).length > 5);
+    }
+    if (start) { cur = { row: m ? m[1].replace(/\s+,/g, ',') : '', text: m ? t.slice(m[0].length) : t }; recs.push(cur); }
+    else if (cur) cur.text += ' ' + t;
+  }
+  return { rows: recs.map(soParseRecord).filter(r => r.name || r.phones.length || r.emails.length || r.date.length || r.amount.length), numbered, dated };
+}
+
+function soLabelled(body) {                              // blocks like "Name: …  Phone: …  Date: …": every label becomes a column
+  const re = /^([\p{L}][\p{L}\p{M} .\/&()'-]{0,28}?)\s*[:：]\s*(.*)$/u;
+  const hits = body.map(t => re.exec(t));
+  if (body.length < 4 || hits.filter(Boolean).length < body.length * 0.6) return null;
+  const header = [], keys = [], recs = []; let cur = null, last = -1, title = '';
+  body.forEach((t, i) => {
+    const m = hits[i];
+    if (!m) { if (cur && last >= 0) cur[last] += ' ' + t; else if (!title) title = t; return; }
+    const k = m[1].trim().toLowerCase(); let c = keys.indexOf(k);
+    if (c < 0) { c = keys.length; keys.push(k); header.push(soCap(m[1].trim())); }
+    if (!cur || (c === 0 && cur[0] !== undefined) || cur[c] !== undefined) { cur = []; recs.push(cur); }
+    cur[c] = m[2].trim(); last = c;
+  });
+  if (recs.length < 2 || header.length < 2 || header.length > 12) return null;
+  return { header, rows: recs.map(r => header.map((_, i) => r[i] || '')), title };
+}
+
+function soGrid(grid) {                                  // rows of cells from Excel, CSV or a Word table: keep the columns
+  const clean = grid.map(r => r.map(v => String(v == null ? '' : v).trim())).filter(r => r.some(Boolean));
+  const filled = r => r.filter(Boolean).length;
+  if (clean.filter(r => filled(r) >= 2).length < Math.max(2, clean.length * 0.5)) return null;
+  const most = Math.max(...clean.slice(0, 15).map(filled));
+  const h0 = clean.findIndex(r => filled(r) >= Math.max(2, Math.ceil(most * 0.7)));
+  const title = clean.slice(0, h0).map(r => r.find(Boolean)).find(Boolean) || '';
+  const body = clean.slice(h0);
+  const width = Math.max(...body.map(r => r.length));
+  const used = [...Array(width).keys()].filter(i => body.some(r => r[i]));
+  const header = used.map((i, k) => body[0][i] || 'Column ' + (k + 1));
+  const many = header.map(t => /phone|mobile|contact\s*(?:no|num)|e-?mail|ফোন|মোবাইল|ইমেইল/i.test(t));
+  const rows = body.slice(1).filter(r => used.some((i, k) => r[i] !== body[0][i] && r[i]))       // drop repeated header rows
+    .map(r => used.map((i, k) => many[k] ? (r[i] || '').replace(/\s*[,;]\s*|\s+\/\s+/g, '\n') : (r[i] || '')));
+  return rows.length ? { header, rows, title } : null;
+}
+
+const soWidth = (name, values) => /e-?mail|ইমেইল/i.test(name) ? 28 : Math.min(34, Math.max(6, ...[name, ...values.slice(0, 80)].map(v => Math.max(...String(v || '').split('\n').map(x => x.length)))));
+const soMake = (kind, title, header, rows) => ({ kind, title, header, rows, widths: header.map((n, i) => soWidth(n, rows.map(r => r[i]))) });
+
+function soAnalyse(input, merge) {                       // input: { lines, grid } -> { kind, title, header, rows, widths }
+  if (input.grid) { const g = soGrid(input.grid); if (g) return soMake('Table', g.title || 'Organized Table', g.header, g.rows); }
+  const lines = input.lines;
+  const table = soTable(lines);
+  if (table) return soMake('Table', 'Organized Table', table[0], table.slice(1));
+  let body = lines.map(l => l.text.trim()).filter(t => t && !/^(?:page\s*)?\d+(?:\s*(?:\/|of)\s*\d+)?$/i.test(t));
+  const lab = soLabelled(body);
+  if (lab) return soMake('List with named fields', lab.title || 'Organized List', lab.header, lab.rows);
+  // a heading line such as "SL  Date  Name  Phone" and whatever stands above it
+  const head = body.slice(0, 8).findIndex(t => soDigits(t) < 4 && (t.match(/\b(?:s\.?l|serial|no\.?|row\S*|name|date|contact|phone|mobile|e-?mail|address|amount|total|description|item|details)\b|ক্রমিক|নাম|তারিখ|ফোন|মোবাইল|ইমেইল|ঠিকানা|টাকা|বিবরণ/gi) || []).length >= 2);
+  const heading = head >= 0 ? body[head] : '';
+  let title = head > 0 ? (body.slice(0, head).find(t => t.length < 90) || '') : '';
+  if (head >= 0) body = body.slice(head + 1);
+  const all = body.join('\n');
+  const signs = (all.match(SO_EMAIL) || []).length + soPhones(all).length + (all.match(SO_DATE) || []).length + (all.match(SO_AMOUNT) || []).length + body.filter(t => !SO_DATE_START.test(t) && SO_SERIAL.test(t)).length;
+  if (signs >= 3) {
+    if (!title && head < 0 && body[0] && body[0].length < 90 && !SO_SERIAL.test(body[0]) && !/\d{4,}|@/.test(body[0]) && /list|directory|report|register|statement|তালিকা|রিপোর্ট/i.test(body[0])) title = body.shift();
+    const c = soRecords(body);
+    let rows = c.rows;
+    if (merge) {
+      const seen = new Map(), out = [];
+      for (const r of rows) {
+        const k = r.name.toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''), o = k && seen.get(k);
+        if (!o) { if (k) seen.set(k, r); out.push(r); continue; }
+        o.row = [o.row, r.row].filter(Boolean).join(', ');
+        for (const f of ['date', 'phones', 'emails', 'web', 'amount', 'notes']) o[f] = [...new Set([...o[f], ...r[f]])];
+      }
+      rows = out;
+    }
+    const hosp = rows.filter(r => /hospital|clinic|diagnostic|medical|cent(?:er|re)|হাসপাতাল|ক্লিনিক/i.test(r.name)).length > rows.length / 2;
+    const contacts = rows.some(r => r.phones.length || r.emails.length);
+    const cols = [                                       // only the columns this file really has
+      [/row/i.test(heading) ? 'Source row(s)' : 'SL No', r => r.row],
+      ['Date', r => r.date.join('\n')],
+      [hosp ? 'Hospital name' : contacts ? 'Name' : 'Details', r => r.name],
+      ['Contact number(s)', r => r.phones.join('\n')],
+      ['Email address(es)', r => r.emails.join('\n')],
+      ['Website', r => r.web.join('\n')],
+      ['Amount', r => r.amount.join('\n')],
+      ['Notes', r => r.notes.join('; ')]
+    ].filter(([, get]) => rows.some(r => get(r)));
+    if (rows.length && cols.length > 1) return soMake(hosp ? 'Hospital contact list' : contacts ? 'Contact list' : c.dated ? 'Dated list' : 'Numbered list',
+      title || (hosp ? 'Hospital Contact Directory' : contacts ? 'Contact Directory' : 'Organized List'), cols.map(x => x[0]), rows.map(r => cols.map(([, get]) => get(r))));
+  }
+  return soMake('Plain text (no list or table was recognised)', 'Organized Text', ['SL No', 'Text'], lines.map(l => l.text).filter(Boolean).map((t, i) => [String(i + 1), t]));
+}
+
+async function soReadFile(f) {                           // PDF, Excel / CSV or Word -> { lines, grid }
+  const name = f.name.toLowerCase();
+  const asLine = t => ({ text: t, cells: [{ t, x: 0, h: 10 }] });
+  if (/\.(xlsx|csv)$/.test(name)) {
+    const wb = /\.csv$/.test(name) ? parseCsv(decodeText(await f.arrayBuffer(), 'auto')) : await readXlsx(await f.arrayBuffer());
+    const grid = [];
+    for (const s of (wb.sheets || [wb])) {
+      if (!s || !s.grid) continue;
+      s.grid.forEach((r, i) => { if (!(s.hiddenRows && s.hiddenRows.has(i))) grid.push(Array.from(r || [], (c, k) => (s.hiddenCols && s.hiddenCols.has(k)) || !c ? '' : c.t)); });
+    }
+    return { grid, lines: grid.map(r => r.filter(Boolean).join(' ')).filter(Boolean).map(asLine) };
+  }
+  if (/\.docx$/.test(name)) {
+    await loadLib('mammoth');
+    const res = await mammoth.convertToHtml({ arrayBuffer: await f.arrayBuffer() }, { convertImage: mammoth.images.imgElement(() => Promise.resolve({ src: '' })) });
+    const dom = new DOMParser().parseFromString(res.value, 'text/html'), grid = [], lines = [];
+    const cellText = el => { const ps = [...el.querySelectorAll('p, li')]; return (ps.length ? ps.map(p => p.textContent) : [el.textContent]).map(t => t.trim()).filter(Boolean).join('\n'); };
+    let inTable = 0;
+    for (const el of dom.body.children) {
+      if (el.tagName === 'TABLE') {
+        for (const tr of el.querySelectorAll('tr')) { const r = [...tr.children].map(cellText); if (r.some(Boolean)) { grid.push(r); inTable++; lines.push(asLine(r.filter(Boolean).join(' ').replace(/\n/g, ' '))); } }
+      } else {
+        const items = el.matches('ul, ol') ? [...el.querySelectorAll('li')] : [el];
+        for (const it of items) { const t = it.textContent.trim(); if (t) { grid.push([t]); lines.push(asLine(t)); } }
+      }
+    }
+    return { lines, grid: inTable ? grid : null };
+  }
+  throw new Error('Choose a PDF, Excel (.xlsx / .csv) or Word (.docx) file');
+}
+
+async function soPdf(data) {                             // A4 landscape; English is drawn as real text, other scripts as a picture with searchable text
+  await loadLib('pdflib');
+  const { PDFDocument, StandardFonts, rgb, PDFName } = PDFLib;
+  const doc = await PDFDocument.create(), W = 841.89, H = 595.28, M = 36, PAD = 5, FS = 9, LH = 12;
+  const reg = await doc.embedFont(StandardFonts.Helvetica), bold = await doc.embedFont(StandardFonts.HelveticaBold);
+  const all = [data.title, data.sub, ...data.header, ...data.rows.flat()].join(' ');
+  let vector = true; try { reg.encodeText(all.replace(/\n/g, ' ')); } catch { vector = false; }
+  const FONT = '"Noto Sans Bengali","Nirmala UI",Arial,sans-serif';
+  const meas = h('canvas').getContext('2d');
+  const wide = (t, size, b) => { if (vector) return (b ? bold : reg).widthOfTextAtSize(t, size); meas.font = (b ? 'bold ' : '') + size + 'px ' + FONT; return meas.measureText(t).width; };
+  const wrap = (t, max, b) => {
+    const out = [];
+    for (const para of String(t).split('\n')) {
+      let line = '';
+      for (let word of para.split(/\s+/).filter(Boolean)) {
+        const next = line ? line + ' ' + word : word;
+        if (wide(next, FS, b) <= max) { line = next; continue; }
+        if (line) out.push(line);
+        while (wide(word, FS, b) > max && word.length > 1) { let k = word.length - 1; while (k > 1 && wide(word.slice(0, k), FS, b) > max) k--; out.push(word.slice(0, k)); word = word.slice(k); }
+        line = word;
+      }
+      out.push(line);
+    }
+    return out.length ? out : [''];
+  };
+  const sum = data.widths.reduce((a, b) => a + b, 0), cw = data.widths.map(w => (W - 2 * M) * w / sum);
+  const pages = [[]]; let y = M, page = pages[0];
+  const text = (t, x, top, size, b, color) => page.push({ t, x, top, size, b, color });
+  const box = (x, top, w, hh, fill, line) => page.push({ x, top, w, h: hh, fill, line });
+  const centre = (t, size, b, color) => { text(t, (W - wide(t, size, b)) / 2, y, size, b, color); y += size * 1.7; };
+  for (const l of wrap(data.title.toUpperCase(), W - 2 * M - 200, true)) centre(l, 18, true, [0.09, 0.2, 0.32]);
+  centre(data.sub, 9, false, [0.4, 0.46, 0.52]); y += 10;
+  const drawRow = (cells, header, shade) => {
+    const wrapped = cells.map((c, i) => wrap(c || '—', cw[i] - 2 * PAD, header));
+    let done = 0; const total = Math.max(...wrapped.map(a => a.length));
+    while (done < total) {
+      let fit = Math.floor((H - M - 16 - y - 2 * PAD) / LH);
+      if (fit < Math.min(total - done, 3)) { newPage(); continue; }
+      const part = Math.min(total - done, fit), hh = part * LH + 2 * PAD;
+      let x = M;
+      cells.forEach((_, i) => {
+        box(x, y, cw[i], hh, header ? [0.09, 0.2, 0.32] : shade ? [0.945, 0.962, 0.98] : null, [0.76, 0.8, 0.86]);
+        wrapped[i].slice(done, done + part).forEach((l, k) => text(l, x + PAD, y + PAD + k * LH, FS, header, header ? [1, 1, 1] : [0.1, 0.1, 0.12]));
+        x += cw[i];
+      });
+      y += hh; done += part;
+    }
+  };
+  function newPage() { page = []; pages.push(page); y = M; drawRow(data.header, true); }
+  drawRow(data.header, true);
+  data.rows.forEach((r, i) => drawRow(r, false, i % 2 === 1));
+
+  const font = vector ? null : stdFont(doc);
+  for (let p = 0; p < pages.length; p++) {
+    page = pages[p];
+    text('Organized copy • Check the details against the original before use', M, H - M + 6, 8, false, [0.45, 0.5, 0.56]);
+    text('Page ' + (p + 1) + ' of ' + pages.length, W - M - 60, H - M + 6, 8, false, [0.45, 0.5, 0.56]);
+    const pg = doc.addPage([W, H]);
+    if (vector) {
+      for (const o of page) {
+        if (o.w) pg.drawRectangle({ x: o.x, y: H - o.top - o.h, width: o.w, height: o.h, color: o.fill ? rgb(...o.fill) : undefined, borderColor: rgb(...o.line), borderWidth: 0.6 });
+        else pg.drawText(o.t, { x: o.x, y: H - o.top - o.size * 0.82, size: o.size, font: o.b ? bold : reg, color: rgb(...o.color) });
+      }
+    } else {
+      const k = 2.6, c = h('canvas'); c.width = Math.round(W * k); c.height = Math.round(H * k);
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.scale(k, k); g.textBaseline = 'alphabetic';
+      const css = a => 'rgb(' + a.map(v => Math.round(v * 255)).join(',') + ')';
+      let ops = '';
+      for (const o of page) {
+        if (o.w) { if (o.fill) { g.fillStyle = css(o.fill); g.fillRect(o.x, o.top, o.w, o.h); } g.strokeStyle = css(o.line); g.lineWidth = 0.6; g.strokeRect(o.x, o.top, o.w, o.h); continue; }
+        g.fillStyle = css(o.color); g.font = (o.b ? 'bold ' : '') + o.size + 'px ' + FONT; g.fillText(o.t, o.x, o.top + o.size * 0.82);
+        const s = o.t.replace(/[\uD800-\uDFFF]/g, ''); if (!s) continue;
+        let hex = ''; for (let i = 0; i < s.length; i++) hex += s.charCodeAt(i).toString(16).padStart(4, '0');
+        ops += (wide(o.t, o.size, o.b) / (s.length * 0.5 * o.size) * 100).toFixed(2) + ' Tz ' + o.size + ' 0 0 ' + o.size + ' ' + o.x.toFixed(2) + ' ' + (H - o.top - o.size * 0.82).toFixed(2) + ' Tm <' + hex + '> Tj\n';
+      }
+      const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.92)); c.width = c.height = 0;
+      pg.drawImage(await doc.embedJpg(new Uint8Array(await blob.arrayBuffer())), { x: 0, y: 0, width: W, height: H });
+      pg.node.setFontDictionary(PDFName.of('GLS'), font);
+      pg.node.addContentStream(doc.context.register(doc.context.flateStream('q BT 3 Tr /GLS 1 Tf\n' + ops + 'ET Q\n')));
+    }
+  }
+  doc.setTitle(data.title);
+  return await doc.save();
+}
+
+async function soDocx(data) {
+  await loadLib('docx');
+  const D = window.docx, sum = data.widths.reduce((a, b) => a + b, 0), cw = data.widths.map(w => Math.floor(15400 * w / sum));
+  const cell = (t, i, head, shade) => new D.TableCell({ width: { size: cw[i], type: D.WidthType.DXA }, margins: { top: 60, bottom: 60, left: 90, right: 90 },
+    shading: head || shade ? { fill: head ? '17334F' : 'F1F5FA', type: (D.ShadingType || {}).CLEAR || 'clear', color: 'auto' } : undefined,
+    children: String(t || '—').split('\n').map(l => new D.Paragraph({ children: [new D.TextRun({ text: l, bold: head, color: head ? 'FFFFFF' : '1A1A1E', size: 18 })] })) });
+  const table = new D.Table({ columnWidths: cw, width: { size: cw.reduce((a, b) => a + b, 0), type: D.WidthType.DXA }, rows: [
+    new D.TableRow({ tableHeader: true, children: data.header.map((t, i) => cell(t, i, true)) }),
+    ...data.rows.map((r, n) => new D.TableRow({ cantSplit: true, children: data.header.map((_, i) => cell(r[i], i, false, n % 2 === 1)) }))] });
+  const para = (t, size, bold) => new D.Paragraph({ alignment: 'center', spacing: { after: 160 }, children: [new D.TextRun({ text: t, size, bold })] });
+  const doc = new D.Document({ sections: [{ properties: { page: { size: { width: 11906, height: 16838, orientation: 'landscape' }, margin: { top: 720, bottom: 720, left: 720, right: 720 } } }, children: [para(data.title.toUpperCase(), 34, true), para(data.sub, 18, false), table] }] });
+  return await D.Packer.toBlob(doc);
+}
+
+function toolSmart() {
+  toolTitle.textContent = 'Smart Organize';
+  const src = h('select', null);
+  if (S.pdf) src.append(opt('open', 'The PDF open in the reader'));
+  src.append(opt('file', 'A file from this device (PDF, Excel, Word)'));
+  const file = h('input', { type: 'file', accept: '.pdf,.xlsx,.csv,.docx,application/pdf,text/csv' }), fileRow = frow('File', file);
+  const merge = chk('Put entries with the same name into one row', false);
+  const byName = chk('Sort by name (A → Z)', false);
+  const go = h('button', { className: 'btn btn-primary btn-block', textContent: '✨ Read and organize' });
+  const out = h('div', {});
+  const sync = () => { fileRow.hidden = src.value !== 'file'; out.replaceChildren(); };
+  src.onchange = file.onchange = sync;
+
+  const show = data => {
+    const title = h('input', { type: 'text', value: data.title, maxLength: 120 });
+    const table = h('table', { className: 'so-tb' });
+    const cell = v => { v = String(v || ''); return h('td', null, h('textarea', { value: v, rows: Math.min(6, Math.max(1, v.split('\n').length, Math.ceil(v.length / 18))) })); };
+    const headCell = (name, width) => {
+      const inp = h('input', { type: 'text', value: name, title: 'Column name' }), del = h('button', { textContent: '✕', title: 'Remove this column' });
+      const th = h('th', null, inp, del); th.dataset.w = width;
+      del.onclick = () => { const i = th.cellIndex; if (table.rows[0].cells.length <= 2) { toast('One column must remain'); return; } [...table.rows].forEach(tr => tr.deleteCell(i)); };
+      return th;
+    };
+    const bodyRow = values => {
+      const del = h('button', { textContent: '✕', title: 'Remove this row' }), tr = h('tr', null, ...values.map(cell), h('td', null, del));
+      del.onclick = () => tr.remove(); return tr;
+    };
+    table.append(h('tr', null, ...data.header.map((t, i) => headCell(t, data.widths[i])), h('th', null)));
+    data.rows.forEach(r => table.append(bodyRow(data.header.map((_, i) => r[i]))));
+    const addRow = h('button', { className: 'btn', textContent: '＋ Add row' }), addCol = h('button', { className: 'btn', textContent: '＋ Add column' });
+    addRow.onclick = () => table.append(bodyRow(Array(table.rows[0].cells.length - 1).fill('')));
+    addCol.onclick = () => { const n = table.rows[0].cells.length - 1; if (n >= 14) { toast('That is the most columns a page can hold'); return; } const rows = [...table.rows]; rows[0].insertBefore(headCell('New column', 14), rows[0].cells[n]); rows.slice(1).forEach(tr => tr.insertBefore(cell(''), tr.cells[n])); };
+    const collect = () => {
+      const heads = [...table.rows[0].cells].slice(0, -1);
+      const rows = [...table.rows].slice(1).map(tr => [...tr.querySelectorAll('textarea')].map(a => a.value.trim())).filter(r => r.some(Boolean));
+      return { ...data, header: heads.map(th => th.querySelector('input').value.trim()), widths: heads.map(th => +th.dataset.w || 14), title: title.value.trim() || data.title, sub: rows.length + ' entries • Organized from ' + data.from, rows };
+    };
+    const name = data.base + '-organized';
+    const make = (label, cls, fn) => { const b = h('button', { className: cls, textContent: label }); b.onclick = async () => { b.disabled = true; showLoading(true, 'Creating the file…'); try { await fn(collect()); } catch (e) { console.error(e); toast(e.message || 'Could not create the file'); } finally { showLoading(false); b.disabled = false; } }; return b; };
+    out.replaceChildren(
+      h('p', { className: 'so-kind', textContent: '✅ Found: ' + data.kind + ' · ' + data.rows.length + ' rows · ' + data.header.length + ' columns' }),
+      ...(data.broken ? [h('p', { className: 'tool-hint so-warn', textContent: '⚠️ This PDF’s font gives back broken letters. For correct text, open it in the reader and run Smart Organize on the open PDF (it is then read with OCR), or use the Word / Excel file.' })] : []),
+      frow('Title', title), h('div', { className: 'so-wrap' }, table), h('div', { className: 'spl-acts' }, addRow, addCol),
+      h('p', { className: 'tool-hint', textContent: 'Check the rows against your original. Tap any box to correct it, then save.' }),
+      make('📄 Save as PDF', 'btn-primary btn-block', async d => saveBytes(await soPdf(d), name + '.pdf')),
+      make('📖 Open the PDF in the reader', 'btn-block', async d => { const bytes = await soPdf(d); closeTools(); await openData(bytes, name + '.pdf'); }),
+      make('📊 Save as Excel', 'btn-block', async d => saveBlob(await gridsToXlsx([{ name: 'Organized', rows: [d.header, ...d.rows] }], false), name + '.xlsx')),
+      make('📝 Save as Word', 'btn-block', async d => saveBlob(await soDocx(d), name + '.docx')),
+      make('🧾 Save as CSV', 'btn-block', async d => saveBlob(new Blob(['\ufeff' + [d.header, ...d.rows].map(r => r.map(csvCell).join(',')).join('\r\n')], { type: 'text/csv' }), name + '.csv')));
+  };
+
+  go.onclick = async () => {
+    out.replaceChildren();
+    const own = src.value === 'open', f = file.files[0];
+    if (!own && !f) { toast('Choose a file first'); return; }
+    if (!own && f.size > 50 * 1024 * 1024) { toast('File is too large (max 50 MB)'); return; }
+    go.disabled = true; showLoading(true, 'Reading…');
+    let other = null;
+    try {
+      let input;
+      if (!own && !/\.pdf$/i.test(f.name)) input = await soReadFile(f);
+      else {
+        const doc = own ? S.pdf : (other = await openPdfjsBytes(new Uint8Array(await f.arrayBuffer())));
+        if (doc.numPages > MAX_EXPORT_PAGES) throw new Error('Too many pages (limit ' + MAX_EXPORT_PAGES + ')');
+        let lines = await soReadLines(doc);
+        if (own && (lines.broken || lines.map(l => l.text).join('').length < 30)) {      // broken letters or a scanned page: use (or make) the OCR reading
+          const need = []; for (let n = 1; n <= doc.numPages; n++) if (!S.ocr[n]) need.push(n);
+          if (need.length) await runOcr({ langs: String(Store.get('ocrLangs', 'ben+eng')).split('+'), quality: 'best', prep: 'auto', pages: need, isCancelled: () => false, onStatus: m => showLoading(true, m.note || 'Reading the scanned page (OCR)…') });
+          lines = [];
+          for (let n = 1; n <= doc.numPages; n++) if (S.ocr[n]) ocrText(S.ocr[n], 'lines').split('\n').filter(t => t.trim()).forEach(t => lines.push({ page: n, text: t.trim(), cells: t.trim().split(/\s{3,}/).map((c, i) => ({ t: c, x: i * 200, h: 10 })) }));
+        }
+        input = { lines, broken: lines.broken && !own };   // lines read by OCR replace the broken ones
+      }
+      if (!input.lines.length) throw new Error(own || !/\.pdf$/i.test(f.name) ? 'No text was found in this file' : 'This looks like a scanned PDF. Open it in the reader first, then use Smart Organize on the open PDF.');
+      const data = soAnalyse(input, merge.input.checked);
+      if (byName.input.checked) { const i = data.header.findIndex(t => /name|details|নাম/i.test(t)); if (i >= 0) data.rows.sort((a, b) => String(a[i]).localeCompare(String(b[i]), undefined, { numeric: true })); }
+      data.base = own ? baseName() : safeFileName(f.name.replace(/\.[a-z0-9]+$/i, ''));
+      data.from = own ? data.base + '.pdf' : safeFileName(f.name);
+      data.broken = input.broken;
+      if (out.isConnected) show(data);
+    } catch (e) { console.error(e); toast(isEncryptedError(e) || e.name === 'PasswordException' ? 'This PDF is password-protected. Unlock it first.' : e.message || 'Could not organize this file'); }
+    finally { closePj(other); showLoading(false); go.disabled = false; }
+  };
+
+  toolBody.replaceChildren(backBtn(),
+    h('p', { className: 'tool-hint', textContent: 'Reads a PDF, Excel or Word file, works out what is in it (serial numbers, dates, names, phones, email, amounts, or an existing table) and lays it out as a neat table with just those columns. Everything stays on this device.' }),
+    frow('Source', src), fileRow, merge.row, byName.row, go, out);
+  sync();
+}
+
+/* ---------- v83: clickable links, document properties, attachments ---------- */
+async function followLink(a) {
+  if (a.url || a.unsafeUrl) {
+    const u = String(a.url || a.unsafeUrl);
+    if (/^(mailto|tel):/i.test(u)) { if (confirm('Open this?\n\n' + u.slice(0, 300))) location.href = u; return; }
+    openExternal(u); return;
+  }
+  if (a.dest) { gotoDest({ dest: a.dest }); return; }
+  const to = { NextPage: S.current + 1, PrevPage: S.current - 1, FirstPage: 1, LastPage: S.numPages }[a.action];
+  if (to) goToPage(to);
+}
+async function renderLinkLayer(p) {                       // the links a PDF carries: web, e-mail, phone and jumps inside the file
+  if (!p || !p.el) return;
+  const token = S.layoutToken, doc = S.pdf;
+  let anns = [];
+  try { anns = await p.page.getAnnotations({ intent: 'display' }); } catch { return; }
+  if (token !== S.layoutToken || doc !== S.pdf || !p.rendered) return;
+  p.el.querySelectorAll('.linkLayer').forEach(n => n.remove());
+  const list = anns.filter(a => a.subtype === 'Link' && (a.url || a.unsafeUrl || a.dest || a.action) && Array.isArray(a.rect));
+  if (!list.length) return;
+  const vp = viewportFor(p), layer = h('div', { className: 'linkLayer' });
+  list.forEach(a => {
+    const [x1, y1, x2, y2] = vp.convertToViewportRectangle(a.rect);
+    const tip = a.url || a.unsafeUrl || 'Go to another page';
+    const el = h('a', { href: '#', title: String(tip).slice(0, 300) });
+    el.setAttribute('aria-label', 'Link: ' + String(tip).slice(0, 300));
+    Object.assign(el.style, { left: Math.min(x1, x2) + 'px', top: Math.min(y1, y2) + 'px', width: Math.abs(x2 - x1) + 'px', height: Math.abs(y2 - y1) + 'px' });
+    el.addEventListener('click', e => {
+      e.preventDefault();
+      if (S.noteMode) return;                              // the tap places a note instead
+      e.stopPropagation(); followLink(a);
+    });
+    layer.append(el);
+  });
+  p.el.append(layer);
+}
+
+const paperName = (w, hh) => {                            // w, hh in millimetres
+  const s = Math.min(w, hh), l = Math.max(w, hh);
+  const hit = [['A3', 297, 420], ['A4', 210, 297], ['A5', 148, 210], ['Letter', 215.9, 279.4], ['Legal', 215.9, 355.6]].find(x => Math.abs(x[1] - s) < 3 && Math.abs(x[2] - l) < 3);
+  return (hit ? hit[0] + ' ' : '') + (w > hh ? 'landscape' : 'portrait');
+};
+async function docProperties() {
+  const doc = S.pdf;
+  let meta = {}, perms = null, mark = null;
+  try { meta = await doc.getMetadata(); } catch {}
+  try { perms = await doc.getPermissions(); } catch {}
+  try { mark = await doc.getMarkInfo(); } catch {}
+  const i = meta.info || {};
+  const when = d => { try { const x = pdfjsLib.PDFDateString.toDateObject(d); return x ? x.toLocaleString() : ''; } catch { return ''; } };
+  const text = v => Array.isArray(v) ? v.join(', ') : String(v == null ? '' : v).slice(0, 500);
+  const sizes = new Map();
+  S.pages.forEach(p => {
+    const v = p.page.getViewport({ scale: 1 }), w = v.width * 25.4 / 72, hh = v.height * 25.4 / 72, k = Math.round(w) + ' × ' + Math.round(hh) + ' mm (' + paperName(w, hh) + ')';
+    sizes.set(k, (sizes.get(k) || 0) + 1);
+  });
+  const may = f => !perms || perms.includes(pdfjsLib.PermissionFlag[f]);
+  const bytes = S.rawData ? S.rawData.byteLength : 0;
+  const yn = v => v ? 'Yes' : 'No';
+  return [
+    ['File name', text(S.fileName)],
+    ['File size', bytes ? fmtSize(bytes) + ' (' + bytes.toLocaleString('en-US') + ' bytes)' : ''],
+    ['Pages', String(doc.numPages)],
+    ['Page size', [...sizes].slice(0, 6).map(([k, n]) => k + (sizes.size > 1 ? ': ' + n + ' page(s)' : '')).join('\n') + (sizes.size > 6 ? '\n…' : '')],
+    ['Title', text(i.Title)], ['Author', text(i.Author)], ['Subject', text(i.Subject)], ['Keywords', text(i.Keywords)],
+    ['Created', when(i.CreationDate)], ['Modified', when(i.ModDate)],
+    ['Made with', text(i.Creator)], ['PDF producer', text(i.Producer)], ['PDF version', text(i.PDFFormatVersion)],
+    ['Password / encryption', i.EncryptFilterName ? 'Encrypted' : 'Not encrypted'],
+    ['Printing allowed', yn(may('PRINT'))], ['Copying allowed', yn(may('COPY'))], ['Editing allowed', yn(may('MODIFY_CONTENTS'))],
+    ['Fillable form', yn(i.IsAcroFormPresent || i.IsXFAPresent)],
+    ['Signature field filled', i.IsSignaturesPresent ? 'Yes (this app does not check whether it is valid)' : 'No'],
+    ['Tagged (for screen readers)', yn(mark && mark.Marked)],
+    ['Fast web view', yn(i.IsLinearized)]
+  ].map(([k, v]) => [k, v || '—']);
+}
+async function toolDocInfo() {
+  toolTitle.textContent = 'Document properties';
+  const box = h('div', { className: 'tool-hint', textContent: 'Reading…' });
+  toolBody.replaceChildren(backBtn(), box);
+  if (!S.pdf) { box.textContent = 'Open a PDF first.'; return; }
+  const rows = await docProperties();
+  if (!box.isConnected) return;
+  const table = h('table', { className: 'di-tb' }, ...rows.map(([k, v]) => h('tr', null, h('th', { textContent: k }), h('td', { textContent: v }))));
+  const copy = h('button', { className: 'btn-block', textContent: '📋 Copy these details' });
+  copy.onclick = async () => { try { await navigator.clipboard.writeText(rows.map(r => r[0] + ': ' + r[1]).join('\n')); toast('Copied'); } catch { toast('Could not copy'); } };
+  box.replaceWith(table, copy);
+}
+
+const RISKY_EXT = /\.(exe|msi|bat|cmd|com|scr|pif|vbs|vbe|js|jse|wsf|hta|ps1|sh|apk|jar|app|dmg|lnk|reg|html?|svg|docm|xlsm|pptm)[.\s]*$/i;
+async function listAttachments(doc) {                     // files carried inside the PDF, plus files pinned to a page
+  const found = [], seen = new Set();
+  const add = (file, page) => {
+    if (!file || !file.content || !file.content.length) return;
+    const name = safeFileName(file.filename || 'attachment'), key = name + '|' + file.content.length;
+    if (!seen.has(key)) { seen.add(key); found.push({ name, bytes: file.content, page }); }
+  };
+  try { Object.values((await doc.getAttachments()) || {}).forEach(f => add(f, 0)); } catch (e) { console.warn(e); }
+  for (let n = 1; n <= Math.min(doc.numPages, 500); n++) {
+    try { (await (await doc.getPage(n)).getAnnotations()).forEach(a => { if (a.subtype === 'FileAttachment') add(a.file, n); }); } catch {}
+  }
+  return found;
+}
+async function announceAttachments(doc) {
+  try {
+    const n = Object.keys((await doc.getAttachments()) || {}).length;
+    if (n && doc === S.pdf) toast('📎 This PDF has ' + n + ' attached file(s): see Tools → Attachments');
+  } catch {}
+}
+async function toolAttachments() {
+  toolTitle.textContent = 'Attachments';
+  const box = h('div', { className: 'tool-hint', textContent: 'Looking for attached files…' });
+  toolBody.replaceChildren(backBtn(), box);
+  if (!S.pdf) { box.textContent = 'Open a PDF first.'; return; }
+  const list = await listAttachments(S.pdf);
+  if (!box.isConnected) return;
+  if (!list.length) { box.textContent = 'This PDF has no attached files.'; return; }
+  box.textContent = list.length + ' attached file(s). Save only files from people you trust.';
+  list.forEach(f => {
+    const save = h('button', { className: 'btn', textContent: '💾 Save' });
+    save.onclick = () => {
+      if (RISKY_EXT.test(f.name) && !confirm('"' + f.name + '" is a kind of file that can harm your device. Save it anyway?')) return;
+      saveBlob(new Blob([f.bytes], { type: 'application/octet-stream' }), f.name);
+    };
+    const row = h('div', { className: 'at-row' }, h('div', { className: 'at-name', textContent: '📎 ' + f.name + '\n' + fmtSize(f.bytes.length) + (f.page ? ' · page ' + f.page : '') }), save);
+    if (/\.pdf$/i.test(f.name)) {
+      const open = h('button', { className: 'btn', textContent: '📖 Open' });
+      open.onclick = () => { const data = f.bytes.slice(); closeTools(); openData(data, f.name); };
+      row.append(open);
+    }
+    box.after(row);
+  });
 }
 
 /* ---------- Images -> PDF ---------- */
@@ -5046,7 +5623,10 @@ function loadGsi() {
   });
 }
 /* ---------- line icons (toolbar and tool tiles) ---------- */
-const ICONS = {std: '<path d="M14 3H6v18h12V7zM14 3v4h4"/><path d="M9 14l2 2 4-4"/>',
+const ICONS = {info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>',
+  clip: '<path d="M20 11l-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.700 4.700L9.800 16.600a1.700 1.700 0 0 1-2.400-2.400L15 6.600"/>',
+  smart: '<rect x="3" y="5" width="14" height="15" rx="2"/><path d="M3 10h14M3 15h14M9 10v10M19 2v5M16.5 4.5h5"/>',
+  std: '<path d="M14 3H6v18h12V7zM14 3v4h4"/><path d="M9 14l2 2 4-4"/>',
   spell: '<path d="M3 16l4.5-12L12 16M4.6 12h5.8"/><path d="M12.5 18l3 3 5.5-7"/>',
   resize: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 16l8-8M11 8h5v5M8 11v5h5"/>',
   install: '<path d="M12 15V3m-5 5 5-5 5 5M4 13v7h16v-7"/><path d="M12 16v.01"/>',
@@ -5116,7 +5696,7 @@ function icon(name) {
   svg.innerHTML = ICONS[name];
   return svg;
 }
-const TOOL_ICONS = {'PDF/A, PDF/X, PDF/E': 'std', 'Spelling check': 'spell', 'Resize image': 'resize',
+const TOOL_ICONS = {'Document properties': 'info', 'Attachments': 'clip', 'Smart Organize': 'smart', 'PDF/A, PDF/X, PDF/E': 'std', 'Spelling check': 'spell', 'Resize image': 'resize',
   'Help / manual': 't_help',
   'Check for update': 't_refresh',
   'Recent files': 't_pages',
@@ -5156,7 +5736,7 @@ const TOOL_ICONS = {'PDF/A, PDF/X, PDF/E': 'std', 'Spelling check': 'spell', 'Re
   'Redact (black out)': 't_redact',
   'Extract images': 't_extract'};
 function setBtn(id, name, label) { $(id).replaceChildren(icon(name), h('span', { className: 'tlb', textContent: label })); }
-const TOOLBAR = [['btnSidebar', 'menu', 'Menu'], ['btnOpen', 'open', 'Open PDF'], ['btnPrev', 'prev', 'Previous page'], ['btnNext', 'next', 'Next page'], ['btnView', 'book', 'View mode'], ['btnZoomOut', 'minus', 'Zoom out'], ['btnZoomIn', 'plus', 'Zoom in'], ['btnRotate', 'rotate', 'Rotate'], ['btnSearch', 'search', 'Search'], ['btnBookmark', 'bookmark', 'Bookmark'], ['btnNoteTool', 'note', 'Note'], ['btnStamp', 'stamp', 'Stamps'], ['btnMark', 'pen', 'Draw / annotate'], ['btnSpeak', 'volume', 'Read aloud'], ['btnEdit', 'edit', 'Edit PDF'], ['btnResize', 'resize', 'Resize image'], ['btnSpell', 'spell', 'Spell check'], ['btnPageNum', 'number', 'Page numbers'], ['btnTranslate', 'globe', 'Translate'], ['btnShare', 'share', 'Share / export'], ['btnForm', 'form', 'Form'], ['btnTools', 'tools', 'Tools'], ['btnHelp', 'help', 'Help'], ['btnUpdate', 'refresh', 'Check for update'], ['btnInstall', 'install', 'Install app'], ['btnAcct', 'user', 'Profile'], ['btnTheme', 'moon', 'Dark mode'], ['btnFull', 'full', 'Fullscreen'], ['btnPrint', 'print', 'Print'], ['btnDownload', 'download', 'Download']];
+const TOOLBAR = [['btnSidebar', 'menu', 'Menu'], ['btnOpen', 'open', 'Open PDF'], ['btnPrev', 'prev', 'Previous page'], ['btnNext', 'next', 'Next page'], ['btnView', 'book', 'View mode'], ['btnZoomOut', 'minus', 'Zoom out'], ['btnZoomIn', 'plus', 'Zoom in'], ['btnRotate', 'rotate', 'Rotate'], ['btnSearch', 'search', 'Search'], ['btnBookmark', 'bookmark', 'Bookmark'], ['btnNoteTool', 'note', 'Note'], ['btnStamp', 'stamp', 'Stamps'], ['btnMark', 'pen', 'Draw / annotate'], ['btnSpeak', 'volume', 'Read aloud'], ['btnEdit', 'edit', 'Edit PDF'], ['btnSmart', 'smart', 'Smart Organize'], ['btnResize', 'resize', 'Resize image'], ['btnSpell', 'spell', 'Spell check'], ['btnPageNum', 'number', 'Page numbers'], ['btnTranslate', 'globe', 'Translate'], ['btnShare', 'share', 'Share / export'], ['btnForm', 'form', 'Form'], ['btnTools', 'tools', 'Tools'], ['btnHelp', 'help', 'Help'], ['btnUpdate', 'refresh', 'Check for update'], ['btnInstall', 'install', 'Install app'], ['btnAcct', 'user', 'Profile'], ['btnTheme', 'moon', 'Dark mode'], ['btnFull', 'full', 'Fullscreen'], ['btnPrint', 'print', 'Print'], ['btnDownload', 'download', 'Download']];
 const curUser = () => { const u = Store.get('user', null); return u && typeof u.name === 'string' && u.name ? u : null; };
 
 function renderAcctBtn() {
@@ -9875,8 +10455,8 @@ const HELP_DOC = [
     bn: ['পেজ: জোড়া, সাজানো, ভাগ, ছাঁটা', ['Combine files: ফাইল যোগ করো, ক্রম ঠিক করো, জোড়া লাগাও।', 'Organize pages: পেজ সাজানো, ঘোরানো, মোছা বা কপি করা। পেজ-তালিকা থেকে একটা পেজ অন্য জায়গায়ও সরানো যায়।', 'Extract / split: বাছাই করা পেজ নতুন PDF হিসেবে রাখো, বা ভাগ করে ZIP নাও।', 'Crop pages: সাদা কিনারা নিজে নিজে, মার্জিন দিয়ে বা বক্স টেনে কাটো।', 'Page numbers: 1 2 3, a b c, I II III বা ১ ২ ৩। জায়গা বেছে “Preview and adjust” চাপলে আসল পেজে নম্বর দেখা যায়; টেনে (বা তীর বোতামে) সরিয়ে তারপর সেভ করো।', 'Watermark ও Stamps: পেজের উপর লেখা বসাও।']] },
   { ic: '✏️', en: ['Edit PDF and Create PDF', ['Edit PDF: change existing text, add text or pictures. Edited pages become pictures, so old words cannot be found or copied.', 'Create PDF: a blank, lined or grid page, or type your own text (Bengali works).', 'Redact: black out names or numbers for good. Redacted pages become pictures and the hidden text is really gone.']],
     bn: ['PDF সম্পাদনা ও নতুন PDF', ['Edit PDF: আগের লেখা বদলাও, লেখা বা ছবি বসাও। বদলানো পেজ ছবি হয়ে যায়, তাই পুরোনো শব্দ আর খুঁজে বা কপি করা যায় না।', 'Create PDF: সাদা, লাইনটানা বা গ্রিদের পেজ, অথবা নিজের লেখা (বাংলা চলে)।', 'Redact: নাম বা নম্বর চিরতরে কালো করে দাও। এই পেজ ছবি হয়ে যায়, ঢাকা লেখা সত্যিই থাকে না।']] },
-  { ic: '🔄', en: ['Converting files', ['PDF → Word: keeps the fonts (Times, Arial, Calibri, bold, italic…), tables as real Word tables, and one Word page for each PDF page. Pages that are only pictures (scans, photos, a PDF made from an image) are read automatically with OCR. Check the words in Word afterwards.', 'Images → PDF: add pictures from your files (no camera is used). “Create PDF and convert to Word” goes straight to the Word step.', 'Combine files: add PDFs, pictures and .txt files, arrange them (drag, ▲ ▼, turn, page ranges), then combine into one PDF. “Combine, then arrange single pages” lets you move or delete single pages. Make Word / Excel files into PDF first.', 'PDF/A, PDF/X, PDF/E: makes an ISO standard copy of the open PDF or a chosen file (PDF/A-2b for archives, PDF/X-1a for a printing press, PDF/E-1 for engineering). Pages are stored as pictures with searchable text; links, form fields and signatures are not kept.', 'Spelling check: type or paste Bangla / English text (or choose a .txt / Word file, or the open PDF) and press Check spelling. Tap a suggestion to correct a word; “+ My dictionary” stops a right word (a name, a medical term) from being marked. Then copy or save the text. The PDF itself is not changed.', 'Resize image: choose pictures, pick a ready size (job application photo and signature, passport, WhatsApp) or type width, height, percent or a KB limit, then press Resize and Download. Check the size your application form asks for.', 'PDF → Excel, PDF → Text, PDF → Images, Extract images.', 'Word → PDF, Excel / CSV → PDF, Text → PDF: the file is converted, then press the print button and choose “Save as PDF”. Turn OFF “Headers and footers”. Word tables, borders, colours and pictures are kept.', 'OCR: reads text from scanned pages in Bengali, English and many other languages (choose up to three) so you can search and copy. The first time it needs internet for the free language data.', 'Scan clean-up & straighten: turns a photo of a receipt or page into a flat, cropped, white page with clear text (like a scanner app), or just fixes tilt and wavy lines.']],
-    bn: ['ফাইল রূপান্তর', ['PDF → Word: ফন্ট (Times, Arial, Calibri, বোল্ড, ইটালিক…) থাকে, টেবিল আসল Word-টেবিল হয়, আর প্রতি PDF পেজ = এক Word পেজ। যে পেজ শুধু ছবি (স্ক্যান, ফোনের ছবি, ছবি থেকে বানানো PDF) সেটার লেখা নিজে নিজে OCR দিয়ে পড়া হয়। পরে Word-এ শব্দগুলো মিলিয়ে নিও।', 'Images → PDF: নিজের ফাইল থেকে ছবি যোগ করো (ক্যামেরা ব্যবহার হয় না)। “Create PDF and convert to Word” সরাসরি Word ধাপে নিয়ে যায়।', 'Combine files: PDF, ছবি ও .txt ফাইল যোগ করে ইচ্ছামতো সাজাও (টেনে, ▲ ▼, ঘোরানো, পেজ নম্বর), তারপর এক PDF বানাও। “Combine, then arrange single pages” দিয়ে আলাদা আলাদা পেজ সরানো বা মোছা যায়। Word / Excel আগে PDF করে নিও।', 'PDF/A, PDF/X, PDF/E: খোলা PDF বা বেছে নেওয়া ফাইলের ISO standard কপি বানায় (আর্কাইভের জন্য PDF/A-2b, প্রেসে ছাপার জন্য PDF/X-1a, ইঞ্জিনিয়ারিং-এর জন্য PDF/E-1)। পেজ ছবি হিসেবে থাকে, তার ওপর খোঁজার মতো লেখা থাকে; link, form field ও signature থাকে না।', 'Spelling check (বানান যাচাই): বাংলা বা ইংরেজি লেখা টাইপ/পেস্ট করো (অথবা .txt / Word ফাইল, কিংবা খোলা PDF বেছে নাও), তারপর Check spelling চাপো। সঠিক বানানে ট্যাপ করলে শব্দটা ঠিক হয়ে যায়; নাম বা মেডিকেল শব্দ ঠিক থাকলে “+ My dictionary” চাপো। শেষে লেখা কপি বা সেভ করো। PDF ফাইল নিজে বদলায় না।', 'Resize image: ছবি বেছে নাও, তৈরি সাইজ (চাকরির আবেদনের ছবি ও স্বাক্ষর, পাসপোর্ট, WhatsApp) নাও অথবা width, height, percent বা KB সীমা লেখো, তারপর Resize ও Download চাপো। আবেদন ফর্মে কোন সাইজ চেয়েছে মিলিয়ে নিও।', 'PDF → Excel, PDF → Text, PDF → Images, Extract images।', 'Word → PDF, Excel / CSV → PDF, Text → PDF: ফাইল রূপান্তরের পর print বোতাম চেপে “Save as PDF” বেছে নাও। “Headers and footers” বন্ধ রাখো। Word-এর টেবিল, border, রং ও ছবি থাকে।', 'OCR: স্ক্যান পেজ থেকে বাংলা, ইংরেজি ও আরও অনেক ভাষার (একসাথে তিনটি পর্যন্ত) লেখা পড়ে, যাতে খোঁজা ও কপি করা যায়। প্রথমবার ফ্রি ভাষা-ডেটার জন্য ইন্টারনেট লাগে।', 'Scan clean-up & straighten: রসিদ বা পাতার ছবি থেকে কাগজ কেটে সোজা, সাদা ও পরিষ্কার পেজ বানায় (স্ক্যানার অ্যাপের মতো); অথবা শুধু বাঁকা লাইন সোজা করে।']] },
+  { ic: '🔄', en: ['Converting files', ['PDF → Word: keeps the fonts (Times, Arial, Calibri, bold, italic…), tables as real Word tables, and one Word page for each PDF page. Pages that are only pictures (scans, photos, a PDF made from an image) are read automatically with OCR. Check the words in Word afterwards.', 'Images → PDF: add pictures from your files (no camera is used). “Create PDF and convert to Word” goes straight to the Word step.', 'Links inside a PDF page can be tapped: web, e-mail, phone, and jumps to another page. Web links ask before opening.', 'Tools → Document properties shows title, author, dates, page size and permissions. Tools → Attachments lists files carried inside the PDF to save or open.', 'Smart Organize: reads a PDF, Excel or Word file and lays it out as a neat table with the columns it finds (serial no., date, name, phone, email, amount, or the columns of an existing table). Add or remove rows and columns, then save as PDF, Excel, Word or CSV.', 'Combine files: add PDFs, pictures and .txt files, arrange them (drag, ▲ ▼, turn, page ranges), then combine into one PDF. “Combine, then arrange single pages” lets you move or delete single pages. Make Word / Excel files into PDF first.', 'PDF/A, PDF/X, PDF/E: makes an ISO standard copy of the open PDF or a chosen file (PDF/A-2b for archives, PDF/X-1a for a printing press, PDF/E-1 for engineering). Pages are stored as pictures with searchable text; links, form fields and signatures are not kept.', 'Spelling check: type or paste Bangla / English text (or choose a .txt / Word file, or the open PDF) and press Check spelling. Tap a suggestion to correct a word; “+ My dictionary” stops a right word (a name, a medical term) from being marked. Then copy or save the text. The PDF itself is not changed.', 'Resize image: choose pictures, pick a ready size (job application photo and signature, passport, WhatsApp) or type width, height, percent or a KB limit, then press Resize and Download. Check the size your application form asks for.', 'PDF → Excel, PDF → Text, PDF → Images, Extract images.', 'Word → PDF, Excel / CSV → PDF, Text → PDF: the file is converted, then press the print button and choose “Save as PDF”. Turn OFF “Headers and footers”. Word tables, borders, colours and pictures are kept.', 'OCR: reads text from scanned pages in Bengali, English and many other languages (choose up to three) so you can search and copy. The first time it needs internet for the free language data.', 'Scan clean-up & straighten: turns a photo of a receipt or page into a flat, cropped, white page with clear text (like a scanner app), or just fixes tilt and wavy lines.']],
+    bn: ['ফাইল রূপান্তর', ['PDF → Word: ফন্ট (Times, Arial, Calibri, বোল্ড, ইটালিক…) থাকে, টেবিল আসল Word-টেবিল হয়, আর প্রতি PDF পেজ = এক Word পেজ। যে পেজ শুধু ছবি (স্ক্যান, ফোনের ছবি, ছবি থেকে বানানো PDF) সেটার লেখা নিজে নিজে OCR দিয়ে পড়া হয়। পরে Word-এ শব্দগুলো মিলিয়ে নিও।', 'Images → PDF: নিজের ফাইল থেকে ছবি যোগ করো (ক্যামেরা ব্যবহার হয় না)। “Create PDF and convert to Word” সরাসরি Word ধাপে নিয়ে যায়।', 'PDF পেজের ভেতরের লিংকে ট্যাপ করা যায়: ওয়েব, ইমেইল, ফোন, আর অন্য পেজে যাওয়া। ওয়েব লিংক খোলার আগে জিজ্ঞেস করে।', 'Tools → Document properties-এ শিরোনাম, লেখক, তারিখ, পেজ সাইজ ও অনুমতি দেখা যায়। Tools → Attachments-এ PDF-এর ভেতরের ফাইল সেভ বা খোলা যায়।', 'Smart Organize: PDF, Excel বা Word ফাইল পড়ে যা আছে (ক্রমিক, তারিখ, নাম, ফোন, ইমেইল, টাকা, বা আগের টেবিলের কলাম) সেই অনুযায়ী টেবিল বানায়। সারি-কলাম যোগ-বাদ দিয়ে মিলিয়ে PDF, Excel, Word বা CSV হিসেবে সেভ করো।', 'Combine files: PDF, ছবি ও .txt ফাইল যোগ করে ইচ্ছামতো সাজাও (টেনে, ▲ ▼, ঘোরানো, পেজ নম্বর), তারপর এক PDF বানাও। “Combine, then arrange single pages” দিয়ে আলাদা আলাদা পেজ সরানো বা মোছা যায়। Word / Excel আগে PDF করে নিও।', 'PDF/A, PDF/X, PDF/E: খোলা PDF বা বেছে নেওয়া ফাইলের ISO standard কপি বানায় (আর্কাইভের জন্য PDF/A-2b, প্রেসে ছাপার জন্য PDF/X-1a, ইঞ্জিনিয়ারিং-এর জন্য PDF/E-1)। পেজ ছবি হিসেবে থাকে, তার ওপর খোঁজার মতো লেখা থাকে; link, form field ও signature থাকে না।', 'Spelling check (বানান যাচাই): বাংলা বা ইংরেজি লেখা টাইপ/পেস্ট করো (অথবা .txt / Word ফাইল, কিংবা খোলা PDF বেছে নাও), তারপর Check spelling চাপো। সঠিক বানানে ট্যাপ করলে শব্দটা ঠিক হয়ে যায়; নাম বা মেডিকেল শব্দ ঠিক থাকলে “+ My dictionary” চাপো। শেষে লেখা কপি বা সেভ করো। PDF ফাইল নিজে বদলায় না।', 'Resize image: ছবি বেছে নাও, তৈরি সাইজ (চাকরির আবেদনের ছবি ও স্বাক্ষর, পাসপোর্ট, WhatsApp) নাও অথবা width, height, percent বা KB সীমা লেখো, তারপর Resize ও Download চাপো। আবেদন ফর্মে কোন সাইজ চেয়েছে মিলিয়ে নিও।', 'PDF → Excel, PDF → Text, PDF → Images, Extract images।', 'Word → PDF, Excel / CSV → PDF, Text → PDF: ফাইল রূপান্তরের পর print বোতাম চেপে “Save as PDF” বেছে নাও। “Headers and footers” বন্ধ রাখো। Word-এর টেবিল, border, রং ও ছবি থাকে।', 'OCR: স্ক্যান পেজ থেকে বাংলা, ইংরেজি ও আরও অনেক ভাষার (একসাথে তিনটি পর্যন্ত) লেখা পড়ে, যাতে খোঁজা ও কপি করা যায়। প্রথমবার ফ্রি ভাষা-ডেটার জন্য ইন্টারনেট লাগে।', 'Scan clean-up & straighten: রসিদ বা পাতার ছবি থেকে কাগজ কেটে সোজা, সাদা ও পরিষ্কার পেজ বানায় (স্ক্যানার অ্যাপের মতো); অথবা শুধু বাঁকা লাইন সোজা করে।']] },
   { ic: '🧾', en: ['Invoice maker', ['Three ways to fill it: 🪜 Step by step (simple questions), 🖼 Visual (type on the invoice itself) and 📋 Form (all fields). Open them from the Tools tiles or switch with the tabs.', 'Buttons: Load, Save (in this browser or as a file), 🖍 Highlight, 🖨 Print, 📄 Create PDF, ⚙ Settings (paper, margins, language, currency, colours).', 'Your own details, logo and the customers you used are remembered. Invoice numbers go up by themselves.']],
     bn: ['Invoice maker', ['তিনভাবে ভরা যায়: 🪜 Step by step (সহজ প্রশ্ন), 🖼 Visual (ইনভয়েসের উপরেই লেখা), 📋 Form (সব ঘর)। Tools-এর আলাদা টাইল থেকে বা ট্যাব দিয়ে বদলানো যায়।', 'বোতাম: Load, Save (এই ব্রাউজারে বা ফাইল হিসেবে), 🖍 Highlight, 🖨 Print, 📄 Create PDF, ⚙ Settings (কাগজ, margin, ভাষা, মুদ্রা, রং)।', 'তোমার নিজের তথ্য, লোগো আর আগের গ্রাহকদের নাম মনে থাকে। ইনভয়েস নম্বর নিজে নিজে বাড়ে।']] },
   { ic: '🚚', en: ['Delivery Challan', ['Choose Format 1 (goods list: Sl. No., Description, QTY), Format 2 (packing list: Marks, Kinds, Description, Weight, with an automatic total) or Format 3 (standard grid).', 'Fill the customer, ref. no., date, reference lines (add rows with ＋), items (empty rows are not printed) and the signer.', '⚙ Settings: paper, margins (top space is 1.7 inch for a printed letterhead), font, text size, heading size, bold, row spacing. “Heading style” changes the box at the top right.', 'Save keeps it in this browser or as a file. Create PDF can be opened in the reader to check, sign or share.']],
@@ -10641,6 +11221,7 @@ TOOLBAR.forEach(([id, name, label]) => { if (id !== 'btnAcct' && id !== 'btnThem
 setBtn('btnTheme', document.body.classList.contains('dark') ? 'sun' : 'moon', document.body.classList.contains('dark') ? 'Light mode' : 'Dark mode');
 renderAcctBtn();
 $('btnView').onclick = () => { openViewMenu(); };
+$('btnSmart').onclick = () => { openTools(); toolSmart(); };
 $('btnResize').onclick = () => { openTools(); toolResize(); };
 $('btnSpell').onclick = () => { openTools(); toolSpell(); };
 $('pageInput').onchange = e => goToPage(e.target.value);
